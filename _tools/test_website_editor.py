@@ -7,7 +7,7 @@ from urllib.request import Request, urlopen
 from urllib.error import HTTPError
 from http.server import HTTPServer
 from photo_editor import GALLERY, git, parse
-from website_editor import Workspace, make_handler, PHOTO
+from website_editor import Workspace, make_handler, PHOTO, REMOTE
 
 class WebsiteEditorTests(unittest.TestCase):
     def setUp(self):
@@ -31,6 +31,33 @@ class WebsiteEditorTests(unittest.TestCase):
         git(self.root, "push", "origin", "master")
         self.ws = Workspace(self.root, str(remote))
         self.remote = remote
+
+    def test_github_remote_formats(self):
+        for url in (REMOTE, "https://github.com/aeirya/aeirya.github.io",
+                    "git@github.com:aeirya/aeirya.github.io.git",
+                    "ssh://git@github.com/aeirya/aeirya.github.io.git",
+                    "ssh://git@ssh.github.com:443/aeirya/aeirya.github.io.git"):
+            with self.subTest(url=url):
+                git(self.root, "remote", "set-url", "origin", url)
+                Workspace(self.root).verify()
+                self.assertEqual(git(self.root, "remote", "get-url", "origin"), url)
+        git(self.root, "remote", "set-url", "origin", REMOTE)
+        git(self.root, "remote", "set-url", "--push", "origin",
+            "git@github.com:aeirya/aeirya.github.io.git")
+        Workspace(self.root).verify()
+        git(self.root, "remote", "set-url", "--push", "origin",
+            "git@github.com:other/aeirya.github.io.git")
+        with self.assertRaisesRegex(RuntimeError, "Unexpected push URL"):
+            Workspace(self.root).verify()
+        git(self.root, "config", "--unset-all", "remote.origin.pushurl")
+        git(self.root, "remote", "set-url", "origin",
+            "https://github.com.evil.example/aeirya/aeirya.github.io.git")
+        with self.assertRaisesRegex(RuntimeError, "Unexpected origin URL"):
+            Workspace(self.root).verify()
+        git(self.root, "remote", "set-url", "origin", REMOTE)
+        git(self.root, "remote", "set-url", "--add", "origin", REMOTE)
+        with self.assertRaisesRegex(RuntimeError, "Unexpected origin URL"):
+            Workspace(self.root).verify()
 
     def test_edit_page_and_photos_publish_single_commit(self):
         self.assertEqual(self.ws.pages(), ["index.md"])

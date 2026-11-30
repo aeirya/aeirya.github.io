@@ -92,6 +92,10 @@ it for this repository. A pre-existing file is reused; to refresh it after
 a login changes or expires, stop the editor, remove that file, and rerun
 the launcher. You can also supply your own narrowly scoped credential
 file through `WEBSITE_TOKEN_FILE`.
+The checkout's origin may use standard GitHub HTTPS or SSH URLs for
+`aeirya/aeirya.github.io`, with or without the `.git` suffix. The editor
+uses its own HTTPS connection for sync and publishing, leaving your
+configured remote unchanged.
 The service listens only on Mac localhost, port 8767. Open
 http://127.0.0.1:8767/ for the workspace or /photos/ for the gallery editor.
 

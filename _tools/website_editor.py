@@ -14,6 +14,13 @@ from photo_editor import Editor, GALLERY, HTML as PHOTO_HTML, atomic_write, dige
 ROOT = Path(os.environ.get("WEBSITE_ROOT", "/workspace"))
 REMOTE = "https://github.com/aeirya/aeirya.github.io.git"
 MAX_PAGE = 1024 * 1024
+GITHUB_ORIGINS = {
+    prefix + "aeirya/aeirya.github.io" + suffix
+    for prefix in ("https://github.com/", "git@github.com:",
+                   "ssh://git@github.com/", "ssh://git@github.com:22/",
+                   "ssh://git@ssh.github.com:443/")
+    for suffix in ("", ".git", "/", ".git/")
+}
 
 def names(root, *args):
     result = subprocess.run(["git", *args], cwd=root, check=True, stdout=subprocess.PIPE)
@@ -45,10 +52,17 @@ class Workspace:
     def verify(self):
         if git(self.root, "branch", "--show-current") != "master":
             raise RuntimeError("The dedicated workspace must be on master")
-        if git(self.root, "remote", "get-url", "origin") != self.remote:
-            raise RuntimeError("Unexpected origin URL")
-        if git(self.root, "remote", "get-url", "--push", "origin") != self.remote:
-            raise RuntimeError("Unexpected push URL")
+        allowed = GITHUB_ORIGINS if self.remote == REMOTE else {self.remote}
+        for kind, args in (("origin", ()), ("push", ("--push",))):
+            urls = git(self.root, "remote", "get-url", "--all", *args, "origin").splitlines()
+            if len(urls) != 1 or urls[0] not in allowed:
+                raise RuntimeError(f"Unexpected {kind} URL. Use an HTTPS or SSH remote for "
+                                   "aeirya/aeirya.github.io (only one remote URL).")
+        # Docker has HTTPS credentials, not the host's SSH agent. Never change
+        # the user's configured origin; use the known HTTPS endpoint ourselves.
+        if self.remote == REMOTE and git(self.root, "ls-remote", "--get-url", REMOTE) != REMOTE:
+            raise RuntimeError("A local Git URL rewrite redirects the editor's HTTPS endpoint. "
+                               "Remove that rewrite from this checkout or use a clean clone.")
 
     def pages(self):
         return sorted(p for p in names(self.root, "ls-files", "-z")
@@ -98,8 +112,9 @@ class Workspace:
 
     def fetch(self):
         self.verify()
-        git(self.root, "fetch", "origin", "master")
-        return git(self.root, "rev-parse", "FETCH_HEAD")
+        git(self.root, "fetch", "--no-tags", self.remote,
+            "+refs/heads/master:refs/remotes/origin/master")
+        return git(self.root, "rev-parse", "refs/remotes/origin/master")
 
     def sync(self):
         remote = self.fetch()
@@ -131,11 +146,16 @@ class Workspace:
             git(self.root, "commit", "--only", "-m", message.strip(), "--", *current["changed"])
         if git(self.root, "rev-parse", "HEAD") == remote:
             return {"message": "Nothing to publish"}
+        published = git(self.root, "rev-parse", "HEAD")
         try:
-            git(self.root, "push", "origin", "HEAD:refs/heads/master")
+            git(self.root, "push", self.remote, published + ":refs/heads/master")
         except RuntimeError as error:
             raise RuntimeError("Commit saved locally; push failed. Resolve or retry Publish. " + str(error))
-        return {"message": "Published " + git(self.root, "rev-parse", "--short", "HEAD") + " to master"}
+        # A push by URL need not advance the configured origin's tracking ref.
+        # Only advance it if it still points at what we fetched.
+        if git(self.root, "rev-parse", "refs/remotes/origin/master") == remote:
+            git(self.root, "update-ref", "refs/remotes/origin/master", published, remote)
+        return {"message": "Published " + published[:8] + " to master"}
 
 PHOTO = (PHOTO_HTML
     .replace("Save &amp; push", "Save photo draft")
