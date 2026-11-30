@@ -17,7 +17,7 @@ classes:
            {% unless forloop.first %}loading="lazy"{% endunless %} decoding="async">
 
       {% if photo.caption %}
-        <span class="photo-caption">{{ photo.caption }}</span>
+        <span class="photo-caption">{{ photo.caption | escape }}</span>
       {% endif %}
     </a>
   {% endfor %}

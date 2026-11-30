@@ -77,6 +77,29 @@ class PhotoEditorTests(unittest.TestCase):
         self.assertEqual(git(self.root, "rev-parse", "HEAD"), sha)
         self.assertFalse(self.editor.pending)
 
+    def test_caption_edit_and_remove(self):
+        original, _ = parse(self.raw)
+        existing = next(p for p in original if p.get("caption"))
+        missing = next(p for p in original if not p.get("caption"))
+        edits = {existing["image"]: "", missing["image"]: 'Tehran: café # "猫" <b>'}
+        updated = reorder(self.raw, self.reverse, edits)
+        result, _ = parse(updated)
+        expected = [dict(p) for p in original[::-1]]
+        for p in expected:
+            if p["image"] == existing["image"]:
+                p.pop("caption")
+            if p["image"] == missing["image"]:
+                p["caption"] = edits[missing["image"]]
+        self.assertEqual(result, expected)
+        self.assertEqual(reorder(updated, self.reverse, edits), updated)
+        self.editor.publish(self.reverse, self.state["revision"], edits)
+        self.assertEqual(parse(self.path.read_text())[0], expected)
+        self.assertEqual(git(self.root, "show", "--format=", "--name-only", "HEAD"), GALLERY)
+        with self.assertRaises(ValueError):
+            reorder(self.raw, self.order, {"unknown": "invalid"})
+        with self.assertRaises(ValueError):
+            reorder(self.raw, self.order, {self.order[0]: "x" * 501})
+
     def test_remote_authentication(self):
         server = HTTPServer(("127.0.0.1", 0), make_handler(self.editor, "test-token", 0))
         port = server.server_address[1]
