@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Local-only photo ordering editor. Run from a clone of aeirya.github.io."""
 import argparse
+import base64
 import hashlib
 import json
 import mimetypes
@@ -15,7 +16,7 @@ import webbrowser
 
 import yaml
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(os.environ.get("PHOTO_EDITOR_ROOT", Path(__file__).resolve().parents[1]))
 GALLERY = "_data/photos.yml"
 MANIFEST = "_data/photo_thumbnails.json"
 
@@ -74,13 +75,21 @@ def atomic_write(path, raw):
         tmp.unlink(missing_ok=True)
 
 class Editor:
-    def __init__(self, root):
+    def __init__(self, root, auto_sync=False):
+        self.auto_sync = auto_sync
         self.root = root
         self.path = root / GALLERY
         self.pending = None
         self.media = {}
 
     def state(self):
+        if self.auto_sync and not self.pending:
+            if git(self.root, "status", "--porcelain"):
+                raise RuntimeError("Dedicated checkout has local changes; inspect it before syncing")
+            git(self.root, "fetch", "origin", "master")
+            git(self.root, "merge", "--ff-only", "FETCH_HEAD")
+            if git(self.root, "rev-parse", "HEAD") != git(self.root, "rev-parse", "FETCH_HEAD"):
+                raise RuntimeError("Dedicated checkout has unpublished commits; inspect it before continuing")
         raw = self.path.read_text(encoding="utf-8")
         photos, _ = parse(raw)
         manifest_path = self.root / MANIFEST
@@ -230,8 +239,11 @@ async function init(){
 update();init();
 </script></html>'''
 
-def make_handler(editor, token, port):
-    host = f"127.0.0.1:{port}"
+def make_handler(editor, token, port, origin=None, password=None):
+    origin = origin or f"http://127.0.0.1:{port}"
+    host = urlsplit(origin).netloc
+    expected_auth = ("Basic " + base64.b64encode(("photos:" + password).encode()).decode()
+                     if password else None)
     class Handler(BaseHTTPRequestHandler):
         def send_bytes(self, status, content, mime):
             self.send_response(status)
@@ -246,9 +258,23 @@ def make_handler(editor, token, port):
         def reply(self, status, obj):
             self.send_bytes(status, json.dumps(obj).encode(), "application/json; charset=utf-8")
 
-        def do_GET(self):
+        def authorized(self):
             if self.headers.get("Host") != host:
-                return self.reply(403, dict(error="Local host only"))
+                self.reply(403, dict(error="Unrecognized host"))
+                return False
+            if expected_auth and not secrets.compare_digest(
+                    self.headers.get("Authorization", "").encode(), expected_auth.encode()):
+                self.send_response(401)
+                self.send_header("WWW-Authenticate", 'Basic realm="Photo editor", charset="UTF-8"')
+                self.send_header("Cache-Control", "no-store")
+                self.send_header("Content-Length", "0")
+                self.end_headers()
+                return False
+            return True
+
+        def do_GET(self):
+            if not self.authorized():
+                return
             path = urlsplit(self.path).path
             try:
                 if path == "/":
@@ -264,8 +290,10 @@ def make_handler(editor, token, port):
                 self.reply(400, dict(error=str(e)))
 
         def do_POST(self):
-            if (self.path != "/api/publish" or self.headers.get("Host") != host
-                or self.headers.get("Origin") != "http://" + host
+            if not self.authorized():
+                return
+            if (self.path != "/api/publish"
+                or self.headers.get("Origin") != origin
                 or not secrets.compare_digest(self.headers.get("X-Photo-Editor-Token", ""), token)):
                 return self.reply(403, dict(error="Local editor requests only"))
             try:
@@ -286,10 +314,20 @@ def main():
     parser.add_argument("--port", type=int, default=8765)
     parser.add_argument("--no-browser", action="store_true")
     args = parser.parse_args()
-    editor = Editor(ROOT)
+    origin = os.environ.get("PHOTO_EDITOR_ORIGIN")
+    password_file = os.environ.get("PHOTO_EDITOR_PASSWORD_FILE")
+    password = Path(password_file).read_text().strip() if password_file else None
+    if origin and (not password or len(password) < 16):
+        parser.error("Remote mode requires a password file with at least 16 characters")
+    if origin:
+        parsed = urlsplit(origin)
+        if parsed.scheme not in ("http", "https") or not parsed.netloc or parsed.path or parsed.query or parsed.fragment or parsed.username:
+            parser.error("PHOTO_EDITOR_ORIGIN must be an origin without path or credentials")
+    editor = Editor(ROOT, auto_sync=bool(origin))
     editor.state()  # Fail early on invalid gallery data.
-    url = f"http://127.0.0.1:{args.port}"
-    with HTTPServer(("127.0.0.1", args.port), make_handler(editor, secrets.token_hex(32), args.port)) as server:
+    url = origin or f"http://127.0.0.1:{args.port}"
+    bind = "0.0.0.0" if origin else "127.0.0.1"
+    with HTTPServer((bind, args.port), make_handler(editor, secrets.token_hex(32), args.port, origin, password)) as server:
         print("Photo editor: " + url, flush=True)
         if not args.no_browser:
             webbrowser.open(url)

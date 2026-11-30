@@ -18,3 +18,45 @@ The server listens only on 127.0.0.1 and does not expose a public editing endpoi
 For future use, sync your checkout before starting: `git pull --ff-only origin master`.
 
 To test the editor: `python -m unittest discover -s _tools -p 'test_photo_editor.py'`.
+
+## Always-on Docker deployment (private network only)
+
+Run the following on an authorized Docker host, e.g. KW3. The example uses its
+Tailscale IP `100.88.82.87`, port `8766`, and username `photos`. Do not bind to
+a public interface or expose this HTTP endpoint through a public proxy; Tailscale
+encrypts the connection between devices. The app also requires a password.
+
+1. Clone the repository (or pull the latest master in an existing checkout).
+2. As the deployment administrator, create a directory **outside** the checkout
+   to hold secrets. It should be mode 0700; the two files must be readable by the
+   container's unprivileged user (mode 0444 inside the private directory).
+   Use a GitHub fine-grained PAT limited to aeirya/aeirya.github.io with
+   Contents read/write and no other optional permissions. Set an expiry and
+   rotate it when needed. Never commit these secrets.
+3. Example using Bash as the deployment administrator:
+
+```bash
+install -d -m 0700 /srv/photo-editor-secrets
+read -rsp 'Repository-scoped GitHub token: ' token; echo
+(umask 077; printf '%s' "$token" > /srv/photo-editor-secrets/github_token)
+unset token
+(umask 077; openssl rand -hex 24 > /srv/photo-editor-secrets/editor_password)
+chmod 0444 /srv/photo-editor-secrets/github_token /srv/photo-editor-secrets/editor_password
+export PHOTO_EDITOR_SECRET_DIR=/srv/photo-editor-secrets
+export PHOTO_EDITOR_BIND_IP=100.88.82.87
+export PHOTO_EDITOR_ORIGIN=http://100.88.82.87:8766
+docker compose -f _tools/compose.yaml up -d --build
+docker compose -f _tools/compose.yaml ps
+```
+
+Read the generated editor password locally from the secret directory and store it
+in your password manager. From another authorized Tailscale device, visit
+http://100.88.82.87:8766 and log in as `photos`. A separate persistent volume
+keeps the dedicated clone, which fast-forwards to origin/master on each editor
+page load. The app commits only the ordering file; it never force-pushes.
+A failed push can be retried while running; if restarted with an unpublished
+commit, inspect the dedicated clone before resolving and restarting. The
+container uses a read-only root filesystem and runs without root privileges.
+
+To upgrade, pull the deployment checkout and repeat the compose up command with
+the same environment variables. To stop it, use compose down (without -v).
