@@ -73,9 +73,25 @@ cd ~/personal-website
 bash _tools/local-start.sh
 ```
 
-The first launch prompts for a fine-grained GitHub token restricted to
-`aeirya/aeirya.github.io` with Contents read/write. It is stored in
-`~/.config/aeirya-website/github_token` (mode 0600), outside the checkout.
+The launcher reuses an existing GitHub CLI login (`gh auth token`) or
+the Mac's configured HTTPS Git credential helper, such as Keychain. It
+does not ask you to manually create a PAT. If neither login is available
+(e.g. you only use SSH), sign in with GitHub CLI once:
+
+```bash
+brew install gh   # only if gh is missing
+gh auth login --hostname github.com --web --git-protocol https
+bash _tools/local-start.sh
+```
+
+The existing credential is copied into a mode-0600 file at
+`~/.config/aeirya-website/github_token`, outside the checkout, and mounted
+only in the editor container. It may have broader GitHub permissions than
+this repository even though the editor's credential helper only supplies
+it for this repository. A pre-existing file is reused; to refresh it after
+a login changes or expires, stop the editor, remove that file, and rerun
+the launcher. You can also supply your own narrowly scoped credential
+file through `WEBSITE_TOKEN_FILE`.
 The service listens only on Mac localhost, port 8767. Open
 http://127.0.0.1:8767/ for the workspace or /photos/ for the gallery editor.
 
