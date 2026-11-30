@@ -1,0 +1,27 @@
+services:
+  photo-editor:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "${PHOTO_EDITOR_BIND_IP:?Set a private interface IP}:${PHOTO_EDITOR_PORT:-8766}:8765"
+    environment:
+      PHOTO_EDITOR_ORIGIN: "${PHOTO_EDITOR_ORIGIN:?Set the browser origin}"
+    secrets:
+      - github_token
+      - editor_password
+    volumes:
+      - gallery:/data
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    read_only: true
+    tmpfs:
+      - /tmp
+    mem_limit: 512m
+    pids_limit: 64
+secrets:
+  github_token:
+    file: "${PHOTO_EDITOR_SECRET_DIR:?Set an external secret directory}/github_token"
+  editor_password:
+    file: "${PHOTO_EDITOR_SECRET_DIR:?Set an external secret directory}/editor_password"
+volumes:
+  gallery:

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Local-only photo ordering editor. Run from a clone of aeirya.github.io."""
 import argparse
+import base64
 import hashlib
 import json
 import mimetypes
@@ -15,7 +16,7 @@ import webbrowser
 
 import yaml
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(os.environ.get("PHOTO_EDITOR_ROOT", Path(__file__).resolve().parents[1]))
 GALLERY = "_data/photos.yml"
 MANIFEST = "_data/photo_thumbnails.json"
 
@@ -38,14 +39,32 @@ def parse(raw):
         raise ValueError("Photo image paths must be unique")
     return photos, nodes
 
-def reorder(raw, order):
+def reorder(raw, order, captions=None):
     photos, nodes = parse(raw)
     ids = [p["image"] for p in photos]
     if not isinstance(order, list) or any(not isinstance(x, str) for x in order):
         raise ValueError("Invalid photo order")
     if len(order) != len(ids) or set(order) != set(ids):
         raise ValueError("Order must contain each existing photo exactly once")
-    if ids == order:
+    captions = {} if captions is None else captions
+    if not isinstance(captions, dict) or any(
+        key not in ids or not isinstance(value, str) or len(value) > 500
+        or any(ord(c) < 32 or ord(c) == 127 for c in value)
+        for key, value in captions.items()
+    ):
+        raise ValueError("Invalid caption (maximum 500 characters, single line)")
+    expected = {p["image"]: dict(p) for p in photos}
+    changed = set()
+    for key, value in captions.items():
+        current = expected[key]
+        if value == (current.get("caption") or ""):
+            continue
+        changed.add(key)
+        if value:
+            current["caption"] = value
+        else:
+            current.pop("caption", None)
+    if ids == order and not changed:
         return raw
     # Keep each complete YAML entry, including caption, fields and comments.
     lines = raw.splitlines(keepends=True)
@@ -54,8 +73,12 @@ def reorder(raw, order):
         raise ValueError("Expected block-style YAML entries beginning with '- '")
     blocks = dict(zip(ids, ["".join(lines[a:b]).rstrip("\r\n")
                            for a, b in zip(starts, starts[1:] + [len(lines)])]))
+    for key in changed:
+        # Only edited entries are reserialized; untouched entries remain verbatim.
+        blocks[key] = yaml.safe_dump([expected[key]], allow_unicode=True,
+                                     sort_keys=False, width=1000).rstrip("\r\n")
     result = "".join(lines[:starts[0]]) + "\n\n".join(blocks[i] for i in order) + "\n"
-    if yaml.safe_load(result) != [photos[ids.index(i)] for i in order]:
+    if yaml.safe_load(result) != [expected[i] for i in order]:
         raise ValueError("Reordering would change photo metadata; refusing to write")
     return result
 
@@ -74,13 +97,21 @@ def atomic_write(path, raw):
         tmp.unlink(missing_ok=True)
 
 class Editor:
-    def __init__(self, root):
+    def __init__(self, root, auto_sync=False):
+        self.auto_sync = auto_sync
         self.root = root
         self.path = root / GALLERY
         self.pending = None
         self.media = {}
 
     def state(self):
+        if self.auto_sync and not self.pending:
+            if git(self.root, "status", "--porcelain"):
+                raise RuntimeError("Dedicated checkout has local changes; inspect it before syncing")
+            git(self.root, "fetch", "origin", "master")
+            git(self.root, "merge", "--ff-only", "FETCH_HEAD")
+            if git(self.root, "rev-parse", "HEAD") != git(self.root, "rev-parse", "FETCH_HEAD"):
+                raise RuntimeError("Dedicated checkout has unpublished commits; inspect it before continuing")
         raw = self.path.read_text(encoding="utf-8")
         photos, _ = parse(raw)
         manifest_path = self.root / MANIFEST
@@ -102,22 +133,23 @@ class Editor:
             if not (self.root / preview.lstrip("/")).is_file():
                 preview = original
             cards.append(dict(id=original, thumb=media(preview), full=media(original),
-                              label=str(p.get("caption") or p.get("alt") or Path(original).name)))
+                              caption=str(p.get("caption") or ""),
+                              label=str(p.get("alt") or Path(original).name)))
         return dict(photos=cards, revision=digest(raw), pending=bool(self.pending))
 
-    def publish(self, order, revision):
+    def publish(self, order, revision, captions=None):
         raw = self.path.read_text(encoding="utf-8")
         # A failed push can be retried without creating a duplicate commit.
         if self.pending:
             sha, pending_order, pending_revision = self.pending
             if git(self.root, "rev-parse", "HEAD") != sha or digest(raw) != pending_revision:
                 raise RuntimeError("Local commit or gallery changed; resolve manually before retrying")
-            if order != pending_order:
+            if order != pending_order or reorder(raw, order, captions) != raw:
                 raise RuntimeError("Retry the pending order before making further changes")
         else:
             if digest(raw) != revision:
                 raise RuntimeError("Gallery changed on disk; reload the editor before publishing")
-            updated = reorder(raw, order)
+            updated = reorder(raw, order, captions)
             if updated == raw:
                 return dict(message="No changes to publish", revision=revision)
             if git(self.root, "branch", "--show-current") != "master":
@@ -131,7 +163,7 @@ class Editor:
                 raise RuntimeError("Local master differs from origin/master; sync it first, then reload")
             atomic_write(self.path, updated)
             try:
-                git(self.root, "commit", "--only", "-m", "Reorder photo gallery", "--", GALLERY)
+                git(self.root, "commit", "--only", "-m", "Update photo gallery order and captions", "--", GALLERY)
             except RuntimeError as e:
                 # Restore only if nobody else modified the file in the meantime.
                 if self.path.read_text(encoding="utf-8") == updated:
@@ -149,7 +181,7 @@ class Editor:
 
 HTML = r'''<!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Photo order editor</title>
+<title>Photo gallery editor</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f6f7f8;color:#18212b;font:15px system-ui,sans-serif}
 header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid #dce1e6;padding:14px max(16px,calc((100vw - 1100px)/2))}
@@ -157,44 +189,46 @@ h1{font-size:21px;margin:0 0 5px}p{margin:5px 0;color:#586674}.toolbar{display:f
 button{font:inherit;border:1px solid #b8c2cd;background:white;border-radius:6px;padding:8px 12px;cursor:pointer;color:inherit}button:disabled{opacity:.45;cursor:default}
 .primary{background:#1b5b79;color:white;border-color:#1b5b79}.status{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;margin-top:8px}.error{color:#a12727}
 main{width:min(1100px,calc(100vw - 32px));margin:18px auto 60px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.tile{position:relative;aspect-ratio:1;overflow:hidden;background:#dce1e6;border-radius:3px;cursor:grab}.tile:active{cursor:grabbing}.tile img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.caption-input{display:block;width:100%;font:inherit;padding:9px;border:1px solid #c5ced5;border-radius:4px;margin:5px 0 10px;background:white;color:#18212b}.caption-input:focus{outline:2px solid #4ea8de}.tile{position:relative;aspect-ratio:1;overflow:hidden;background:#dce1e6;border-radius:3px;cursor:grab}.tile:active{cursor:grabbing}.tile img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
 .tile.dragging{opacity:.45}.tile.target{outline:4px solid #4ea8de;outline-offset:-4px}.num{position:absolute;top:8px;left:8px;background:#17242bd9;color:white;padding:4px 8px;border-radius:4px;font-weight:650}
 .controls{position:absolute;right:8px;top:8px;display:flex;gap:3px}.controls button,.controls a{padding:5px 8px;background:#fffffff0;border:0;border-radius:4px;text-decoration:none;color:#17242b;font-size:14px}
 .label{position:absolute;bottom:0;left:0;right:0;padding:20px 10px 8px;color:white;background:linear-gradient(transparent,#000b);font-size:13px;pointer-events:none}
 @media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:500px){.grid{grid-template-columns:1fr}}
 </style>
-<header><h1>Photo order editor</h1><p>Drag a photo to its new position. The grid matches the gallery's square crop and reading order.</p>
+<header><h1>Photo gallery editor</h1><p>Drag photos to reorder them. Edit captions directly below each photo; leave blank to hide a caption.</p>
 <div class="toolbar"><button id="undo">Undo</button><button id="reset">Reset</button><button class="primary" id="publish">Save &amp; push</button><span id="count"></span></div>
 <div class="status" id="status" role="status" aria-live="polite"></div></header>
 <main><div class="grid" id="grid"></div></main>
 <script>
 const $=id=>document.getElementById(id);
-let photos=[], original=[], order=[], history=[], revision='', dragging=null, busy=false, pending=false;
+let photos=[], original=[], order=[], captions={}, originalCaptions={}, history=[], revision='', dragging=null, busy=false, pending=false;
 const token='__TOKEN__';
 const same=(a,b)=>a.length===b.length && a.every((v,i)=>v===b[i]);
 function status(msg,error=false){$('status').textContent=msg;$('status').classList.toggle('error',error)}
+function snapshot(){return {order:order.slice(),captions:{...captions}}}
+function changed(){return !same(order,original)||order.some(id=>captions[id]!==originalCaptions[id])}
 function update(){
- const changed=!same(order,original);
+ const dirty=changed();
  $('undo').disabled=busy||pending||!history.length;
- $('reset').disabled=busy||pending||!changed;
- $('publish').disabled=busy||(!changed&&!pending);
+ $('reset').disabled=busy||pending||!dirty;
+ $('publish').disabled=busy||(!dirty&&!pending);
  $('publish').textContent=pending?'Retry push':'Save & push';
- $('count').textContent=order.length+' photos · '+(pending?'local commit pending':changed?'unsaved order':'saved order');
+ $('count').textContent=order.length+' photos · '+(pending?'local commit pending':dirty?'unsaved changes':'saved');
 }
 function move(id,to){
  if(busy||pending)return;
  const from=order.indexOf(id);
  if(from<0||to<0||to>=order.length||from===to)return;
- history.push(order.slice());order.splice(from,1);order.splice(to,0,id);render();status('');
+ history.push(snapshot());order.splice(from,1);order.splice(to,0,id);render();status('');
 }
 function render(){
  const lookup=new Map(photos.map(p=>[p.id,p]));
  $('grid').replaceChildren(...order.map((id,i)=>{
-  const p=lookup.get(id), tile=document.createElement('article');
+  const p=lookup.get(id), card=document.createElement('article'), tile=document.createElement('div');
   tile.className='tile';tile.draggable=!busy&&!pending;tile.title=p.label;
   const img=document.createElement('img');img.src=p.thumb;img.alt=p.label;img.loading='lazy';img.draggable=false;
   const num=document.createElement('span');num.className='num';num.textContent=i+1;
-  const label=document.createElement('div');label.className='label';label.textContent=p.label;
+  const label=document.createElement('div');label.className='label';label.textContent=captions[id];label.hidden=!captions[id];
   const controls=document.createElement('div');controls.className='controls';
   for(const [text,delta,desc] of [['←',-1,'Move earlier'],['→',1,'Move later']]){
    const b=document.createElement('button');b.textContent=text;b.title=desc;b.setAttribute('aria-label',desc+' '+p.label);
@@ -207,31 +241,38 @@ function render(){
   tile.ondragleave=()=>tile.classList.remove('target');
   tile.ondrop=e=>{e.preventDefault();tile.classList.remove('target');const source=dragging;dragging=null;if(source)move(source,i)};
   tile.ondragend=()=>{dragging=null;document.querySelectorAll('.dragging,.target').forEach(x=>x.classList.remove('dragging','target'))};
-  return tile;
+  const field=document.createElement('input');field.type='text';field.className='caption-input';
+  field.maxLength=500;field.placeholder='Add caption…';field.value=captions[id];
+  field.setAttribute('aria-label','Caption for '+p.label);field.disabled=busy||pending;
+  field.oninput=()=>{history.push(snapshot());captions[id]=field.value;label.textContent=field.value;label.hidden=!field.value;update();};
+  card.append(tile,field);return card;
  }));update();
 }
-$('undo').onclick=()=>{if(history.length){order=history.pop();render();status('')}};
-$('reset').onclick=()=>{history.push(order.slice());order=original.slice();render();status('')};
+$('undo').onclick=()=>{if(history.length){const previous=history.pop();order=previous.order;captions=previous.captions;render();status('')}};
+$('reset').onclick=()=>{history.push(snapshot());order=original.slice();captions={...originalCaptions};render();status('')};
 $('publish').onclick=async()=>{
- if(!confirm(pending?'Retry publishing the local commit?':'Commit this photo order and push to origin/master?'))return;
+ if(!confirm(pending?'Retry publishing the local commit?':'Commit photo order and captions and push to origin/master?'))return;
  busy=true;render();status('Publishing…');
  try{
-  const res=await fetch('/api/publish',{method:'POST',headers:{'Content-Type':'application/json','X-Photo-Editor-Token':token},body:JSON.stringify({order,revision})});
+  const res=await fetch('/api/publish',{method:'POST',headers:{'Content-Type':'application/json','X-Photo-Editor-Token':token},body:JSON.stringify({order,revision,captions})});
   const data=await res.json();pending=!!data.pending;if(!res.ok)throw Error(data.error);
-  revision=data.revision;original=order.slice();history=[];status(data.message);
+  revision=data.revision;original=order.slice();originalCaptions={...captions};history=[];status(data.message);
  }catch(e){status(e.message,true)}finally{busy=false;render()}
 };
 async function init(){
  try{const res=await fetch('/api/state');const data=await res.json();if(!res.ok)throw Error(data.error);
- photos=data.photos;order=photos.map(p=>p.id);original=order.slice();revision=data.revision;pending=data.pending;render();
+ photos=data.photos;order=photos.map(p=>p.id);original=order.slice();captions=Object.fromEntries(photos.map(p=>[p.id,p.caption]));originalCaptions={...captions};revision=data.revision;pending=data.pending;render();
  if(pending)status('A local commit is waiting to be pushed.');
  }catch(e){status(e.message,true)}
 }
 update();init();
 </script></html>'''
 
-def make_handler(editor, token, port):
-    host = f"127.0.0.1:{port}"
+def make_handler(editor, token, port, origin=None, password=None):
+    origin = origin or f"http://127.0.0.1:{port}"
+    host = urlsplit(origin).netloc
+    expected_auth = ("Basic " + base64.b64encode(("photos:" + password).encode()).decode()
+                     if password else None)
     class Handler(BaseHTTPRequestHandler):
         def send_bytes(self, status, content, mime):
             self.send_response(status)
@@ -246,9 +287,23 @@ def make_handler(editor, token, port):
         def reply(self, status, obj):
             self.send_bytes(status, json.dumps(obj).encode(), "application/json; charset=utf-8")
 
-        def do_GET(self):
+        def authorized(self):
             if self.headers.get("Host") != host:
-                return self.reply(403, dict(error="Local host only"))
+                self.reply(403, dict(error="Unrecognized host"))
+                return False
+            if expected_auth and not secrets.compare_digest(
+                    self.headers.get("Authorization", "").encode(), expected_auth.encode()):
+                self.send_response(401)
+                self.send_header("WWW-Authenticate", 'Basic realm="Photo editor", charset="UTF-8"')
+                self.send_header("Cache-Control", "no-store")
+                self.send_header("Content-Length", "0")
+                self.end_headers()
+                return False
+            return True
+
+        def do_GET(self):
+            if not self.authorized():
+                return
             path = urlsplit(self.path).path
             try:
                 if path == "/":
@@ -264,8 +319,10 @@ def make_handler(editor, token, port):
                 self.reply(400, dict(error=str(e)))
 
         def do_POST(self):
-            if (self.path != "/api/publish" or self.headers.get("Host") != host
-                or self.headers.get("Origin") != "http://" + host
+            if not self.authorized():
+                return
+            if (self.path != "/api/publish"
+                or self.headers.get("Origin") != origin
                 or not secrets.compare_digest(self.headers.get("X-Photo-Editor-Token", ""), token)):
                 return self.reply(403, dict(error="Local editor requests only"))
             try:
@@ -275,7 +332,7 @@ def make_handler(editor, token, port):
                 body = json.loads(self.rfile.read(size))
                 if not isinstance(body, dict):
                     raise ValueError("Expected an object")
-                result = editor.publish(body.get("order"), body.get("revision"))
+                result = editor.publish(body.get("order"), body.get("revision"), body.get("captions"))
                 self.reply(200, dict(**result, pending=False))
             except (ValueError, OSError, RuntimeError) as e:
                 self.reply(409, dict(error=str(e), pending=bool(editor.pending)))
@@ -286,10 +343,20 @@ def main():
     parser.add_argument("--port", type=int, default=8765)
     parser.add_argument("--no-browser", action="store_true")
     args = parser.parse_args()
-    editor = Editor(ROOT)
+    origin = os.environ.get("PHOTO_EDITOR_ORIGIN")
+    password_file = os.environ.get("PHOTO_EDITOR_PASSWORD_FILE")
+    password = Path(password_file).read_text().strip() if password_file else None
+    if origin and (not password or len(password) < 16):
+        parser.error("Remote mode requires a password file with at least 16 characters")
+    if origin:
+        parsed = urlsplit(origin)
+        if parsed.scheme not in ("http", "https") or not parsed.netloc or parsed.path or parsed.query or parsed.fragment or parsed.username:
+            parser.error("PHOTO_EDITOR_ORIGIN must be an origin without path or credentials")
+    editor = Editor(ROOT, auto_sync=bool(origin))
     editor.state()  # Fail early on invalid gallery data.
-    url = f"http://127.0.0.1:{args.port}"
-    with HTTPServer(("127.0.0.1", args.port), make_handler(editor, secrets.token_hex(32), args.port)) as server:
+    url = origin or f"http://127.0.0.1:{args.port}"
+    bind = "0.0.0.0" if origin else "127.0.0.1"
+    with HTTPServer((bind, args.port), make_handler(editor, secrets.token_hex(32), args.port, origin, password)) as server:
         print("Photo editor: " + url, flush=True)
         if not args.no_browser:
             webbrowser.open(url)

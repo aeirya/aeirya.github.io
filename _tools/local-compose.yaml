@@ -1,0 +1,49 @@
+services:
+  editor:
+    build:
+      context: .
+      dockerfile: Local.Dockerfile
+    user: "${LOCAL_UID:-501}:${LOCAL_GID:-20}"
+    ports:
+      - "127.0.0.1:8767:8767"
+    volumes:
+      - ..:/workspace
+    secrets:
+      - github_token
+    environment:
+      GIT_AUTHOR_NAME: "${GIT_NAME:-Website editor}"
+      GIT_AUTHOR_EMAIL: "${GIT_EMAIL:-17977185+aeirya@users.noreply.github.com}"
+      GIT_COMMITTER_NAME: "${GIT_NAME:-Website editor}"
+      GIT_COMMITTER_EMAIL: "${GIT_EMAIL:-17977185+aeirya@users.noreply.github.com}"
+      GIT_CONFIG_COUNT: "4"
+      GIT_CONFIG_KEY_0: safe.directory
+      GIT_CONFIG_VALUE_0: /workspace
+      GIT_CONFIG_KEY_1: credential.helper
+      GIT_CONFIG_VALUE_1: ""
+      GIT_CONFIG_KEY_2: credential.helper
+      GIT_CONFIG_VALUE_2: /app/git-credential-photo
+      GIT_CONFIG_KEY_3: credential.useHttpPath
+      GIT_CONFIG_VALUE_3: "true"
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    restart: unless-stopped
+  jekyll:
+    profiles: [preview]
+    build:
+      context: ..
+      dockerfile: _tools/Jekyll.Dockerfile
+    user: "${LOCAL_UID:-501}:${LOCAL_GID:-20}"
+    environment:
+      HOME: /tmp
+    ports:
+      - "127.0.0.1:4000:4000"
+    volumes:
+      - ..:/workspace
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+secrets:
+  github_token:
+    file: "${WEBSITE_TOKEN_FILE:?Set WEBSITE_TOKEN_FILE to a token file outside the checkout}"
