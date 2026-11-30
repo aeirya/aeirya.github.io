@@ -11,8 +11,8 @@ author_profile: true
 
 
 - **Ongoing** — *Erasmus Mundus Masters Programme in Language & Communication Technologies (LCT)*  
-  - University of the Basque Country (UPV/EHU)  
-  - Charles University
+  - Year 1: University of the Basque Country (UPV/EHU)  
+  - Year 2: Charles University (Matfyz)
 - M.Sc. in Artificial Intelligence, Amirkabir University of Technology (2023–2024) — Withdrawn
 - B.Sc. in Computer Science, Sharif University of Technology (2023) — GPA: 17.05/20
 
