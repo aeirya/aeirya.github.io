@@ -143,5 +143,10 @@
     "height": 800,
     "src": "/assets/images/photos/thumbnails/photo_2026-11-30_18-35-43.jpg.webp",
     "width": 600
+  },
+  "/assets/images/photos/stained-glass.webp": {
+    "height": 800,
+    "src": "/assets/images/photos/thumbnails/stained-glass.webp.webp",
+    "width": 600
   }
 }
