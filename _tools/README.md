@@ -62,3 +62,52 @@ container uses a read-only root filesystem and runs without root privileges.
 
 To upgrade, pull the deployment checkout and repeat the compose up command with
 the same environment variables. To stop it, use compose down (without -v).
+
+## Local Mac website workspace
+
+Install/start Docker Desktop, then clone the website into a dedicated checkout:
+
+```bash
+git clone https://github.com/aeirya/aeirya.github.io.git ~/personal-website
+cd ~/personal-website
+bash _tools/local-start.sh
+```
+
+The first launch prompts for a fine-grained GitHub token restricted to
+`aeirya/aeirya.github.io` with Contents read/write. It is stored in
+`~/.config/aeirya-website/github_token` (mode 0600), outside the checkout.
+The service listens only on Mac localhost, port 8767. Open
+http://127.0.0.1:8767/ for the workspace or /photos/ for the gallery editor.
+
+Use **Save draft** on each page and **Save photo draft** in the gallery.
+Both edit the shared local checkout without creating commits. Review the
+combined diff and use **Publish to GitHub** to commit and fast-forward-push
+the saved changes to master. The editor rejects unsupported or staged/untracked
+files, detects remote changes, and never force-pushes. If remote master has
+advanced while drafts exist, reconcile using Git in the checkout before
+publishing; the editor does not resolve merge conflicts automatically.
+
+The source editor supports existing tracked Markdown, HTML, CSS, JS and
+navigation YAML files, but not arbitrary repository files, new files, or
+configuration changes. It is not a WYSIWYG CMS. You can edit other files or
+create pages manually in the local checkout and use normal Git commands to
+publish those changes.
+
+Optional Jekyll preview (separate container, first build installs gems):
+
+```bash
+bash _tools/local-start.sh preview
+open http://127.0.0.1:4000/
+```
+
+The preview serves the shared checkout and rebuilds on saved changes. The
+preview is separate from the editor and receives no GitHub token. The safe
+mode matches the GitHub Pages plugin whitelist. Changes made to the preview
+image's Gemfile require rebuilding. Stop only the preview with
+`bash _tools/local-start.sh stop-preview`, stop both with
+`bash _tools/local-start.sh down`, or inspect logs with
+`bash _tools/local-start.sh logs`.
+
+To update the tool when your checkout is clean, run
+`git pull --ff-only origin master` and rerun the launch command. Your checkout
+and saved drafts persist when containers stop.

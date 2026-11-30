@@ -8,10 +8,12 @@ sitemap: false
 
 <meta name="robots" content="noindex, nofollow">
 
-This is the private administration entry point for the photo gallery. Connect to the owner's Tailscale network before opening the editor.
+The photo editor now runs locally as part of the personal website workspace.
 
-[Open photo editor](http://100.88.82.87:8766){: .btn .btn--primary }
+[Open local photo editor](http://127.0.0.1:8767/photos/){: .btn .btn--primary }
 
-The editor requires a password. It runs on a private server, not on GitHub Pages.
+[Open local website workspace](http://127.0.0.1:8767/){: .btn }
+
+These links work only on a computer where the editor is running. See the [local Docker setup instructions](https://github.com/aeirya/aeirya.github.io/tree/master/_tools#local-mac-website-workspace).
 
 [Back to the photo gallery](/photos/)
