@@ -189,19 +189,20 @@ h1{font-size:21px;margin:0 0 5px}p{margin:5px 0;color:#586674}.toolbar{display:f
 button{font:inherit;border:1px solid #b8c2cd;background:white;border-radius:6px;padding:8px 12px;cursor:pointer;color:inherit}button:disabled{opacity:.45;cursor:default}
 .primary{background:#1b5b79;color:white;border-color:#1b5b79}.status{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;margin-top:8px}.error{color:#a12727}
 main{width:min(1100px,calc(100vw - 32px));margin:18px auto 60px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.grid.row-mode{display:flex;flex-direction:column;gap:14px}.photo-row{padding:8px;border:1px solid #c5ced5;border-radius:6px;background:#fff}.row-bar{display:flex;align-items:center;gap:6px;margin-bottom:8px}.row-bar strong{margin-right:auto}.row-handle{cursor:grab}.row-handle:active{cursor:grabbing}.photo-row.row-dragging{opacity:.45}.photo-row.row-target{outline:3px solid #4ea8de;outline-offset:1px}.row-photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.row-photos article{min-width:0}.row-photos .controls{flex-wrap:wrap;justify-content:flex-end;left:8px}.row-photos .caption-input{margin-bottom:0}
 .caption-input{display:block;width:100%;font:inherit;padding:9px;border:1px solid #c5ced5;border-radius:4px;margin:5px 0 10px;background:white;color:#18212b}.caption-input:focus{outline:2px solid #4ea8de}.tile{position:relative;aspect-ratio:1;overflow:hidden;background:#dce1e6;border-radius:3px;cursor:grab}.tile:active{cursor:grabbing}.tile img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
 .tile.dragging{opacity:.45}.tile.target{outline:4px solid #4ea8de;outline-offset:-4px}.num{position:absolute;top:8px;left:8px;background:#17242bd9;color:white;padding:4px 8px;border-radius:4px;font-weight:650}
 .controls{position:absolute;right:8px;top:8px;display:flex;gap:3px}.controls button,.controls a{padding:5px 8px;background:#fffffff0;border:0;border-radius:4px;text-decoration:none;color:#17242b;font-size:14px}
 .label{position:absolute;bottom:0;left:0;right:0;padding:20px 10px 8px;color:white;background:linear-gradient(transparent,#000b);font-size:13px;pointer-events:none}
 @media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:500px){.grid{grid-template-columns:1fr}}
 </style>
-<header><h1>Photo gallery editor</h1><p>Drag photos to reorder them. Edit captions directly below each photo; leave blank to hide a caption.</p>
-<div class="toolbar"><button id="undo">Undo</button><button id="reset">Reset</button><button class="primary" id="publish">Save &amp; push</button><span id="count"></span></div>
+<header><h1>Photo gallery editor</h1><p>Drag photos to reorder them, or switch to Move rows to rearrange three-photo groups. Edit captions directly below each photo; leave blank to hide a caption.</p>
+<div class="toolbar"><button id="undo">Undo</button><button id="reset">Reset</button><button class="primary" id="publish">Save &amp; push</button><button id="rows" type="button" aria-pressed="false">Move rows</button><span id="count"></span></div>
 <div class="status" id="status" role="status" aria-live="polite"></div></header>
 <main><div class="grid" id="grid"></div></main>
 <script>
 const $=id=>document.getElementById(id);
-let photos=[], original=[], order=[], captions={}, originalCaptions={}, history=[], revision='', dragging=null, busy=false, pending=false;
+let photos=[], original=[], order=[], captions={}, originalCaptions={}, history=[], revision='', dragging=null, rowDragging=null, rowMode=false, busy=false, pending=false;
 const token='__TOKEN__';
 const same=(a,b)=>a.length===b.length && a.every((v,i)=>v===b[i]);
 function status(msg,error=false){$('status').textContent=msg;$('status').classList.toggle('error',error)}
@@ -209,6 +210,9 @@ function snapshot(){return {order:order.slice(),captions:{...captions}}}
 function changed(){return !same(order,original)||order.some(id=>captions[id]!==originalCaptions[id])}
 function update(){
  const dirty=changed();
+ $('rows').disabled=busy||pending;
+ $('rows').setAttribute('aria-pressed',String(rowMode));
+ $('rows').textContent=rowMode?'Move individual photos':'Move rows';
  $('undo').disabled=busy||pending||!history.length;
  $('reset').disabled=busy||pending||!dirty;
  $('publish').disabled=busy||(!dirty&&!pending);
@@ -221,9 +225,28 @@ function move(id,to){
  if(from<0||to<0||to>=order.length||from===to)return;
  history.push(snapshot());order.splice(from,1);order.splice(to,0,id);render();status('');
 }
+function reorderedRows(items, from, to) {
+ const count=Math.floor(items.length/3);
+ if(!Number.isInteger(from)||!Number.isInteger(to)||from<0||to<0||from>=count||to>=count||from===to)return null;
+ const next=items.slice();
+ const row=next.splice(from*3,3);
+ next.splice(to*3,0,...row);
+ return next;
+}
+function moveRow(from,to){
+ if(busy||pending)return;
+ const next=reorderedRows(order,from,to);
+ if(!next)return;
+ history.push(snapshot());order=next;render();status('');
+}
+function clearRowDrag(){
+ rowDragging=null;
+ document.querySelectorAll('.row-dragging,.row-target').forEach(x=>x.classList.remove('row-dragging','row-target'));
+}
 function render(){
  const lookup=new Map(photos.map(p=>[p.id,p]));
- $('grid').replaceChildren(...order.map((id,i)=>{
+ const grid=$('grid');grid.classList.toggle('row-mode',rowMode);
+ const cards=order.map((id,i)=>{
   const p=lookup.get(id), card=document.createElement('article'), tile=document.createElement('div');
   tile.className='tile';tile.draggable=!busy&&!pending;tile.title=p.label;
   const img=document.createElement('img');img.src=p.thumb;img.alt=p.label;img.loading='lazy';img.draggable=false;
@@ -239,15 +262,38 @@ function render(){
   tile.ondragstart=e=>{if(busy||pending){e.preventDefault();return}dragging=id;e.dataTransfer.setData('text/plain',id);e.dataTransfer.effectAllowed='move';tile.classList.add('dragging')};
   tile.ondragover=e=>{if(dragging&&dragging!==id){e.preventDefault();e.dataTransfer.dropEffect='move';tile.classList.add('target')}};
   tile.ondragleave=()=>tile.classList.remove('target');
-  tile.ondrop=e=>{e.preventDefault();tile.classList.remove('target');const source=dragging;dragging=null;if(source)move(source,i)};
+  tile.ondrop=e=>{if(!dragging)return;e.preventDefault();tile.classList.remove('target');const source=dragging;dragging=null;move(source,i)};
   tile.ondragend=()=>{dragging=null;document.querySelectorAll('.dragging,.target').forEach(x=>x.classList.remove('dragging','target'))};
   const field=document.createElement('input');field.type='text';field.className='caption-input';
   field.maxLength=500;field.placeholder='Add caption…';field.value=captions[id];
   field.setAttribute('aria-label','Caption for '+p.label);field.disabled=busy||pending;
   field.oninput=()=>{history.push(snapshot());captions[id]=field.value;label.textContent=field.value;label.hidden=!field.value;update();};
   card.append(tile,field);return card;
- }));update();
+ });
+ if(!rowMode){grid.replaceChildren(...cards)}else{
+  const rows=[], count=Math.floor(cards.length/3);
+  for(let start=0;start<cards.length;start+=3){
+   const index=start/3, complete=index<count;
+   const group=document.createElement('section');group.className='photo-row';
+   const bar=document.createElement('div');bar.className='row-bar';
+   const title=document.createElement('strong');title.textContent='Row '+(index+1)+(complete?'':' (incomplete)');bar.append(title);
+   if(complete){
+    const handle=document.createElement('span');handle.className='row-handle';handle.textContent='⠿ Drag row';handle.title='Drag all three photos';handle.draggable=!busy&&!pending;
+    handle.ondragstart=e=>{if(busy||pending){e.preventDefault();return}rowDragging=index;e.dataTransfer.setData('text/plain','row:'+index);e.dataTransfer.effectAllowed='move';group.classList.add('row-dragging')};
+    handle.ondragend=clearRowDrag;bar.append(handle);
+    for(const [text,delta,desc] of [['↑',-1,'Move row up'],['↓',1,'Move row down']]){
+     const b=document.createElement('button');b.textContent=text;b.title=desc;b.setAttribute('aria-label',desc+' '+(index+1));b.disabled=busy||pending||index+delta<0||index+delta>=count;b.onclick=()=>moveRow(index,index+delta);bar.append(b);
+    }
+    group.ondragover=e=>{if(rowDragging!==null&&rowDragging!==index){e.preventDefault();e.dataTransfer.dropEffect='move';group.classList.add('row-target')}};
+    group.ondragleave=e=>{if(!group.contains(e.relatedTarget))group.classList.remove('row-target')};
+    group.ondrop=e=>{if(rowDragging===null)return;e.preventDefault();const source=rowDragging;clearRowDrag();moveRow(source,index)};
+   }
+   const inner=document.createElement('div');inner.className='row-photos';inner.append(...cards.slice(start,start+3));group.append(bar,inner);rows.push(group);
+  }
+  grid.replaceChildren(...rows);
+ }update();
 }
+$('rows').onclick=()=>{rowMode=!rowMode;render()};
 $('undo').onclick=()=>{if(history.length){const previous=history.pop();order=previous.order;captions=previous.captions;render();status('')}};
 $('reset').onclick=()=>{history.push(snapshot());order=original.slice();captions={...originalCaptions};render();status('')};
 $('publish').onclick=async()=>{
