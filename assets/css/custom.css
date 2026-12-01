@@ -592,3 +592,38 @@ body {
   opacity: 1;
   visibility: visible;
 }
+
+
+/* Gallery-only profile treatment: a small portrait in the title header,
+   with no reserved sidebar column. */
+.vibed-gallery-page .page {
+  float: none;
+  width: 100%;
+  max-width: 52rem;
+  padding-inline: 0;
+  margin-inline: auto;
+}
+.vibed-gallery-page .page__inner-wrap > header {
+  display: flow-root;
+}
+.vibed-gallery-page .page-header-avatar {
+  float: inline-end;
+  display: block;
+  width: 2.8rem;
+  height: 2.8rem;
+  margin-inline-start: 0.8rem;
+  border-radius: 50%;
+}
+.vibed-gallery-page .page-header-avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 2px 8px rgba(37,49,65,.14);
+}
+.vibed-gallery-page .page-header-avatar:focus-visible {
+  outline: 2px solid var(--duck-accent);
+  outline-offset: 3px;
+}
