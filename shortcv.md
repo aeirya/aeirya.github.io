@@ -21,7 +21,7 @@ author_profile: true
       <p class="cv-meta">Ongoing · Joint master's programme</p>
       <ul class="cv-compact-list">
         <li>Year 1 · <a href="https://www.ehu.eus/en/web/master/master-language-communication-technologies">University of the Basque Country (UPV/EHU)</a></li>
-        <li>Year 2 · <a href="https://ufal.mff.cuni.cz/lct/program-overview">Charles University (Matfyz)</a></li>
+        <li>Year 2 · <a href="https://ufal.mff.cuni.cz/lct/program-overview">Charles University, Faculty of Mathematics and Physics (Matfyz)</a></li>
       </ul>
     </div>
     <div class="cv-entry">
