@@ -110,7 +110,7 @@ author:
   avatar_main       : "/assets/images/me/black_coat.jpg"
   bio              : |
     🏛️ [EMLCT](https://lct-master.org): [UPV/EHU](https://ehu.eus/en/web/master/master-language-communication-technologies) & [Matfyz](https://ufal.mff.cuni.cz/lct/program-overview)
-    | 🎓 [B.Sc. CS @ Sharif Univ.](https://google.com/search?q=Sharif+University+of+Technology+computer+science)
+    | 🎓 [B.Sc. CS @ Sharif Univ.](https://www.google.com/search?q=Sharif+University+of+Technology+in+Iran)
     | 🔬 [Low-resource NLP](/research/)
 
   profile_education:
@@ -118,12 +118,11 @@ author:
       full: |
         [Erasmus Mundus Master in Language and Communication Technologies](https://lct-master.org)
 
-        Year 1: [University of the Basque Country (UPV/EHU)](https://www.ehu.eus/en/web/master/master-language-communication-technologies)
-
-        Year 2: [Charles University, Faculty of Mathematics and Physics (Matfyz)](https://ufal.mff.cuni.cz/lct/program-overview)
+        Y1: [University of the Basque Country](https://www.ehu.eus/en/web/master/master-language-communication-technologies)  
+        Y2: [Charles University](https://ufal.mff.cuni.cz/lct/program-overview)
     - short: "B.Sc. CS · Sharif University"
       full: |
-        Bachelor of Science in [Computer Science](https://math.sharif.ir) at [Sharif University of Technology](https://www.sharif.ir)
+        Bachelor of Science in [Computer Science](https://math.sharif.ir/) at [Sharif University of Technology](https://www.google.com/search?q=Sharif+University+of+Technology+in+Iran)
 
   # 📚 Computational linguistics
   # 👨‍💻 Computer Scientist
