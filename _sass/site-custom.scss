@@ -270,3 +270,15 @@
   .cv-skills p { margin: 0; }
   .cv-skills strong { display: block; }
 }
+
+
+// Reclaim part of the unused right gutter on the homepage only.
+.home-page .archive {
+  @include breakpoint($large) {
+    padding-inline-end: calc(#{$right-sidebar-width-narrow} * 0.45);
+  }
+
+  @include breakpoint($x-large) {
+    padding-inline-end: calc(#{$right-sidebar-width} * 0.45);
+  }
+}
