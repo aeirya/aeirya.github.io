@@ -12,6 +12,7 @@
       {% unless project.url contains '://' %}
         {% assign project_href = project.url | relative_url %}
       {% endunless %}
+      {% if project.source %}<div class="vibed-compact__entry">{% endif %}
       <a class="vibed-compact__item vibed-card--{{ project.theme | escape }}" href="{{ project_href | escape }}">
         <span class="vibed-compact__motif"{% if project.theme == 'type' %} lang="fa" dir="rtl"{% endif %} aria-hidden="true">{{ project.motif | escape }}</span>
         <span class="vibed-compact__content">
@@ -28,6 +29,10 @@
           {% endif %}
         </span>
       </a>
+      {% if project.source %}
+        <a class="vibed-source" href="{{ project.source | escape }}" title="View source code" aria-label="View source code for {{ project.title | escape }}"><i class="fab fa-github" aria-hidden="true"></i></a>
+        </div>
+      {% endif %}
     {% endfor %}
   </div>
 </section>
@@ -64,7 +69,7 @@
         </div>
       </a>
       {% if project.source %}
-        <a class="vibed-source" href="{{ project.source | escape }}"><i class="fab fa-github" aria-hidden="true"></i> Source code</a>
+        <a class="vibed-source" href="{{ project.source | escape }}" title="View source code" aria-label="View source code for {{ project.title | escape }}"><i class="fab fa-github" aria-hidden="true"></i></a>
       {% endif %}
       </div>
     {% endfor %}
