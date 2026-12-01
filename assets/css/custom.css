@@ -144,12 +144,12 @@ body {
   box-shadow: 0 10px 28px rgba(37, 49, 65, 0.16);
 }
 
-/* Keep profile text on the same type scale and font stack as the page. */
+/* Compact sidebar, using the same font family as the main content. */
 .sidebar .author__content,
 .sidebar .author__urls-wrapper {
   font-family: inherit;
-  font-size: 1rem;
-  line-height: 1.5;
+  font-size: 0.75rem;
+  line-height: 1.45;
 }
 
 .sidebar .author__bio,
@@ -165,7 +165,55 @@ body {
 
 .sidebar .author__name {
   font-family: inherit;
-  font-size: 1.1em;
+  font-size: 0.92rem;
+}
+
+/* Small outlined chevrons, aligned to the trailing edge instead of the native triangle. */
+.profile-disclosure > summary {
+  display: block;
+  position: relative;
+  list-style: none;
+  padding-inline-end: 1.25em;
+}
+
+.profile-disclosure > summary::-webkit-details-marker {
+  display: none;
+}
+
+.profile-disclosure > summary::marker {
+  content: "";
+}
+
+.profile-disclosure > summary::after {
+  content: "";
+  position: absolute;
+  inset-inline-end: 0.25em;
+  top: 0.52em;
+  width: 0.42em;
+  height: 0.42em;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.profile-disclosure[open] > summary::after {
+  transform: rotate(225deg);
+  top: 0.74em;
+}
+
+.profile-disclosure > summary:hover::after,
+.profile-disclosure > summary:focus-visible::after {
+  opacity: 1;
+}
+
+.sidebar .profile-disclosure__body {
+  margin-inline-start: 0.15em;
+}
+
+.sidebar .profile-contact summary {
+  margin-block: 0;
 }
 
 @media (max-width: 600px) {
