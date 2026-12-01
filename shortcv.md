@@ -31,7 +31,7 @@ author_profile: true
     </div>
     <div class="cv-entry">
       <h3>B.Sc. in Computer Science</h3>
-      <p><a href="https://www.sharif.ir">Sharif University of Technology</a> · <a href="https://math.sharif.ir">Department of Mathematical Sciences</a></p>
+      <p><a href="https://www.google.com/search?q=Sharif+University+of+Technology+in+Iran">Sharif University of Technology</a> · <a href="https://math.sharif.ir">Department of Mathematical Sciences</a></p>
       <p class="cv-meta">2018–2023 · GPA: 17.05/20</p>
     </div>
   </section>
@@ -50,7 +50,7 @@ author_profile: true
   <section class="cv-section" aria-labelledby="cv-teaching">
     <h2 id="cv-teaching">Teaching</h2>
     <div class="cv-entry">
-      <h3>Teaching Assistant · <a href="https://www.sharif.ir">Sharif University of Technology</a></h3>
+      <h3>Teaching Assistant · <a href="https://www.google.com/search?q=Sharif+University+of+Technology+in+Iran">Sharif University of Technology</a></h3>
       <p class="cv-meta">2020–2023</p>
       <details class="profile-disclosure">
         <summary>TA across multiple courses, including Machine Learning, Advanced Programming and Operating Systems</summary>
