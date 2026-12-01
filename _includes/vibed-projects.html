@@ -8,16 +8,26 @@
   <div class="vibed-compact__items">
     {% assign homepage_projects = site.data.vibed_projects | where: 'homepage', true %}
     {% for project in homepage_projects limit:4 %}
-      <div class="vibed-compact__entry">
-      <a class="vibed-compact__item vibed-card--{{ project.theme | escape }}" href="{{ project.url | relative_url }}">
+      {% assign project_href = project.url %}
+      {% unless project.url contains '://' %}
+        {% assign project_href = project.url | relative_url %}
+      {% endunless %}
+      <a class="vibed-compact__item vibed-card--{{ project.theme | escape }}" href="{{ project_href | escape }}">
         <span class="vibed-compact__motif"{% if project.theme == 'type' %} lang="fa" dir="rtl"{% endif %} aria-hidden="true">{{ project.motif | escape }}</span>
-        <span class="vibed-compact__title">{{ project.title | escape }}</span>
-        <span class="vibed-link-icon" aria-hidden="true">↗</span>
+        <span class="vibed-compact__content">
+          <span class="vibed-compact__title">{{ project.title | escape }} <span class="vibed-link-icon" aria-hidden="true">↗</span></span>
+          {% if project.caption and project.caption != '' %}
+            <span class="vibed-compact__caption">{{ project.caption | escape }}</span>
+          {% endif %}
+          {% if project.tags.size > 0 %}
+            <span class="vibed-tags" aria-label="Topics">
+              {% for tag in project.tags %}
+                <span class="vibed-tag">{{ tag | escape }}</span>
+              {% endfor %}
+            </span>
+          {% endif %}
+        </span>
       </a>
-      {% if project.caption and project.caption != '' %}
-        <span class="vibed-compact__caption">{{ project.caption | escape }}</span>
-      {% endif %}
-      </div>
     {% endfor %}
   </div>
 </section>
@@ -40,6 +50,13 @@
           <span class="vibed-category">{% if project.featured %}Featured · {% endif %}{{ project.category | escape }}</span>
           <h3>{{ project.title | escape }} <span class="vibed-link-icon" aria-hidden="true">↗</span></h3>
           <p>{{ project.description | escape }}</p>
+          {% if project.tags.size > 0 %}
+            <span class="vibed-tags" aria-label="Topics">
+              {% for tag in project.tags %}
+                <span class="vibed-tag">{{ tag | escape }}</span>
+              {% endfor %}
+            </span>
+          {% endif %}
         </div>
       </a>
       {% if project.source %}
