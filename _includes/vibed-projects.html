@@ -34,8 +34,12 @@
 {% else %}
 <section class="vibed-showcase" aria-label="Vibed by me projects">
   <p class="vibed-intro">Interactive websites, playful experiments, and ideas built with AI-assisted coding.</p>
-  <div class="vibed-grid">
-    {% for project in site.data.vibed_projects %}
+  {% assign project_groups = site.data.vibed_projects | group_by: 'section' %}
+  {% for group in project_groups %}
+  <section class="vibed-section" aria-labelledby="vibed-section-{{ forloop.index }}">
+    <h2 class="vibed-section__title" id="vibed-section-{{ forloop.index }}">{{ group.name | default: 'Other projects' | escape }}</h2>
+    <div class="vibed-grid">
+    {% for project in group.items %}
       {% assign project_href = project.url %}
       {% unless project.url contains '://' %}
         {% assign project_href = project.url | relative_url %}
@@ -64,7 +68,9 @@
       {% endif %}
       </div>
     {% endfor %}
-  </div>
+    </div>
+  </section>
+  {% endfor %}
 </section>
 {% endif %}
 {% endif %}
