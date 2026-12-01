@@ -8,7 +8,7 @@
   motif: "Ա · Ж · א · ب"
   featured: true
 - title: Script Normalization
-  tags: ["NLP", "Writing systems"]
+  tags: ["Paper presentation"]
   url: /script-normalization/
   homepage: true
   caption: interactive presentation
@@ -17,7 +17,7 @@
   theme: scripts
   motif: "Aa ↔ اب"
 - title: Nastaʿlīq
-  tags: ["Typography", "Writing systems"]
+  tags: ["Short read"]
   url: /nastaliq/
   homepage: true
   caption: learn more about this typography

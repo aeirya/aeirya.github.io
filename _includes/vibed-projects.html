@@ -20,7 +20,7 @@
             <span class="vibed-compact__caption">{{ project.caption | escape }}</span>
           {% endif %}
           {% if project.tags.size > 0 %}
-            <span class="vibed-tags" aria-label="Topics">
+            <span class="vibed-tags" aria-label="Project tags">
               {% for tag in project.tags %}
                 <span class="vibed-tag">{{ tag | escape }}</span>
               {% endfor %}
@@ -51,7 +51,7 @@
           <h3>{{ project.title | escape }} <span class="vibed-link-icon" aria-hidden="true">↗</span></h3>
           <p>{{ project.description | escape }}</p>
           {% if project.tags.size > 0 %}
-            <span class="vibed-tags" aria-label="Topics">
+            <span class="vibed-tags" aria-label="Project tags">
               {% for tag in project.tags %}
                 <span class="vibed-tag">{{ tag | escape }}</span>
               {% endfor %}
