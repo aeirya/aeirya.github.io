@@ -1,0 +1,12 @@
+- title: Script Normalization
+  url: /script-normalization/
+  category: Interactive seminar
+  description: Explore script variation, character mappings and NLP through interactive examples.
+  theme: scripts
+  motif: "Aa ↔ اب"
+- title: Nastaʿlīq
+  url: /nastaliq/
+  category: Visual explainer
+  description: Explore calligraphic writing, baselines, typefaces and digital text.
+  theme: type
+  motif: "نستعلیق"
