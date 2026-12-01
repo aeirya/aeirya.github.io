@@ -1,5 +1,14 @@
+- title: Script Atlas
+  url: /learn-writing-systems/
+  source: https://github.com/aeirya/learn-writing-systems
+  category: Writing systems
+  description: Explore alphabets, compare familiar and unfamiliar scripts, and practise reading and handwriting with interactive charts.
+  theme: atlas
+  motif: "Ա · Ж · א · ب"
+  featured: true
 - title: Script Normalization
   url: /script-normalization/
+  homepage: true
   caption: interactive presentation
   category: Interactive seminar
   description: Explore script variation, character mappings and NLP through interactive examples.
@@ -7,8 +16,50 @@
   motif: "Aa ↔ اب"
 - title: Nastaʿlīq
   url: /nastaliq/
+  homepage: true
   caption: learn more about this typography
   category: Visual explainer
   description: Explore calligraphic writing, baselines, typefaces and digital text.
   theme: type
   motif: "نستعلیق"
+- title: esponyol-inator
+  url: /esponyol-inator/
+  source: https://github.com/aeirya/esponyol-inator
+  category: Spanish learning
+  description: Customizable conjugation tables, guided quizzes, grammar, pronouns and practical vocabulary.
+  theme: spanish
+  motif: "hablo · hablé"
+- title: Bird’s-eye Czech
+  url: /birds-eye-czech/
+  source: https://github.com/aeirya/birds-eye-czech
+  category: Czech learning
+  description: A practical survival guide and a top-down map of Czech grammar for beginners.
+  theme: czech
+  motif: "č · ř · ě"
+- title: Czech Verb Lab
+  url: /czech-verb-table/
+  source: https://github.com/aeirya/czech-verb-table
+  category: Czech learning
+  description: Compare conjugations, stems, endings and aspect, then practise verb forms.
+  theme: czech
+  motif: "dělám · udělám"
+- title: Ten Days in Istanbul
+  url: /ten-days-in-istanbul/
+  source: https://github.com/aeirya/ten-days-in-istanbul
+  category: Turkish learning
+  description: Mission-based Turkish phrases for transport, shopping, food and everyday situations.
+  theme: turkish
+  motif: "Merhaba!"
+- title: Elements
+  url: http://154.211.2.250:47362/
+  category: Browser game · Development
+  description: An evolving 3D elemental combat and movement sandbox with four playable elements.
+  theme: elements
+  motif: "🔥 💧 🪨 🌪"
+- title: Gilaki Corpus Annotator
+  url: http://154.211.2.250/gilaki/
+  source: https://github.com/aeirya/gilaki-corpus-hub
+  category: Language technology
+  description: A collaborative web platform for collecting and validating Gilaki language data.
+  theme: corpus
+  motif: "[ verb ] ✓"
