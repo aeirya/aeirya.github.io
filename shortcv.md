@@ -52,7 +52,7 @@ author_profile: true
     <div class="cv-entry">
       <h3>Teaching Assistant · <a href="https://www.sharif.ir">Sharif University of Technology</a></h3>
       <p class="cv-meta">2020–2023</p>
-      <details class="profile-disclosure" data-hover-disclosure>
+      <details class="profile-disclosure">
         <summary>TA across multiple courses, including Machine Learning, Advanced Programming and Operating Systems</summary>
         <div class="profile-disclosure__body">
           <ul class="cv-compact-list">
