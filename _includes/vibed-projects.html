@@ -6,7 +6,8 @@
     <a class="vibed-compact__all" href="{{ '/vibed/' | relative_url }}">View all <span aria-hidden="true">→</span></a>
   </div>
   <div class="vibed-compact__items">
-    {% for project in site.data.vibed_projects limit:4 %}
+    {% assign homepage_projects = site.data.vibed_projects | where: 'homepage', true %}
+    {% for project in homepage_projects limit:4 %}
       <div class="vibed-compact__entry">
       <a class="vibed-compact__item vibed-card--{{ project.theme | escape }}" href="{{ project.url | relative_url }}">
         <span class="vibed-compact__motif"{% if project.theme == 'type' %} lang="fa" dir="rtl"{% endif %} aria-hidden="true">{{ project.motif | escape }}</span>
@@ -25,17 +26,26 @@
   <p class="vibed-intro">Interactive websites, playful experiments, and ideas built with AI-assisted coding.</p>
   <div class="vibed-grid">
     {% for project in site.data.vibed_projects %}
-      <a class="vibed-card vibed-card--{{ project.theme | escape }}" href="{{ project.url | relative_url }}">
+      {% assign project_href = project.url %}
+      {% unless project.url contains '://' %}
+        {% assign project_href = project.url | relative_url %}
+      {% endunless %}
+      <div class="vibed-gallery-entry{% if project.featured %} vibed-gallery-entry--featured{% endif %}">
+      <a class="vibed-card vibed-card--{{ project.theme | escape }}" href="{{ project_href | escape }}">
         <div class="vibed-art" aria-hidden="true">
           <span class="vibed-art__chrome"><b></b><b></b><b></b></span>
           <span class="vibed-art__motif"{% if project.theme == 'type' %} lang="fa" dir="rtl"{% endif %}>{{ project.motif | escape }}</span>
         </div>
         <div class="vibed-card__content">
-          <span class="vibed-category">{{ project.category | escape }}</span>
+          <span class="vibed-category">{% if project.featured %}Featured · {% endif %}{{ project.category | escape }}</span>
           <h3>{{ project.title | escape }} <span class="vibed-link-icon" aria-hidden="true">↗</span></h3>
           <p>{{ project.description | escape }}</p>
         </div>
       </a>
+      {% if project.source %}
+        <a class="vibed-source" href="{{ project.source | escape }}"><i class="fab fa-github" aria-hidden="true"></i> Source code</a>
+      {% endif %}
+      </div>
     {% endfor %}
   </div>
 </section>
