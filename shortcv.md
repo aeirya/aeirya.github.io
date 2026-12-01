@@ -17,22 +17,22 @@ author_profile: true
   <section class="cv-section" aria-labelledby="cv-education">
     <h2 id="cv-education">Education</h2>
     <div class="cv-entry">
-      <h3><a href="https://lct-master.org">Erasmus Mundus Master in Language and Communication Technologies (LCT)</a></h3>
+      <h3><a class="cv-external-link" href="https://lct-master.org" target="_blank" rel="noopener noreferrer" aria-label="Erasmus Mundus Master in Language and Communication Technologies (LCT) (opens in a new tab)">Erasmus Mundus Master in Language and Communication Technologies (LCT)<svg class="cv-link-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 5h6v6M19 5l-9 9M10 5H5v14h14v-5"/></svg></a></h3>
       <p class="cv-meta">Ongoing · Joint master's programme</p>
       <ul class="cv-compact-list">
-        <li>Year 1 · <a href="https://www.ehu.eus/en/web/master/master-language-communication-technologies">University of the Basque Country (UPV/EHU)</a></li>
-        <li>Year 2 · <a href="https://ufal.mff.cuni.cz/lct/program-overview">Charles University, Faculty of Mathematics and Physics (Matfyz)</a></li>
+        <li>Year 1 · <a class="cv-external-link" href="https://www.ehu.eus/en/web/master/master-language-communication-technologies" target="_blank" rel="noopener noreferrer" aria-label="University of the Basque Country (UPV/EHU) (opens in a new tab)">University of the Basque Country (UPV/EHU)<svg class="cv-link-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 5h6v6M19 5l-9 9M10 5H5v14h14v-5"/></svg></a></li>
+        <li>Year 2 · <a class="cv-external-link" href="https://ufal.mff.cuni.cz/lct/program-overview" target="_blank" rel="noopener noreferrer" aria-label="Charles University, Faculty of Mathematics and Physics (Matfyz) (opens in a new tab)">Charles University, Faculty of Mathematics and Physics (Matfyz)<svg class="cv-link-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 5h6v6M19 5l-9 9M10 5H5v14h14v-5"/></svg></a></li>
       </ul>
     </div>
     <div class="cv-entry">
       <h3>M.Sc. in Artificial Intelligence</h3>
-      <p><a href="https://aut.ac.ir/en">Amirkabir University of Technology</a></p>
+      <p><a class="cv-external-link" href="https://aut.ac.ir/en" target="_blank" rel="noopener noreferrer" aria-label="Amirkabir University of Technology (opens in a new tab)">Amirkabir University of Technology<svg class="cv-link-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 5h6v6M19 5l-9 9M10 5H5v14h14v-5"/></svg></a></p>
       <p class="cv-department">Computer Engineering Department</p>
       <p class="cv-meta">2023–2024 · Withdrawn</p>
     </div>
     <div class="cv-entry">
       <h3>B.Sc. in Computer Science</h3>
-      <p><a href="https://www.google.com/search?q=Sharif+University+of+Technology+in+Iran">Sharif University of Technology</a></p>
+      <p><a class="cv-external-link" href="https://www.google.com/search?q=Sharif+University+of+Technology+in+Iran" target="_blank" rel="noopener noreferrer" aria-label="Sharif University of Technology (opens in a new tab)">Sharif University of Technology<svg class="cv-link-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 5h6v6M19 5l-9 9M10 5H5v14h14v-5"/></svg></a></p>
       <p class="cv-department">Department of Mathematical Sciences</p>
       <p class="cv-meta">2018–2023 · GPA: 17.05/20</p>
     </div>
@@ -52,7 +52,7 @@ author_profile: true
   <section class="cv-section" aria-labelledby="cv-teaching">
     <h2 id="cv-teaching">Teaching</h2>
     <div class="cv-entry">
-      <h3>Teaching Assistant · <a href="https://www.google.com/search?q=Sharif+University+of+Technology+in+Iran">Sharif University of Technology</a></h3>
+      <h3>Teaching Assistant · <a class="cv-external-link" href="https://www.google.com/search?q=Sharif+University+of+Technology+in+Iran" target="_blank" rel="noopener noreferrer" aria-label="Sharif University of Technology (opens in a new tab)">Sharif University of Technology<svg class="cv-link-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 5h6v6M19 5l-9 9M10 5H5v14h14v-5"/></svg></a></h3>
       <p class="cv-meta">2020–2023</p>
       <details class="profile-disclosure">
         <summary>TA across multiple courses, including Machine Learning, Advanced Programming and Operating Systems</summary>
