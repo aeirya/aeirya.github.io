@@ -495,3 +495,7 @@ body {
 .vibed-section .vibed-grid {
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
 }
+
+
+.vibed-card--boardgame .vibed-art { color: #80613d; background: linear-gradient(135deg,#e9dbc0,#f6efe0); }
+.vibed-card--whiteboard .vibed-art { color: #455e72; background: linear-gradient(135deg,#e1edf0,#fafbfd); }
