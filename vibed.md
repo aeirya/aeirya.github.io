@@ -5,7 +5,8 @@ permalink: /vibed/
 classes:
   - wide
   - vibed-gallery-page
-author_profile: true
+author_profile: false
+header_avatar: true
 ---
 
 {% include vibed-projects.html %}

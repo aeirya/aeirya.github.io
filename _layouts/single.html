@@ -31,6 +31,16 @@ layout: default
     <div class="page__inner-wrap">
       {% unless page.header.overlay_color or page.header.overlay_image %}
         <header>
+          {% if page.header_avatar %}
+            {% assign header_author = page.author | default: page.authors[0] | default: site.author %}
+            {% assign header_author = site.data.authors[header_author] | default: header_author %}
+            {% assign header_avatar = header_author.avatar_alt | default: header_author.avatar_main | default: header_author.avatar %}
+            {% if header_avatar %}
+              <a class="page-header-avatar" href="{{ header_author.home | default: '/' | relative_url }}" aria-label="Back to homepage">
+                <img src="{{ header_avatar | relative_url }}" alt="{{ header_author.name | escape }}">
+              </a>
+            {% endif %}
+          {% endif %}
           {% if page.title -%}
           <h1 id="page-title" class="page__title p-name" itemprop="headline">
             <a href="{{ page.url | absolute_url }}" class="u-url" itemprop="url">{{ page.title | markdownify | remove: "<p>" | remove: "</p>" }}</a>
