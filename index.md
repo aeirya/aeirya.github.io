@@ -9,9 +9,10 @@ classes:
 
 [Master's student](https://lct-master.org) with focus on [__computational linguistics__](/research/) for __low-resource__ languages like [Gilaki](/gilaki/).
 
+<!-- | **📌 Featured** | **[&#127760; Gilaki Language Technologies](/gilaki/)**| -->
+<!-- | **Recent** | [Gilaki Verb Morphological Analyzer (WIP)](https://github.com/aeirya/gilaki-inflection)| -->
 
-| **📌 Featured** | **[&#127760; Gilaki Language Technologies](/gilaki/)**|
-| **Recent** | [Gilaki Verb Morphological Analyzer (WIP)](https://github.com/aeirya/gilaki-inflection)|
+| **Featured** | [Learn Writing Systems](/learn-writing-systems/) |
 | **Explore** | [&#128188; Portfolio](/portfolio/) · [&#128218; Research](/research/) · [&#128187; Code](https://github.com/aeirya) |
 
 <!-- · [🗂️ CV](/shortcv/) -->
