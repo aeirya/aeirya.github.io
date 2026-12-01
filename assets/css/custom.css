@@ -400,3 +400,25 @@ body {
 .vibed-card--type .vibed-compact__motif { color: #765334; background: #f5ecdb; }
 .vibed-compact__title { overflow-wrap: anywhere; }
 .vibed-gallery-page .vibed-showcase { margin-top: 0.5rem; }
+
+
+/* Expanded gallery: feature the flagship and keep project links independently usable. */
+.vibed-gallery-entry { display: flex; flex-direction: column; min-width: 0; gap: 0.3rem; }
+.vibed-gallery-entry > .vibed-card { flex: 1; }
+.vibed-gallery-entry--featured { grid-column: 1 / -1; }
+.vibed-grid .vibed-gallery-entry--featured > a.vibed-card { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr); align-items: stretch; }
+.vibed-gallery-entry--featured .vibed-art { min-height: 7rem; }
+.vibed-gallery-entry--featured .vibed-art__motif { font-size: 2rem; }
+.vibed-gallery-entry--featured .vibed-card__content { align-self: center; padding: 1rem; }
+.vibed-gallery-entry--featured .vibed-card__content h3 { font-size: 1.15rem; }
+.vibed-gallery-entry a.vibed-source { align-self: flex-end; color: var(--duck-muted); font-size: 0.65rem; text-decoration: none; }
+.vibed-gallery-entry a.vibed-source:hover { text-decoration: underline; }
+.vibed-card--atlas .vibed-art { color: #355178; background: linear-gradient(135deg,#dce8f8,#f0f3ff); }
+.vibed-card--spanish .vibed-art { color: #973c3c; background: linear-gradient(135deg,#f8e0d9,#fff4d8); }
+.vibed-card--czech .vibed-art { color: #365b88; background: linear-gradient(135deg,#dce9f5,#f4f6fb); }
+.vibed-card--turkish .vibed-art { color: #a63e52; background: linear-gradient(135deg,#f8dfe3,#fff3ed); }
+.vibed-card--elements .vibed-art { color: #e7eafa; background: linear-gradient(135deg,#243d4a,#34485f 55%,#65533d); }
+.vibed-card--corpus .vibed-art { color: #346846; background: linear-gradient(135deg,#dfeee0,#f4f8e7); }
+@media (max-width: 550px) {
+  .vibed-grid .vibed-gallery-entry--featured > a.vibed-card { display: block; }
+}
