@@ -144,9 +144,28 @@ body {
   box-shadow: 0 10px 28px rgba(37, 49, 65, 0.16);
 }
 
-.author__content,
-.author__urls-wrapper {
-  font-size: 0.92rem;
+/* Keep profile text on the same type scale and font stack as the page. */
+.sidebar .author__content,
+.sidebar .author__urls-wrapper {
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.sidebar .author__bio,
+.sidebar .author__bio p,
+.sidebar .author__urls,
+.sidebar .author__urls li,
+.sidebar .author__urls a,
+.sidebar .profile-disclosure summary {
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.sidebar .author__name {
+  font-family: inherit;
+  font-size: 1.1em;
 }
 
 @media (max-width: 600px) {
