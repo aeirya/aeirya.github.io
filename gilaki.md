@@ -7,11 +7,7 @@ classes:
 author_profile: true
 ---
 
-<div class="notice--warning" markdown="1">
-**WORK IN PROGRESS — ACTIVE DEVELOPMENT**
-
-All projects listed below are in early development. Features, datasets and documentation may change as development progresses. Contributions and feedback are welcome!
-</div>
+**All projects are currently in early development.** Contributions and feedback are welcome!
 
 Recent repositories for Gilaki language technologies:
 - [Morphological analyzer for Gilaki verbs](https://github.com/aeirya/gilaki-inflection)
