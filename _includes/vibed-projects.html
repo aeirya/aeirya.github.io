@@ -1,0 +1,21 @@
+{% if site.data.vibed_projects.size > 0 %}
+<section class="vibed-showcase" aria-labelledby="vibed-heading">
+  <h2 id="vibed-heading" class="archive__subtitle"><i class="fas fa-fw fa-bolt" aria-hidden="true"></i> Vibed by me</h2>
+  <p class="vibed-intro">Interactive websites, playful experiments, and ideas built with AI-assisted coding.</p>
+  <div class="vibed-grid">
+    {% for project in site.data.vibed_projects %}
+      <a class="vibed-card vibed-card--{{ project.theme | escape }}" href="{{ project.url | relative_url }}">
+        <div class="vibed-art" aria-hidden="true">
+          <span class="vibed-art__chrome"><b></b><b></b><b></b></span>
+          <span class="vibed-art__motif"{% if project.theme == 'type' %} lang="fa" dir="rtl"{% endif %}>{{ project.motif | escape }}</span>
+        </div>
+        <div class="vibed-card__content">
+          <span class="vibed-category">{{ project.category | escape }}</span>
+          <h3>{{ project.title | escape }} <span class="vibed-link-icon" aria-hidden="true">↗</span></h3>
+          <p>{{ project.description | escape }}</p>
+        </div>
+      </a>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
