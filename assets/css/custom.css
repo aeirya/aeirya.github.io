@@ -609,8 +609,9 @@ body {
 .vibed-gallery-page .page-header-avatar {
   float: inline-end;
   display: block;
-  width: 3.8rem;
-  height: 3.8rem;
+  width: clamp(90px, 16vw, 160px);
+  height: auto;
+  aspect-ratio: 1;
   margin-inline-start: 0.8rem;
   border-radius: 50%;
 }
