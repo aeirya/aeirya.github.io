@@ -64,23 +64,26 @@
   theme: turkish
   motif: "Merhaba!"
 - title: Ērān
+  status: Early development
   section: "Games"
   tags: ["Board game", "Browser demo"]
   url: /strategy-boardgame/
   source: https://github.com/aeirya/strategy-boardgame
-  category: Strategy game · Prototype
+  category: Strategy game
   description: An original magical-antiquity strategy board game built on a configurable tabletop rules engine. The browser demo runs locally in one tab.
   theme: boardgame
   motif: "⬡ · ⬢ · ⬡"
 - title: Elements
+  status: Early development
   section: "Games"
   tags: ["Game", "3D"]
   url: http://154.211.2.250:47362/
-  category: Browser game · Development
+  category: Browser game
   description: An evolving 3D elemental combat and movement sandbox with four playable elements.
   theme: elements
   motif: "火 · 水 · 土 · 風"
 - title: Gilaki Corpus Annotator
+  status: Early development
   section: "Language & research"
   tags: ["NLP", "Corpus tools"]
   url: http://154.211.2.250/gilaki/

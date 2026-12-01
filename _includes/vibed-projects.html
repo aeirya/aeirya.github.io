@@ -20,8 +20,9 @@
           {% if project.caption and project.caption != '' %}
             <span class="vibed-compact__caption">{{ project.caption | escape }}</span>
           {% endif %}
-          {% if project.tags.size > 0 %}
+          {% if project.tags.size > 0 or project.status %}
             <span class="vibed-tags" aria-label="Project tags">
+              {% if project.status %}<span class="vibed-tag vibed-tag--status" title="Unfinished; may be unstable or incomplete">{{ project.status | escape }}</span>{% endif %}
               {% for tag in project.tags %}
                 <span class="vibed-tag">{{ tag | escape }}</span>
               {% endfor %}
@@ -63,10 +64,11 @@
             </div>
           </div>
           <p>{{ project.description | escape }}</p>
-          {% if project.tags.size > 0 or project.source %}
+          {% if project.tags.size > 0 or project.source or project.status %}
           <div class="vibed-card__footer">
-            {% if project.tags.size > 0 %}
+            {% if project.tags.size > 0 or project.status %}
               <span class="vibed-tags" aria-label="Project tags">
+                {% if project.status %}<span class="vibed-tag vibed-tag--status" title="Unfinished; may be unstable or incomplete">{{ project.status | escape }}</span>{% endif %}
                 {% for tag in project.tags %}
                   <span class="vibed-tag">{{ tag | escape }}</span>
                 {% endfor %}
