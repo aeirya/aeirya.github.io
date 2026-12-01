@@ -41,8 +41,7 @@ if [[ "$action" == up || "$action" == preview ]]; then
 fi
 compose=(docker compose -p aeirya-website -f "$here/local-compose.yaml" --profile preview)
 case "$action" in
-    up) "${compose[@]}" up -d --build editor ;;
-    preview) "${compose[@]}" up -d --build editor jekyll ;;
+    up|preview) "${compose[@]}" up -d --build editor jekyll ;;
     stop-preview) "${compose[@]}" stop jekyll ;;
     down) "${compose[@]}" down ;;
     logs) "${compose[@]}" logs --tail=100 ;;

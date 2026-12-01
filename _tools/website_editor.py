@@ -6,8 +6,11 @@ import os
 from pathlib import Path, PurePosixPath
 import secrets
 import subprocess
-from http.server import BaseHTTPRequestHandler, HTTPServer
+import threading
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from urllib.error import HTTPError, URLError
 from urllib.parse import parse_qs, urlsplit
+from urllib.request import Request, urlopen
 
 from photo_editor import Editor, GALLERY, HTML as PHOTO_HTML, atomic_write, digest, git, reorder
 
@@ -48,10 +51,12 @@ class Workspace:
         self.root = root.resolve()
         self.remote = remote
         self.gallery = Editor(self.root)
+        self.write_lock = threading.Lock()
 
     def verify(self):
-        if git(self.root, "branch", "--show-current") != "master":
-            raise RuntimeError("The dedicated workspace must be on master")
+        branch = git(self.root, "branch", "--show-current")
+        if not branch:
+            raise RuntimeError("Check out a local branch to use the website workspace.")
         allowed = GITHUB_ORIGINS if self.remote == REMOTE else {self.remote}
         for kind, args in (("origin", ()), ("push", ("--push",))):
             urls = git(self.root, "remote", "get-url", "--all", *args, "origin").splitlines()
@@ -63,6 +68,7 @@ class Workspace:
         if self.remote == REMOTE and git(self.root, "ls-remote", "--get-url", REMOTE) != REMOTE:
             raise RuntimeError("A local Git URL rewrite redirects the editor's HTTPS endpoint. "
                                "Remove that rewrite from this checkout or use a clean clone.")
+        return branch
 
     def pages(self):
         return sorted(p for p in names(self.root, "ls-files", "-z")
@@ -101,30 +107,76 @@ class Workspace:
         return {"message": "Photo draft saved locally", "revision": digest(updated), "pending": False}
 
     def status(self):
-        self.verify()
-        changed = names(self.root, "diff", "--name-only", "-z", "HEAD")
+        branch = self.verify()
+        changed = names(self.root, "diff", "--no-renames", "--name-only", "-z", "HEAD")
         untracked = names(self.root, "ls-files", "--others", "--exclude-standard", "-z")
         staged = names(self.root, "diff", "--cached", "--name-only", "-z")
-        ahead = git(self.root, "log", "--oneline", "origin/master..HEAD")
+        remote_ref = "refs/remotes/origin/" + branch
+        ahead = (git(self.root, "log", "--oneline", remote_ref + "..HEAD")
+                 if git(self.root, "for-each-ref", "--count=1", "--format=%(refname)", remote_ref) == remote_ref
+                 else "")
         return {"changed": changed, "untracked": untracked, "staged": staged,
-                "ahead": ahead, "diff": git(self.root, "diff", "--no-ext-diff", "HEAD")[:150000],
+                "ahead": ahead, "branch": branch,
+                "diff": git(self.root, "--literal-pathspecs", "diff", "--no-ext-diff", "HEAD",
+                            "--", *changed)[:150000] if changed else "",
                 "head": git(self.root, "rev-parse", "--short", "HEAD")}
 
-    def fetch(self):
-        self.verify()
-        git(self.root, "fetch", "--no-tags", self.remote,
-            "+refs/heads/master:refs/remotes/origin/master")
-        return git(self.root, "rev-parse", "refs/remotes/origin/master")
+    def fetch(self, branch="master", *, all_branches=False):
+        if all_branches:
+            git(self.root, "fetch", "--no-tags", "--prune", self.remote,
+                "+refs/heads/*:refs/remotes/origin/*")
+        else:
+            git(self.root, "fetch", "--no-tags", self.remote,
+                f"+refs/heads/{branch}:refs/remotes/origin/{branch}")
+        try:
+            return git(self.root, "rev-parse", "--verify", "refs/remotes/origin/" + branch)
+        except RuntimeError as error:
+            raise RuntimeError(f"Fetched GitHub branches. The current branch ({branch}) has no match on GitHub.") from error
 
     def sync(self):
-        remote = self.fetch()
-        current = self.status()
-        if current["changed"] or current["untracked"] or current["ahead"]:
-            raise RuntimeError("Local drafts or commits exist; publish or reconcile them before syncing")
-        git(self.root, "merge", "--ff-only", remote)
-        return {"message": "Synced with origin/master"}
+        branch = self.verify()
+        remote = self.fetch(branch, all_branches=True)
+        if self.verify() != branch:
+            raise RuntimeError("The checked-out branch changed during fetch. Fetch again to update it.")
+        head = git(self.root, "rev-parse", "HEAD")
+        if head == remote:
+            return {"message": f"{branch} is up to date with GitHub."}
+        if git(self.root, "rev-list", "--max-count=1", remote + ".." + head):
+            raise RuntimeError(f"Fetched GitHub branches. {branch} has local commits and cannot fast-forward.")
+        if names(self.root, "diff", "--cached", "--name-only", "-z"):
+            raise RuntimeError("Fetched GitHub branches. Commit or unstage changes before updating this branch.")
+        try:
+            git(self.root, "merge", "--ff-only", "--no-overwrite-ignore", remote)
+        except RuntimeError as error:
+            raise RuntimeError(f"Fetched GitHub branches. Could not update {branch}: {error}") from error
+        return {"message": f"Updated {branch} to {remote[:8]} from GitHub."}
+
+    def rebuild_preview(self):
+        endpoint = os.environ.get("WEBSITE_PREVIEW_URL")
+        if not endpoint:
+            raise RuntimeError("Start the local workspace with bash _tools/local-start.sh up to enable the preview.")
+        request = Request(endpoint, method="POST", headers={"X-Jekyll-Preview": "rebuild"})
+        try:
+            with urlopen(request, timeout=100):
+                return {"message": "Jekyll preview rebuilt."}
+        except HTTPError as error:
+            detail = error.read(4000).decode(errors="replace").strip()
+            raise RuntimeError(detail or f"Jekyll returned HTTP {error.code}.") from error
+        except (URLError, TimeoutError) as error:
+            raise RuntimeError("Could not reach Jekyll. Start the preview with bash _tools/local-start.sh up and try again.") from error
+
+    def update_preview(self, result):
+        if not os.environ.get("WEBSITE_PREVIEW_URL"):
+            return result
+        try:
+            result["message"] += " " + self.rebuild_preview()["message"]
+        except RuntimeError as error:
+            result["preview_error"] = f"Jekyll preview failed to rebuild. {error}"
+        return result
 
     def publish(self, message):
+        if self.verify() != "master":
+            raise RuntimeError("Publishing the public website requires the master branch.")
         if not isinstance(message, str) or not message.strip() or len(message) > 200 or "\n" in message:
             raise ValueError("Enter a one-line commit message")
         remote = self.fetch()
@@ -161,6 +213,8 @@ PHOTO = (PHOTO_HTML
     .replace("Save &amp; push", "Save photo draft")
     .replace("Save & push", "Save photo draft")
     .replace("Commit photo order and captions and push to origin/master?", "Save photo order and captions locally?")
+    .replace("status('Publishing…');", "status('Saving and rebuilding the preview…');")
+    .replace("status(data.message);", "status([data.message,data.preview_error].filter(Boolean).join(' '),!!data.preview_error);")
     .replace("Photo gallery editor</h1>", 'Photo gallery editor</h1><p><a href="/">← Website workspace / publish</a></p>')
     .replace("saved order", "saved draft")
     .replace("update();init();", "window.addEventListener('beforeunload',e=>{if(changed()){e.preventDefault();e.returnValue=''}});update();init();"))
@@ -189,35 +243,85 @@ small{color:#586674}.wide{grid-column:2}.error{color:#a12727}
 <header><h1>Personal website workspace</h1><nav>
 <a class="link" href="/photos/">Photo gallery</a>
 <a class="link" href="http://127.0.0.1:4000/" target="_blank" rel="noopener">Jekyll preview ↗</a>
-<button id="sync">Sync from GitHub</button><button id="review">Refresh changes</button>
+<button id="rebuild">Rebuild preview</button>
+<button id="sync">Fetch from GitHub</button>
 <button class="primary" id="publish">Publish to GitHub</button><small id="head"></small>
 </nav><div id="status" role="status" aria-live="polite"></div></header>
 <main><aside><h2>Pages and site files</h2><input id="filter" placeholder="Find a page…"><div id="pages"></div></aside>
 <section><div class="bar"><h2 id="filename">Select a page</h2><button class="primary" id="save" disabled>Save draft</button><button id="reload" disabled>Reload</button></div>
 <textarea id="source" disabled spellcheck="false" aria-label="Page source"></textarea>
-<small>Markdown, YAML, HTML, CSS and JavaScript source. Save drafts before opening preview or publishing.</small></section>
-<section class="wide"><h2>Local changes</h2><div id="changes"></div><pre id="diff"></pre>
+<small>Save a draft to update the preview. Use Rebuild preview after editing files outside the editor.</small></section>
+<section class="wide"><h2>Saved changes</h2><div id="changes"></div>
+<details><summary>Review file diff</summary><pre id="diff"></pre></details>
+<button id="review">Refresh change list</button>
 <label for="message">Commit message</label><input id="message" value="Update personal website"></section></main>
 <script>
 const $=id=>document.getElementById(id),token='__TOKEN__';
-let files=[],active=null,revision='',saved='',busy=false;
+let files=[],active=null,revision='',saved='',branch='',busy=false;
 function dirty(){return active!==null&&$('source').value!==saved}
 function notice(message,error=false){$('status').textContent=message;$('status').classList.toggle('error',error)}
+function report(result){
+ notice([result.message,result.preview_error].filter(Boolean).join(' '),!!result.preview_error);
+}
 async function api(url,body){
  const opts=body===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json','X-Website-Token':token},body:JSON.stringify(body)};
  const res=await fetch(url,opts),data=await res.json();if(!res.ok)throw Error(data.error||'Request failed');return data;
 }
-function buttons(){for(const id of ['sync','review','publish'])$(id).disabled=busy;$('save').disabled=busy||!dirty();$('reload').disabled=busy||!active;$('source').disabled=busy||!active}
+function buttons(){
+ for(const id of ['sync','review','rebuild'])$(id).disabled=busy;
+ $('publish').disabled=busy||branch!=='master';
+ $('save').disabled=busy||!dirty();
+ $('reload').disabled=busy||!active;
+ $('source').disabled=busy||!active;
+}
 async function run(fn){if(busy)return;busy=true;buttons();try{await fn()}catch(e){notice(e.message,true)}finally{busy=false;buttons()}}
 function list(){const query=$('filter').value.toLowerCase();$('pages').replaceChildren(...files.filter(p=>p.toLowerCase().includes(query)).map(p=>{const b=document.createElement('button');b.textContent=p;b.classList.toggle('selected',p===active);b.onclick=()=>openPage(p);return b}))}
 async function load(path){const data=await api('/api/page?path='+encodeURIComponent(path));active=path;revision=data.revision;saved=data.content;$('source').value=saved;$('filename').textContent=path;list()}
 function openPage(path){if(dirty()&&!confirm('Discard unsaved text?'))return;run(()=>load(path))}
-async function refresh(){const [pages,s]=await Promise.all([api('/api/pages'),api('/api/status')]);files=pages.files;list();$('head').textContent='HEAD '+s.head;$('changes').textContent=[...s.changed.map(x=>'Modified: '+x),...s.staged.map(x=>'Staged: '+x),...s.untracked.map(x=>'Untracked: '+x),s.ahead?'Unpublished commits:\n'+s.ahead:''].filter(Boolean).join('\n')||'No saved local changes';$('changes').style.whiteSpace='pre-wrap';$('diff').textContent=s.diff||'No uncommitted diff'}
+async function refresh(){
+ const [pages,s]=await Promise.all([api('/api/pages'),api('/api/status')]);
+ files=pages.files;
+ branch=s.branch;
+ list();
+ $('head').textContent=branch+' · '+s.head;
+ $('publish').title=branch==='master'?'':'Publishing requires the master branch.';
+ $('changes').textContent=[...s.changed.map(x=>'Modified: '+x),...s.staged.map(x=>'Staged: '+x),
+  ...s.untracked.map(x=>'Untracked: '+x),s.ahead?'Unpublished commits:\n'+s.ahead:''].filter(Boolean).join('\n')||'No saved local changes';
+ $('changes').style.whiteSpace='pre-wrap';
+ $('diff').textContent=s.diff||'No uncommitted diff';
+}
 $('source').oninput=buttons;$('filter').oninput=list;
-$('save').onclick=()=>run(async()=>{const data=await api('/api/save',{path:active,content:$('source').value,revision});saved=$('source').value;revision=data.revision;notice(data.message);await refresh()});
+$('save').onclick=()=>run(async()=>{
+ notice('Saving and rebuilding the preview…');
+ const data=await api('/api/save',{path:active,content:$('source').value,revision});
+ saved=$('source').value;
+ revision=data.revision;
+ report(data);
+ await refresh();
+});
 $('reload').onclick=()=>openPage(active);
 $('review').onclick=()=>run(refresh);
-$('sync').onclick=()=>{if(dirty()){notice('Save or discard unsaved text first.',true);return}run(async()=>{notice((await api('/api/sync',{})).message);await refresh();if(active)await load(active)})};
+$('rebuild').onclick=()=>run(async()=>{
+ notice('Rebuilding the preview from saved files…');
+ report(await api('/api/rebuild-preview',{}));
+ await refresh();
+});
+$('sync').onclick=()=>{
+ if(dirty()){notice('Save or discard unsaved text first.',true);return}
+ run(async()=>{
+  notice('Fetching from GitHub…');
+  const result=await api('/api/sync',{});
+  await refresh();
+  if(active && files.includes(active)) {
+   await load(active);
+  } else if(active) {
+   active=null;
+   $('source').value='';
+   $('filename').textContent='Select a page';
+  }
+  report(result);
+ });
+};
 $('publish').onclick=()=>{if(dirty()){notice('Save the current draft first.',true);return}if(!confirm('Commit all saved supported changes and push to GitHub master?'))return;run(async()=>{try{notice((await api('/api/git-publish',{message:$('message').value})).message)}finally{await refresh()}})};
 window.addEventListener('beforeunload',e=>{if(dirty()){e.preventDefault();e.returnValue=''}});
 buttons();run(refresh);
@@ -279,16 +383,21 @@ def make_handler(workspace, port, token):
                 b = json.loads(self.rfile.read(length))
                 if not isinstance(b, dict):
                     raise ValueError("Expected object")
-                if self.path == "/api/save":
-                    result = workspace.save_page(b.get("path"), b.get("content"), b.get("revision"))
-                elif self.path == "/api/publish":
-                    result = workspace.save_photos(b.get("order"), b.get("captions"), b.get("revision"))
-                elif self.path == "/api/sync":
-                    result = workspace.sync()
-                elif self.path == "/api/git-publish":
-                    result = workspace.publish(b.get("message"))
-                else:
-                    return self.reply(404, {"error": "Not found"})
+                with workspace.write_lock:
+                    if self.path == "/api/save":
+                        result = workspace.update_preview(
+                            workspace.save_page(b.get("path"), b.get("content"), b.get("revision")))
+                    elif self.path == "/api/publish":
+                        result = workspace.update_preview(
+                            workspace.save_photos(b.get("order"), b.get("captions"), b.get("revision")))
+                    elif self.path == "/api/sync":
+                        result = workspace.update_preview(workspace.sync())
+                    elif self.path == "/api/rebuild-preview":
+                        result = workspace.rebuild_preview()
+                    elif self.path == "/api/git-publish":
+                        result = workspace.publish(b.get("message"))
+                    else:
+                        return self.reply(404, {"error": "Not found"})
                 self.reply(200, result)
             except (ValueError, RuntimeError, OSError, subprocess.SubprocessError) as e:
                 self.reply(409, {"error": str(e), "pending": False})
@@ -301,6 +410,6 @@ if __name__ == "__main__":
     args = parser.parse_args()
     workspace = Workspace(ROOT)
     workspace.verify()
-    with HTTPServer((args.bind, args.port), make_handler(workspace, args.port, secrets.token_hex(32))) as server:
+    with ThreadingHTTPServer((args.bind, args.port), make_handler(workspace, args.port, secrets.token_hex(32))) as server:
         print(f"Website workspace: http://127.0.0.1:{args.port}", flush=True)
         server.serve_forever()

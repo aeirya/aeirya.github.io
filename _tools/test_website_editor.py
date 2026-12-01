@@ -82,8 +82,8 @@ class WebsiteEditorTests(unittest.TestCase):
             self.ws.get_page("_config.yml")
         with self.assertRaises(ValueError):
             self.ws.get_page("../index.md")
-        with self.assertRaises(RuntimeError):
-            self.ws.sync()
+        self.assertIn("up to date", self.ws.sync()["message"])
+        self.assertEqual((self.root / "index.md").read_text(), "Draft\n")
         (self.root / "_config.yml").write_text("title: Changed\n")
         with self.assertRaisesRegex(RuntimeError, "outside supported"):
             self.ws.publish("Do not commit")

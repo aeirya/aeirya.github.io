@@ -11,6 +11,7 @@ services:
     secrets:
       - github_token
     environment:
+      WEBSITE_PREVIEW_URL: "http://jekyll:4000/__preview/rebuild"
       GIT_AUTHOR_NAME: "${GIT_NAME:-Website editor}"
       GIT_AUTHOR_EMAIL: "${GIT_EMAIL:-17977185+aeirya@users.noreply.github.com}"
       GIT_COMMITTER_NAME: "${GIT_NAME:-Website editor}"
@@ -44,6 +45,7 @@ services:
       - ..:/workspace
     cap_drop: [ALL]
     security_opt: [no-new-privileges:true]
+    restart: unless-stopped
 secrets:
   github_token:
     file: "${WEBSITE_TOKEN_FILE:?Set WEBSITE_TOKEN_FILE to a token file outside the checkout}"

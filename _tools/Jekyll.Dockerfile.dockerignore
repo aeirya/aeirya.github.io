@@ -1,2 +1,4 @@
 *
 !Gemfile
+!_tools/
+!_tools/jekyll_preview.py

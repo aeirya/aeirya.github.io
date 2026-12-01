@@ -98,6 +98,9 @@ uses its own HTTPS connection for sync and publishing, leaving your
 configured remote unchanged.
 The service listens only on Mac localhost, port 8767. Open
 http://127.0.0.1:8767/ for the workspace or /photos/ for the gallery editor.
+**Fetch from GitHub** fetches all remote branches and fast-forwards the
+checked-out branch from its GitHub counterpart when Git can preserve your
+local files. Publishing the public site is available on master.
 
 Use **Save draft** on each page and **Save photo draft** in the gallery.
 Both edit the shared local checkout without creating commits. Review the
@@ -113,17 +116,14 @@ configuration changes. It is not a WYSIWYG CMS. You can edit other files or
 create pages manually in the local checkout and use normal Git commands to
 publish those changes.
 
-Optional Jekyll preview (separate container, first build installs gems):
+The launcher starts the Jekyll preview at http://127.0.0.1:4000/.
+Saved page and gallery drafts and successful GitHub syncs trigger a fresh
+build. Use **Rebuild preview** for changes made outside the editor.
+Open preview pages reload after a successful build. If the build fails,
+the editor shows the error and the preview keeps serving the last good build.
 
-```bash
-bash _tools/local-start.sh preview
-open http://127.0.0.1:4000/
-```
-
-The preview serves the shared checkout and rebuilds on saved changes. The
-preview is separate from the editor and receives no GitHub token. The safe
-mode matches the GitHub Pages plugin whitelist. Changes made to the preview
-image's Gemfile require rebuilding. Stop only the preview with
+The preview runs in a separate container in Jekyll safe mode. After editing
+the Gemfile, rerun the launcher to rebuild the container image. Stop the preview with
 `bash _tools/local-start.sh stop-preview`, stop both with
 `bash _tools/local-start.sh down`, or inspect logs with
 `bash _tools/local-start.sh logs`.
