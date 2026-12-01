@@ -457,3 +457,18 @@ body {
 @media (max-width: 550px) {
   .vibed-grid .vibed-gallery-entry--featured > a.vibed-card { display: block; }
 }
+
+
+/* Group the full project gallery without changing the compact homepage. */
+.vibed-section { margin: 1.65rem 0 2rem; }
+.vibed-section__title {
+  margin: 0 0 0.8rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--duck-line);
+  color: var(--duck-ink);
+  font-size: 1rem;
+  font-weight: 650;
+}
+.vibed-section .vibed-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
+}
