@@ -7,11 +7,16 @@
   </div>
   <div class="vibed-compact__items">
     {% for project in site.data.vibed_projects limit:4 %}
+      <div class="vibed-compact__entry">
       <a class="vibed-compact__item vibed-card--{{ project.theme | escape }}" href="{{ project.url | relative_url }}">
         <span class="vibed-compact__motif"{% if project.theme == 'type' %} lang="fa" dir="rtl"{% endif %} aria-hidden="true">{{ project.motif | escape }}</span>
         <span class="vibed-compact__title">{{ project.title | escape }}</span>
         <span class="vibed-link-icon" aria-hidden="true">↗</span>
       </a>
+      {% if project.caption and project.caption != '' %}
+        <span class="vibed-compact__caption">{{ project.caption | escape }}</span>
+      {% endif %}
+      </div>
     {% endfor %}
   </div>
 </section>

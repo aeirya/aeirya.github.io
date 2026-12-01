@@ -354,6 +354,21 @@ body {
   flex-wrap: wrap;
   gap: 0.4rem 0.55rem;
 }
+.vibed-compact__entry {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  max-width: 100%;
+}
+.vibed-compact__caption {
+  display: block;
+  max-width: 100%;
+  margin: 0.18rem 0.1rem 0;
+  color: var(--duck-muted);
+  font-size: 0.63rem;
+  line-height: 1.25;
+}
 .vibed-compact__items a.vibed-compact__item {
   display: inline-flex;
   align-items: center;
