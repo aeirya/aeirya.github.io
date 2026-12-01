@@ -24,12 +24,15 @@
     {% if author.bio %}
       <div class="author__bio p-note" itemprop="description">
         {% if author.profile_education %}
-          {% for education in author.profile_education %}
-            <details class="profile-disclosure" data-hover-disclosure>
-              <summary>{{ education.short | escape }}</summary>
-              <div class="profile-disclosure__body">{{ education.full | markdownify }}</div>
-            </details>
-          {% endfor %}
+          {% assign current_education = author.profile_education | first %}
+          <details class="profile-disclosure">
+            <summary>{{ current_education.short | escape }}</summary>
+            <div class="profile-disclosure__body">
+              {% for education in author.profile_education %}
+                {{ education.full | markdownify }}
+              {% endfor %}
+            </div>
+          </details>
           <p class="profile-research"><i class="fas fa-fw fa-microscope" aria-hidden="true"></i> <a href="{{ '/research/' | relative_url }}">Low-resource NLP</a></p>
         {% else %}
           {{ author.bio | markdownify }}
@@ -49,7 +52,7 @@
 
       {% if author.profile_education and author.links %}
         <li class="profile-contact">
-          <details class="profile-disclosure" data-hover-disclosure>
+          <details class="profile-disclosure">
             <summary><i class="fas fa-fw fa-address-card" aria-hidden="true"></i> <span class="label">Contact</span></summary>
             <ul class="profile-disclosure__body">
               {% for link in author.links %}
