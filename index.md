@@ -24,3 +24,5 @@ classes:
 
 
 </div>
+
+{% include vibed-projects.html %}
