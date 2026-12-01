@@ -1,6 +1,22 @@
 {% if site.data.vibed_projects.size > 0 %}
-<section class="vibed-showcase" aria-labelledby="vibed-heading">
-  <h2 id="vibed-heading" class="archive__subtitle"><i class="fas fa-fw fa-bolt" aria-hidden="true"></i> Vibed by me</h2>
+{% if include.compact %}
+<section class="vibed-compact" aria-labelledby="vibed-heading">
+  <div class="vibed-compact__heading">
+    <h2 id="vibed-heading" class="archive__subtitle"><a href="{{ '/vibed/' | relative_url }}"><i class="fas fa-fw fa-bolt" aria-hidden="true"></i> Vibed by me</a></h2>
+    <a class="vibed-compact__all" href="{{ '/vibed/' | relative_url }}">View all <span aria-hidden="true">→</span></a>
+  </div>
+  <div class="vibed-compact__items">
+    {% for project in site.data.vibed_projects limit:4 %}
+      <a class="vibed-compact__item vibed-card--{{ project.theme | escape }}" href="{{ project.url | relative_url }}">
+        <span class="vibed-compact__motif"{% if project.theme == 'type' %} lang="fa" dir="rtl"{% endif %} aria-hidden="true">{{ project.motif | escape }}</span>
+        <span class="vibed-compact__title">{{ project.title | escape }}</span>
+        <span class="vibed-link-icon" aria-hidden="true">↗</span>
+      </a>
+    {% endfor %}
+  </div>
+</section>
+{% else %}
+<section class="vibed-showcase" aria-label="Vibed by me projects">
   <p class="vibed-intro">Interactive websites, playful experiments, and ideas built with AI-assisted coding.</p>
   <div class="vibed-grid">
     {% for project in site.data.vibed_projects %}
@@ -18,4 +34,5 @@
     {% endfor %}
   </div>
 </section>
+{% endif %}
 {% endif %}
