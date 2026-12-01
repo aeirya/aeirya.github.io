@@ -536,3 +536,30 @@ body {
 
 .vibed-card--boardgame .vibed-art { color: #80613d; background: linear-gradient(135deg,#e9dbc0,#f6efe0); }
 .vibed-card--whiteboard .vibed-art { color: #455e72; background: linear-gradient(135deg,#e1edf0,#fafbfd); }
+
+
+/* Immediate, accessible source tooltip; avoid the browser's native title delay. */
+.vibed-source[data-tooltip]::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  inset-inline-end: calc(100% + 0.25rem);
+  inset-block-start: 50%;
+  transform: translateY(-50%);
+  padding: 0.25rem 0.4rem;
+  border-radius: 4px;
+  background: var(--duck-ink);
+  color: #fff;
+  font-family: inherit;
+  font-size: 0.65rem;
+  font-weight: 500;
+  line-height: 1.3;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+}
+.vibed-source[data-tooltip]:hover::after,
+.vibed-source[data-tooltip]:focus-visible::after {
+  opacity: 1;
+  visibility: visible;
+}
