@@ -168,6 +168,11 @@ body {
   font-size: 0.92rem;
 }
 
+/* Give clickable profile labels a subtle emphasis without enlarging them. */
+.sidebar .profile-disclosure > summary {
+  font-weight: 600;
+}
+
 /* Small outlined chevrons immediately after the disclosure label. */
 .profile-disclosure > summary {
   display: block;
