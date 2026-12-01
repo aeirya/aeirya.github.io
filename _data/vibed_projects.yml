@@ -1,4 +1,5 @@
 - title: Script Atlas
+  section: "Language learning"
   tags: ["Writing systems", "Language learning"]
   url: /learn-writing-systems/
   source: https://github.com/aeirya/learn-writing-systems
@@ -8,15 +9,16 @@
   motif: "Ա · Ж · א · ب"
   featured: true
 - title: Script Normalization
+  section: "Language & research"
   tags: ["Paper presentation"]
   url: /script-normalization/
   homepage: true
-  caption: interactive presentation
   category: Interactive seminar
   description: Explore script variation, character mappings and NLP through interactive examples.
   theme: scripts
   motif: "Aa ↔ اب"
 - title: Nastaʿlīq
+  section: "Language & research"
   tags: ["Short read"]
   url: /nastaliq/
   homepage: true
@@ -26,6 +28,7 @@
   theme: type
   motif: "نستعلیق"
 - title: esponyol-inator
+  section: "Language learning"
   tags: ["Language learning", "Spanish"]
   url: /esponyol-inator/
   source: https://github.com/aeirya/esponyol-inator
@@ -34,6 +37,7 @@
   theme: spanish
   motif: "hablo · hablé"
 - title: Bird’s-eye Czech
+  section: "Language learning"
   tags: ["Language learning", "Czech"]
   url: /birds-eye-czech/
   source: https://github.com/aeirya/birds-eye-czech
@@ -42,6 +46,7 @@
   theme: czech
   motif: "č · ř · ě"
 - title: Czech Verb Lab
+  section: "Language learning"
   tags: ["Language learning", "Czech"]
   url: /czech-verb-table/
   source: https://github.com/aeirya/czech-verb-table
@@ -50,6 +55,7 @@
   theme: czech
   motif: "dělám · udělám"
 - title: Ten Days in Istanbul
+  section: "Language learning"
   tags: ["Language learning", "Turkish"]
   url: /ten-days-in-istanbul/
   source: https://github.com/aeirya/ten-days-in-istanbul
@@ -58,6 +64,7 @@
   theme: turkish
   motif: "Merhaba!"
 - title: Elements
+  section: "Games"
   tags: ["Game", "3D"]
   url: http://154.211.2.250:47362/
   category: Browser game · Development
@@ -65,6 +72,7 @@
   theme: elements
   motif: "🔥 💧 🪨 🌪"
 - title: Gilaki Corpus Annotator
+  section: "Language & research"
   tags: ["NLP", "Corpus tools"]
   url: http://154.211.2.250/gilaki/
   source: https://github.com/aeirya/gilaki-corpus-hub
