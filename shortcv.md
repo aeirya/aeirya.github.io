@@ -20,8 +20,8 @@ author_profile: true
       <h3><a href="https://lct-master.org">Erasmus Mundus Master in Language and Communication Technologies (LCT)</a></h3>
       <p class="cv-meta">Ongoing · Joint master's programme</p>
       <ul class="cv-compact-list">
-        <li>Year 1 · <a href="https://www.ehu.eus/en/">University of the Basque Country (UPV/EHU)</a> · <a href="https://www.ehu.eus/en/web/master/master-language-communication-technologies">LCT programme</a></li>
-        <li>Year 2 · <a href="https://cuni.cz/UKEN-1.html">Charles University</a>, <a href="https://www.mff.cuni.cz/en">Faculty of Mathematics and Physics (Matfyz)</a> · <a href="https://ufal.mff.cuni.cz/lct/program-overview">LCT programme</a></li>
+        <li>Year 1 · <a href="https://www.ehu.eus/en/web/master/master-language-communication-technologies">University of the Basque Country (UPV/EHU)</a></li>
+        <li>Year 2 · <a href="https://ufal.mff.cuni.cz/lct/program-overview">Charles University (Matfyz)</a></li>
       </ul>
     </div>
     <div class="cv-entry">
