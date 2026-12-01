@@ -26,7 +26,7 @@
         {% if author.profile_education %}
           {% assign current_education = author.profile_education | first %}
           <details class="profile-disclosure">
-            <summary>{{ current_education.short | escape }}</summary>
+            <summary><i class="fas fa-fw fa-graduation-cap" aria-hidden="true"></i> {{ current_education.short | escape }}</summary>
             <div class="profile-disclosure__body">
               {% for education in author.profile_education %}
                 {{ education.full | markdownify }}
