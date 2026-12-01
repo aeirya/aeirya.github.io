@@ -7,35 +7,82 @@ classes:
 author_profile: true
 ---
 
-- (**[Click](https://aeirya.github.io/files/cv.pdf)** for Full CV).
+<div class="short-cv">
+  <header class="cv-header">
+    <h1>Short CV</h1>
+    <a class="btn btn--primary" href="{{ '/files/cv.pdf' | relative_url }}">Full CV (PDF)</a>
+  </header>
+  <p class="cv-intro">Master's student in language and communication technologies, with a computer science background and a focus on <a href="{{ '/research/' | relative_url }}">low-resource NLP</a>, computational linguistics and language variation.</p>
 
+  <section class="cv-section" aria-labelledby="cv-education">
+    <h2 id="cv-education">Education</h2>
+    <div class="cv-entry">
+      <h3><a href="https://lct-master.org">Erasmus Mundus Master in Language and Communication Technologies (LCT)</a></h3>
+      <p class="cv-meta">Ongoing · Joint master's programme</p>
+      <ul class="cv-compact-list">
+        <li>Year 1 · <a href="https://www.ehu.eus/en/">University of the Basque Country (UPV/EHU)</a> · <a href="https://www.ehu.eus/en/web/master/master-language-communication-technologies">LCT programme</a></li>
+        <li>Year 2 · <a href="https://cuni.cz/UKEN-1.html">Charles University</a>, <a href="https://www.mff.cuni.cz/en">Faculty of Mathematics and Physics (Matfyz)</a> · <a href="https://ufal.mff.cuni.cz/lct/program-overview">LCT programme</a></li>
+      </ul>
+    </div>
+    <div class="cv-entry">
+      <h3>M.Sc. in Artificial Intelligence</h3>
+      <p><a href="https://aut.ac.ir/en">Amirkabir University of Technology</a> · <a href="https://ce.aut.ac.ir/">Computer Engineering Department</a></p>
+      <p class="cv-meta">2023–2024 · Withdrawn</p>
+    </div>
+    <div class="cv-entry">
+      <h3>B.Sc. in Computer Science</h3>
+      <p><a href="https://www.sharif.ir">Sharif University of Technology</a> · <a href="https://math.sharif.ir">Department of Mathematical Sciences</a></p>
+      <p class="cv-meta">2018–2023 · GPA: 17.05/20</p>
+    </div>
+  </section>
 
-- **Ongoing** — *Erasmus Mundus Masters Programme in Language & Communication Technologies (LCT)*  
-  - Year 1: University of the Basque Country (UPV/EHU)  
-  - Year 2: Charles University (Matfyz)
-- M.Sc. in Artificial Intelligence, Amirkabir University of Technology (2023–2024) — Withdrawn
-- B.Sc. in Computer Science, Sharif University of Technology (2023) — GPA: 17.05/20
+  <section class="cv-section" aria-labelledby="cv-research">
+    <h2 id="cv-research">Research &amp; technical interests</h2>
+    <ul class="cv-compact-list">
+      <li><strong>Language technology:</strong> low-resource NLP, computational and corpus linguistics, language variation.</li>
+      <li><strong>Natural language understanding:</strong> sequence classification, sequence-to-sequence modelling, intent detection.</li>
+      <li><strong>Language models &amp; information retrieval:</strong> BERT, GPT, n-grams, encoder–decoder models, relation extraction, embeddings, recommender systems.</li>
+      <li><strong>Other areas:</strong> big data engineering and image processing.</li>
+    </ul>
+    <p><a href="{{ '/research/' | relative_url }}">Research</a> · <a href="{{ '/portfolio/' | relative_url }}">Portfolio</a> · <a href="https://github.com/aeirya">GitHub</a></p>
+  </section>
 
-<hr>
+  <section class="cv-section" aria-labelledby="cv-teaching">
+    <h2 id="cv-teaching">Teaching</h2>
+    <div class="cv-entry">
+      <h3>Teaching Assistant · <a href="https://www.sharif.ir">Sharif University of Technology</a></h3>
+      <p class="cv-meta">2020–2023</p>
+      <details class="profile-disclosure" data-hover-disclosure>
+        <summary>TA across multiple courses, including Machine Learning, Advanced Programming and Operating Systems</summary>
+        <div class="profile-disclosure__body">
+          <ul class="cv-compact-list">
+            <li><strong>2023:</strong> Advanced Programming, Machine Learning, Computer Networks</li>
+            <li><strong>2022:</strong> Computer Networks, Operating Systems, Advanced Programming, Principles of Computer Systems</li>
+            <li><strong>2020–2021:</strong> Principles of Computer Systems, Fundamentals of Programming</li>
+          </ul>
+          <p>Responsibilities included managing TA teams, leading lectures and coding workshops, designing and evaluating assignments, developing auto-checkers and preparing teaching materials.</p>
+        </div>
+      </details>
+    </div>
+    <div class="cv-entry">
+      <h3>Instructor · Neuromatch Workshop</h3>
+      <p class="cv-meta">2023 · Connected Neuroscience Group, University of Tehran</p>
+      <p>Introductory Python, plotting, linear algebra and probability.</p>
+    </div>
+  </section>
 
-- <b>Programming:</b> Python, Java, C#, C++, Scala, MIPS, ...
-- <b>Tools:</b> SKLearn, PyTorch, NumPy, OpenCV, transformers, spaCy, ...
+  <section class="cv-section" aria-labelledby="cv-skills">
+    <h2 id="cv-skills">Technical skills</h2>
+    <div class="cv-skills">
+      <p><strong>Programming</strong> Python, Java, C#, C++, Scala, Julia, MIPS assembly</p>
+      <p><strong>Machine learning &amp; NLP</strong> PyTorch, scikit-learn, Transformers, spaCy, NumPy</p>
+      <p><strong>Data engineering</strong> Spark, MapReduce, Cassandra, Kafka, Docker</p>
+      <p><strong>Image processing</strong> OpenCV, image morphing, texture synthesis, image blending</p>
+    </div>
+  </section>
 
-
-<hr>
-
-- <b>TA</b> for Advanced & Fundemantal Programming, ML, OS, Networks, Computer Systems, ...
-
-<hr>
-
-- Natural Language Understanding (Seq-Clf, Seq2Seq, Intent Detection, ...)
-- Information Retrieval (Relation Extraction, Collaborative Filtering, Embeddings, ...)
-- Language Models (BERT, GPT, N-Gram) + Encoder-Decoder
-- Big Data (Spark, Map Reduce, Cassandra)
-- Image Processing (Image Morphing, Synthesis, Manipulation, Blending, ...)
-
-<hr>
-
-- <b> Languages: </b> Persian (native), English (proficient), Arabic, Japanese, French, Gilaki, ... 
-
-<hr>
+  <section class="cv-section" aria-labelledby="cv-languages">
+    <h2 id="cv-languages">Languages</h2>
+    <p>Persian (native), English (proficient); Arabic, Japanese, French, Gilaki and other languages at varying introductory levels.</p>
+  </section>
+</div>

@@ -159,3 +159,83 @@
 .project-row strong {
   white-space: nowrap;
 }
+
+
+// Profile and CV disclosures use native details/summary; mouse hover is an enhancement.
+.profile-disclosure {
+  margin: 0.25em 0;
+  line-height: 1.5;
+
+  summary {
+    cursor: pointer;
+    overflow-wrap: anywhere;
+  }
+
+  summary:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+
+  &__body {
+    margin: 0.35em 0 0.55em 0.9em;
+    padding-inline-start: 0.65em;
+    border-inline-start: 2px solid rgba(100, 100, 100, 0.25);
+  }
+
+  &__body p {
+    margin: 0 0 0.45em;
+  }
+}
+
+.author__bio .profile-research {
+  margin: 0.5em 0 0;
+}
+
+.author__urls .profile-contact {
+  white-space: normal;
+  summary {
+    padding-block: 2px;
+    margin-bottom: 5px;
+  }
+  ul.profile-disclosure__body {
+    margin: 0.2em 0 0.4em 0.9em;
+    padding: 0 0 0 0.45em;
+  }
+  li { white-space: normal; }
+}
+
+.short-cv {
+  max-width: 46rem;
+  font-size: 0.95em;
+  line-height: 1.6;
+
+  .cv-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.6em 1.2em;
+    flex-wrap: wrap;
+  }
+  .cv-header h1 { margin: 0; }
+  .cv-header .btn { margin: 0; }
+  .cv-intro { margin: 0.6em 0 1.2em; }
+  .cv-section { margin: 1.5em 0; }
+  .cv-section h2 {
+    margin: 0 0 0.65em;
+    padding-bottom: 0.3em;
+    font-size: 1.15em;
+  }
+  .cv-entry {
+    padding: 0.7em 0;
+    border-bottom: 1px solid rgba(100, 100, 100, 0.18);
+  }
+  .cv-entry:last-child { border-bottom: 0; }
+  .cv-entry h3 { margin: 0; font-size: 1em; }
+  .cv-entry p { margin: 0.2em 0; }
+  .cv-meta { opacity: 0.8; font-size: 0.86em; }
+  .cv-compact-list { margin: 0.4em 0; padding-inline-start: 1.2em; }
+  .cv-compact-list li { margin-bottom: 0.2em; }
+  .cv-skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 0.8em 1.25em; }
+  .cv-skills p { margin: 0; }
+  .cv-skills strong { display: block; }
+}

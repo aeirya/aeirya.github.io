@@ -113,6 +113,16 @@ author:
     | 🎓 [B.Sc. CS @ Sharif Univ.](https://google.com/search?q=Sharif+University+of+Technology+computer+science)
     | 🔬 [Low-resource NLP](/research/)
 
+  profile_education:
+    - short: "EMLCT · UPV/EHU → Matfyz"
+      full: |
+        [Erasmus Mundus Master in Language and Communication Technologies](https://lct-master.org)
+
+        [University of the Basque Country (UPV/EHU)](https://www.ehu.eus/en/web/master/master-language-communication-technologies) → [Charles University, Faculty of Mathematics and Physics (Matfyz)](https://ufal.mff.cuni.cz/lct/program-overview)
+    - short: "B.Sc. CS · Sharif University"
+      full: |
+        Bachelor of Science in [Computer Science](https://math.sharif.ir) at [Sharif University of Technology](https://www.sharif.ir)
+
   # 📚 Computational linguistics
   # 👨‍💻 Computer Scientist
   # 📚 Low-resource languages
