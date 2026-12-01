@@ -55,7 +55,7 @@ author_profile: true
       <h3>Teaching Assistant · <a class="cv-external-link" href="https://www.google.com/search?q=Sharif+University+of+Technology+in+Iran" target="_blank" rel="noopener noreferrer" aria-label="Sharif University of Technology (opens in a new tab)">Sharif University of Technology<svg class="cv-link-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 5h6v6M19 5l-9 9M10 5H5v14h14v-5"/></svg></a></h3>
       <p class="cv-meta">2020–2023</p>
       <details class="profile-disclosure">
-        <summary>TA across multiple courses, including Machine Learning, Advanced Programming and Operating Systems</summary>
+        <summary>TA across 9 courses, such as Advanced Programming, ML and OS</summary>
         <div class="profile-disclosure__body">
           <ul class="cv-compact-list">
             <li><strong>2023:</strong> Advanced Programming, Machine Learning, Computer Networks</li>
