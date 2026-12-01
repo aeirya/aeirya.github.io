@@ -25,4 +25,4 @@ classes:
 
 </div>
 
-{% include vibed-projects.html %}
+{% include vibed-projects.html compact=true %}
