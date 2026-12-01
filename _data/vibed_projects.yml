@@ -63,6 +63,15 @@
   description: Mission-based Turkish phrases for transport, shopping, food and everyday situations.
   theme: turkish
   motif: "Merhaba!"
+- title: Ērān
+  section: "Games"
+  tags: ["Board game", "Browser demo"]
+  url: /strategy-boardgame/
+  source: https://github.com/aeirya/strategy-boardgame
+  category: Strategy game · Prototype
+  description: An original magical-antiquity strategy board game built on a configurable tabletop rules engine. The browser demo runs locally in one tab.
+  theme: boardgame
+  motif: "⬡ · ⬢ · ⬡"
 - title: Elements
   section: "Games"
   tags: ["Game", "3D"]
@@ -80,3 +89,12 @@
   description: A collaborative web platform for collecting and validating Gilaki language data.
   theme: corpus
   motif: "[ verb ] ✓"
+- title: Whiteboard
+  section: "Tools & experiments"
+  tags: ["Drawing", "Earlier project"]
+  url: https://wggb.github.io/whiteboard/
+  source: https://github.com/wggb/whiteboard
+  category: Browser tool · Earlier project
+  description: A browser-based drawing canvas with keyboard shortcuts for shapes, selection, text and navigation.
+  theme: whiteboard
+  motif: "□ · ○ · △"
