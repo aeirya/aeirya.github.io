@@ -466,7 +466,7 @@ body {
 .vibed-grid .vibed-gallery-entry--featured > .vibed-card { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr); align-items: stretch; }
 .vibed-gallery-entry--featured .vibed-art { min-height: 7rem; }
 .vibed-gallery-entry--featured .vibed-art__motif { font-size: 2rem; }
-.vibed-gallery-entry--featured .vibed-card__content { align-self: center; padding: 1rem; }
+.vibed-gallery-entry--featured .vibed-card__content { padding: 1rem; }
 .vibed-gallery-entry--featured .vibed-card__content h3 { font-size: 1.15rem; }
 .vibed-gallery-entry,
 .vibed-compact__entry { position: relative; }
@@ -495,12 +495,41 @@ body {
   outline: 2px solid var(--duck-accent);
   outline-offset: 2px;
 }
-.vibed-showcase .vibed-card__heading a.vibed-source {
+.vibed-grid .vibed-gallery-entry > .vibed-card {
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+.vibed-grid .vibed-gallery-entry--featured > .vibed-card {
+  grid-template-rows: 1fr;
+}
+.vibed-gallery-entry .vibed-card__content {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  min-width: 0;
+}
+.vibed-card__footer {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.35rem;
+  margin-top: auto;
+  padding-top: 0.35rem;
+}
+.vibed-card__footer .vibed-tags {
+  flex: 1;
+  min-width: 0;
+  margin-top: 0;
+}
+.vibed-showcase .vibed-card__footer a.vibed-source {
   position: relative;
   inset: auto;
   flex: 0 0 1.5rem;
   background: transparent;
-  margin: -0.15rem -0.2rem 0 0;
+  margin: 0 0 -0.15rem auto;
+}
+.vibed-compact a.vibed-source {
+  inset-block-start: auto;
+  inset-block-end: 0.4rem;
 }
 .vibed-compact__entry { min-width: 0; }
 .vibed-compact__entry > a.vibed-compact__item { height: 100%; padding-inline-end: 2.1rem; }
@@ -515,7 +544,7 @@ body {
 .vibed-card--elements .vibed-art { color: #e7eafa; background: linear-gradient(135deg,#243d4a,#34485f 55%,#65533d); }
 .vibed-card--corpus .vibed-art { color: #346846; background: linear-gradient(135deg,#dfeee0,#f4f8e7); }
 @media (max-width: 550px) {
-  .vibed-grid .vibed-gallery-entry--featured > .vibed-card { display: block; }
+  .vibed-grid .vibed-gallery-entry--featured > .vibed-card { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
 }
 
 

@@ -61,17 +61,21 @@
               <span class="vibed-category">{% if project.featured %}Featured · {% endif %}{{ project.category | escape }}</span>
               <h3><a class="vibed-project-link" href="{{ project_href | escape }}">{{ project.title | escape }} <span class="vibed-link-icon" aria-hidden="true">↗</span></a></h3>
             </div>
+          </div>
+          <p>{{ project.description | escape }}</p>
+          {% if project.tags.size > 0 or project.source %}
+          <div class="vibed-card__footer">
+            {% if project.tags.size > 0 %}
+              <span class="vibed-tags" aria-label="Project tags">
+                {% for tag in project.tags %}
+                  <span class="vibed-tag">{{ tag | escape }}</span>
+                {% endfor %}
+              </span>
+            {% endif %}
             {% if project.source %}
               <a class="vibed-source" href="{{ project.source | escape }}" data-tooltip="Source code" aria-label="View source code for {{ project.title | escape }}"><i class="fab fa-github" aria-hidden="true"></i></a>
             {% endif %}
           </div>
-          <p>{{ project.description | escape }}</p>
-          {% if project.tags.size > 0 %}
-            <span class="vibed-tags" aria-label="Project tags">
-              {% for tag in project.tags %}
-                <span class="vibed-tag">{{ tag | escape }}</span>
-              {% endfor %}
-            </span>
           {% endif %}
         </div>
       </div>
