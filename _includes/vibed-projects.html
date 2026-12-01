@@ -50,14 +50,21 @@
         {% assign project_href = project.url | relative_url %}
       {% endunless %}
       <div class="vibed-gallery-entry{% if project.featured %} vibed-gallery-entry--featured{% endif %}">
-      <a class="vibed-card vibed-card--{{ project.theme | escape }}" href="{{ project_href | escape }}">
+      <div class="vibed-card vibed-card--{{ project.theme | escape }}">
         <div class="vibed-art" aria-hidden="true">
           <span class="vibed-art__chrome"><b></b><b></b><b></b></span>
           <span class="vibed-art__motif"{% if project.theme == 'type' %} lang="fa" dir="rtl"{% endif %}>{{ project.motif | escape }}</span>
         </div>
         <div class="vibed-card__content">
-          <span class="vibed-category">{% if project.featured %}Featured · {% endif %}{{ project.category | escape }}</span>
-          <h3>{{ project.title | escape }} <span class="vibed-link-icon" aria-hidden="true">↗</span></h3>
+          <div class="vibed-card__heading">
+            <div class="vibed-card__heading-text">
+              <span class="vibed-category">{% if project.featured %}Featured · {% endif %}{{ project.category | escape }}</span>
+              <h3><a class="vibed-project-link" href="{{ project_href | escape }}">{{ project.title | escape }} <span class="vibed-link-icon" aria-hidden="true">↗</span></a></h3>
+            </div>
+            {% if project.source %}
+              <a class="vibed-source" href="{{ project.source | escape }}" title="View source code" aria-label="View source code for {{ project.title | escape }}"><i class="fab fa-github" aria-hidden="true"></i></a>
+            {% endif %}
+          </div>
           <p>{{ project.description | escape }}</p>
           {% if project.tags.size > 0 %}
             <span class="vibed-tags" aria-label="Project tags">
@@ -67,10 +74,7 @@
             </span>
           {% endif %}
         </div>
-      </a>
-      {% if project.source %}
-        <a class="vibed-source" href="{{ project.source | escape }}" title="View source code" aria-label="View source code for {{ project.title | escape }}"><i class="fab fa-github" aria-hidden="true"></i></a>
-      {% endif %}
+      </div>
       </div>
     {% endfor %}
     </div>
