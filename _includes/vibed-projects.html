@@ -30,7 +30,7 @@
         </span>
       </a>
       {% if project.source %}
-        <a class="vibed-source" href="{{ project.source | escape }}" title="View source code" aria-label="View source code for {{ project.title | escape }}"><i class="fab fa-github" aria-hidden="true"></i></a>
+        <a class="vibed-source" href="{{ project.source | escape }}" title="Source code" aria-label="View source code for {{ project.title | escape }}"><i class="fab fa-github" aria-hidden="true"></i></a>
         </div>
       {% endif %}
     {% endfor %}
@@ -62,7 +62,7 @@
               <h3><a class="vibed-project-link" href="{{ project_href | escape }}">{{ project.title | escape }} <span class="vibed-link-icon" aria-hidden="true">↗</span></a></h3>
             </div>
             {% if project.source %}
-              <a class="vibed-source" href="{{ project.source | escape }}" title="View source code" aria-label="View source code for {{ project.title | escape }}"><i class="fab fa-github" aria-hidden="true"></i></a>
+              <a class="vibed-source" href="{{ project.source | escape }}" title="Source code" aria-label="View source code for {{ project.title | escape }}"><i class="fab fa-github" aria-hidden="true"></i></a>
             {% endif %}
           </div>
           <p>{{ project.description | escape }}</p>
