@@ -233,6 +233,12 @@
   .cv-entry h3 { margin: 0; font-size: 1em; }
   .cv-entry p { margin: 0.2em 0; }
   .cv-meta { opacity: 0.8; font-size: 0.86em; }
+  .cv-entry .cv-department {
+    color: $muted-text-color;
+    font-size: 0.85em;
+    line-height: 1.4;
+    margin-top: -0.1em;
+  }
   .cv-compact-list { margin: 0.4em 0; padding-inline-start: 1.2em; }
   .cv-compact-list li { margin-bottom: 0.2em; }
   .cv-skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 0.8em 1.25em; }

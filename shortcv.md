@@ -26,12 +26,14 @@ author_profile: true
     </div>
     <div class="cv-entry">
       <h3>M.Sc. in Artificial Intelligence</h3>
-      <p><a href="https://aut.ac.ir/en">Amirkabir University of Technology</a> · <a href="https://ce.aut.ac.ir/">Computer Engineering Department</a></p>
+      <p><a href="https://aut.ac.ir/en">Amirkabir University of Technology</a></p>
+      <p class="cv-department">Computer Engineering Department</p>
       <p class="cv-meta">2023–2024 · Withdrawn</p>
     </div>
     <div class="cv-entry">
       <h3>B.Sc. in Computer Science</h3>
-      <p><a href="https://www.google.com/search?q=Sharif+University+of+Technology+in+Iran">Sharif University of Technology</a> · <a href="https://math.sharif.ir">Department of Mathematical Sciences</a></p>
+      <p><a href="https://www.google.com/search?q=Sharif+University+of+Technology+in+Iran">Sharif University of Technology</a></p>
+      <p class="cv-department">Department of Mathematical Sciences</p>
       <p class="cv-meta">2018–2023 · GPA: 17.05/20</p>
     </div>
   </section>
