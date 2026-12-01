@@ -477,6 +477,21 @@ body {
 .vibed-card--turkish .vibed-art { color: #a63e52; background: linear-gradient(135deg,#f8dfe3,#fff3ed); }
 .vibed-card--elements .vibed-art { color: #e7eafa; background: linear-gradient(135deg,#243d4a,#34485f 55%,#65533d); }
 .vibed-card--corpus .vibed-art { color: #346846; background: linear-gradient(135deg,#dfeee0,#f4f8e7); }
+/* Keep the featured artwork full-height; reserve source-link space only
+   in the text column. The source remains a separate clickable link. */
+@media (min-width: 551px) {
+  .vibed-gallery-entry--featured { position: relative; }
+  .vibed-gallery-entry--featured:has(> .vibed-source) .vibed-card__content {
+    padding-block-end: 2rem;
+  }
+  .vibed-gallery-entry--featured > a.vibed-source {
+    position: absolute;
+    inset-inline-end: 1rem;
+    inset-block-end: 0.65rem;
+    margin: 0;
+    z-index: 1;
+  }
+}
 @media (max-width: 550px) {
   .vibed-grid .vibed-gallery-entry--featured > a.vibed-card { display: block; }
 }
