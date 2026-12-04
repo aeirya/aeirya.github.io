@@ -48,6 +48,7 @@
 
 - image: /assets/images/photos/photo_2026-11-30_18-28-28.jpg
   alt: Rocky stream in a green forest
+  caption: Gilan
 
 - image: /assets/images/photos/photo_2026-11-30_18-30-52.jpg
   alt: Tree-lined road toward distant hills
@@ -71,6 +72,7 @@
 
 - image: /assets/images/photos/photo_2026-11-30_18-32-38.jpg
   alt: Building with a geometric patterned facade
+  caption: Argentine Sq., Tehran
 
 - image: /assets/images/photos/photo_2026-11-30_18-30-57.jpg
   alt: Dimly lit display of small pictures
@@ -82,12 +84,15 @@
 
 - image: /assets/images/photos/photo_2026-11-30_18-31-19.jpg
   alt: Brick tower with a broad octagonal roof
+  caption: Rasht
 
 - image: /assets/images/photos/photo_2026-11-30_18-35-38.jpg
   alt: Black cat stretched out on a tiled floor
+  caption: Pishulak
 
 - image: /assets/images/photos/photo_2026-11-30_18-30-09.jpg
   alt: Cat resting on a parked car
+  caption: A cat
 
 - image: /assets/images/photos/stained-glass.webp
   alt: Soft-focus colorful stained-glass windows
@@ -98,6 +103,7 @@
 
 - image: /assets/images/photos/photo_2026-11-30_18-35-43.jpg
   alt: Black cat looking toward the camera
+  caption: Pishulak
 
 - image: /assets/images/photos/DSCF4376.JPG
   alt: History of the world Board game
@@ -105,6 +111,7 @@
 
 - image: /assets/images/photos/photo_2026-11-30_18-22-22.jpg
   alt: Moonlight through tree branches
+  caption: Luna Halo, Prague, November 2026
 
 - image: /assets/images/photos/DSCF0397.JPG
   alt: Aurora 1
