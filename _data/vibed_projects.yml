@@ -54,6 +54,16 @@
   description: Compare conjugations, stems, endings and aspect, then practise verb forms.
   theme: czech
   motif: "dělám · udělám"
+- title: Language Learner
+  status: Experimental
+  section: "Language learning"
+  tags: ["Language learning", "Czech", "Experimental"]
+  url: /language-learner/
+  source: https://github.com/aeirya/language-learner-app
+  category: Czech learning · Experimental preview
+  description: Study draft Czech vocabulary, try an optional notebook theme, and explore spaced review. Pronunciation is not yet native-reviewed.
+  theme: czech
+  motif: "č · ř · ě"
 - title: Ten Days in Istanbul
   section: "Language learning"
   tags: ["Language learning", "Turkish"]
