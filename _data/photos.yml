@@ -118,89 +118,109 @@
   caption: Aurora in Istanbul!, 2025
   
 
-- image: /assets/images/photos/gallery-2026-12-04-01-sleeping-cat.webp
-  alt: "Tabby cat curled up asleep on a burgundy sofa"
-
 - image: /assets/images/photos/gallery-2026-12-04-02-cat-on-rug.webp
   alt: "Tabby cat sitting on a patterned rug"
 
+- image: /assets/images/photos/gallery-2026-12-04-01-sleeping-cat.webp
+  alt: "Tabby cat curled up asleep on a burgundy sofa"
+
 - image: /assets/images/photos/gallery-2026-12-04-03-snowy-mountains.webp
-  alt: "Snow-covered mountain slopes beneath clouds"
-
-- image: /assets/images/photos/gallery-2026-12-04-04-pumpkin-lanterns.webp
-  alt: "Glowing carved pumpkins on a picnic table at night"
-
-- image: /assets/images/photos/gallery-2026-12-04-05-eagle-sculpture.webp
-  alt: "Monumental sculpture of figures and eagles in an ornate gallery"
+  alt: Snow-covered mountain slopes beneath clouds
+  caption: Tochal, Tehran
 
 - image: /assets/images/photos/gallery-2026-12-04-06-hillside-city.webp
   alt: "City buildings and twin towers among wooded hills"
 
-- image: /assets/images/photos/gallery-2026-12-04-07-lighthouse-at-dusk.webp
-  alt: "Lighthouse on a rocky headland beneath a pink evening sky"
-
 - image: /assets/images/photos/gallery-2026-12-04-08-coastal-valley.webp
-  alt: "Houses in a misty coastal valley lit by low sunlight"
+  alt: Houses in a misty coastal valley lit by low sunlight
+  caption: Zumaia
 
-- image: /assets/images/photos/gallery-2026-12-04-09-tower-through-railings.webp
-  alt: "Distant tower and mountain skyline seen through blue railings"
-
-- image: /assets/images/photos/gallery-2026-12-04-10-bird-on-utility-pole.webp
-  alt: "Bird perched on a utility pole against a brick building"
-
-- image: /assets/images/photos/gallery-2026-12-04-11-pigeons-on-path.webp
-  alt: "Pigeons gathered along a paved park path"
-
-- image: /assets/images/photos/gallery-2026-12-04-12-forest-stream.webp
-  alt: "Sunlit rocks and leafy shadows in a forest stream"
+- image: /assets/images/photos/gallery-2026-12-04-07-lighthouse-at-dusk.webp
+  alt: Lighthouse on a rocky headland beneath a pink evening sky
+  caption: Zumaia
 
 - image: /assets/images/photos/gallery-2026-12-04-13-coastal-cliffs.webp
-  alt: "Layered coastal cliffs framed by evergreen branches"
+  alt: Layered coastal cliffs framed by evergreen branches
+  caption: Zumaia
 
 - image: /assets/images/photos/gallery-2026-12-04-14-bay-at-twilight.webp
-  alt: "Illuminated waterfront at twilight framed by dark trees"
+  alt: Illuminated waterfront at twilight framed by dark trees
+  caption: San Sebastian
+
+- image: /assets/images/photos/gallery-2026-12-04-12-forest-stream.webp
+  alt: Sunlit rocks and leafy shadows in a forest stream
+  caption: Gilan
+
+- image: /assets/images/photos/gallery-2026-12-04-10-bird-on-utility-pole.webp
+  alt: Bird perched on a utility pole against a brick building
+  caption: Tehran
+
+- image: /assets/images/photos/gallery-2026-12-04-09-tower-through-railings.webp
+  alt: Distant tower and mountain skyline seen through blue railings
+  caption: Milad Tower, Tehran
 
 - image: /assets/images/photos/gallery-2026-12-04-15-cathedral-rooftops.webp
   alt: "Twin cathedral spires above red-tiled roofs and half-timbered buildings"
 
-- image: /assets/images/photos/gallery-2026-12-04-16-wooden-interior.webp
-  alt: "Woven baskets in a dimly lit wooden interior"
+- image: /assets/images/photos/gallery-2026-12-04-21-riverside.webp
+  alt: People sitting on a shaded cobblestone riverbank
+  caption: Paris
 
-- image: /assets/images/photos/gallery-2026-12-04-17-cafe-interior.webp
-  alt: "Colorful zebra painting and plants in a warmly lit cafe"
+- image: /assets/images/photos/gallery-2026-12-04-20-light-projection.webp
+  alt: Silhouetted spectators in front of a colorful architectural light projection
+  caption: Nancy
+
+- image: /assets/images/photos/gallery-2026-12-04-29-beach-sunset.webp
+  alt: Silhouetted person and dog on a beach beneath an orange sunset
+  caption: Donostia
+
+- image: /assets/images/photos/gallery-2026-12-04-11-pigeons-on-path.webp
+  alt: Pigeons gathered along a paved park path
+  caption: Lahijan
 
 - image: /assets/images/photos/gallery-2026-12-04-18-statue-and-arches.webp
-  alt: "White statue in front of a facade with red stone arches"
+  alt: White statue in front of a facade with red stone arches
+  caption: Donostia
+
+- image: /assets/images/photos/gallery-2026-12-04-17-cafe-interior.webp
+  alt: Colorful zebra painting and plants in a warmly lit cafe
+  caption: Another favorite Cafe of mine, Tehran
+
+- image: /assets/images/photos/gallery-2026-12-04-25-half-timbered-street.webp
+  alt: Pedestrians on a cobbled street lined with half-timbered houses
+  caption: Strasburg
+
+- image: /assets/images/photos/gallery-2026-12-04-26-gothic-portal.webp
+  alt: Ornate Gothic cathedral entrance with red doors
+  caption: Strasburg
 
 - image: /assets/images/photos/gallery-2026-12-04-19-city-street-at-dusk.webp
   alt: "Historic buildings and suspended streetlights at dusk"
 
-- image: /assets/images/photos/gallery-2026-12-04-20-light-projection.webp
-  alt: "Silhouetted spectators in front of a colorful architectural light projection"
+- image: /assets/images/photos/gallery-2026-12-04-16-wooden-interior.webp
+  alt: Woven baskets in a dimly lit wooden interior
+  caption: Basque Country
 
-- image: /assets/images/photos/gallery-2026-12-04-21-riverside.webp
-  alt: "People sitting on a shaded cobblestone riverbank"
+- image: /assets/images/photos/gallery-2026-12-04-23-moonlit-square.webp
+  alt: Moon above an illuminated historic building and city square
+  caption: Prague
+
+- image: /assets/images/photos/gallery-2026-12-04-05-eagle-sculpture.webp
+  alt: Monumental sculpture of figures and eagles in an ornate gallery
+  caption: Musée d'Orsay
 
 - image: /assets/images/photos/gallery-2026-12-04-22-carved-cathedral-portal.webp
   alt: "Intricate stone figures around a cathedral doorway"
-
-- image: /assets/images/photos/gallery-2026-12-04-23-moonlit-square.webp
-  alt: "Moon above an illuminated historic building and city square"
-
-- image: /assets/images/photos/gallery-2026-12-04-24-wall-graffiti.webp
-  alt: "Layered graffiti and chalk drawings on a dark wall"
-
-- image: /assets/images/photos/gallery-2026-12-04-25-half-timbered-street.webp
-  alt: "Pedestrians on a cobbled street lined with half-timbered houses"
-
-- image: /assets/images/photos/gallery-2026-12-04-26-gothic-portal.webp
-  alt: "Ornate Gothic cathedral entrance with red doors"
 
 - image: /assets/images/photos/gallery-2026-12-04-27-stained-glass-vault.webp
   alt: "Colorful stained-glass windows beneath a star-patterned vaulted ceiling"
 
 - image: /assets/images/photos/gallery-2026-12-04-28-curved-facade.webp
-  alt: "Curving building facade with a repeating grid of windows"
+  alt: Curving building facade with a repeating grid of windows
+  caption: Strasburg
 
-- image: /assets/images/photos/gallery-2026-12-04-29-beach-sunset.webp
-  alt: "Silhouetted person and dog on a beach beneath an orange sunset"
+- image: /assets/images/photos/gallery-2026-12-04-04-pumpkin-lanterns.webp
+  alt: "Glowing carved pumpkins on a picnic table at night"
+
+- image: /assets/images/photos/gallery-2026-12-04-24-wall-graffiti.webp
+  alt: "Layered graffiti and chalk drawings on a dark wall"
