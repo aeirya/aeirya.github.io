@@ -6,7 +6,12 @@ export LOCAL_UID="$(id -u)" LOCAL_GID="$(id -g)"
 export WEBSITE_TOKEN_FILE="${WEBSITE_TOKEN_FILE:-$HOME/.config/aeirya-website/github_token}"
 umask 077
 action="${1:-up}"
-docker info >/dev/null
+if [[ "$(uname -s)" == Darwin ]] && command -v kiri >/dev/null 2>&1; then
+    container_cli=(kiri)
+else
+    container_cli=(docker)
+fi
+"${container_cli[@]}" ps >/dev/null
 if [[ "$action" == up || "$action" == preview ]]; then
     mkdir -p "$(dirname "$WEBSITE_TOKEN_FILE")"
     if [ ! -s "$WEBSITE_TOKEN_FILE" ]; then
@@ -39,12 +44,13 @@ if [[ "$action" == up || "$action" == preview ]]; then
     fi
     chmod 600 "$WEBSITE_TOKEN_FILE"
 fi
-compose=(docker compose -p aeirya-website -f "$here/local-compose.yaml" --profile preview)
+compose=("${container_cli[@]}" compose -p aeirya-website -f "$here/local-compose.yaml" --profile preview)
 case "$action" in
-    up|preview) "${compose[@]}" up -d --build editor jekyll ;;
+    up|preview) "${compose[@]}" up -d editor jekyll ;;
+    rebuild) "${compose[@]}" up -d --build editor jekyll ;;
     stop-preview) "${compose[@]}" stop jekyll ;;
     down) "${compose[@]}" down ;;
     logs) "${compose[@]}" logs --tail=100 ;;
-    *) echo 'Usage: local-start.sh [up|preview|stop-preview|down|logs]' >&2; exit 2 ;;
+    *) echo 'Usage: local-start.sh [up|preview|rebuild|stop-preview|down|logs]' >&2; exit 2 ;;
 esac
 printf '\nEditor: http://127.0.0.1:8767/\nJekyll (if started): http://127.0.0.1:4000/\n'

@@ -65,7 +65,9 @@ the same environment variables. To stop it, use compose down (without -v).
 
 ## Local Mac website workspace
 
-Install/start Docker Desktop, then clone the website into a dedicated checkout:
+On macOS, the local launcher uses Kiri when the `kiri` command is installed.
+Linux and CI continue to use Docker. Install and start Kiri on this Mac, then
+clone the website into a dedicated checkout:
 
 ```bash
 git clone https://github.com/aeirya/aeirya.github.io.git ~/personal-website
@@ -116,14 +118,16 @@ configuration changes. It is not a WYSIWYG CMS. You can edit other files or
 create pages manually in the local checkout and use normal Git commands to
 publish those changes.
 
-The launcher starts the Jekyll preview at http://127.0.0.1:4000/.
+On this Mac, the launcher uses Kiri regardless of the Docker context selected
+for other projects. On Linux it uses Docker. It starts the Jekyll preview at
+http://127.0.0.1:4000/.
 Saved page and gallery drafts and successful GitHub syncs trigger a fresh
 build. Use **Rebuild preview** for changes made outside the editor.
 Open preview pages reload after a successful build. If the build fails,
 the editor shows the error and the preview keeps serving the last good build.
 
 The preview runs in a separate container in Jekyll safe mode. After editing
-the Gemfile, rerun the launcher to rebuild the container image. Stop the preview with
+the Gemfile, rebuild with `bash _tools/local-start.sh rebuild`. Stop the preview with
 `bash _tools/local-start.sh stop-preview`, stop both with
 `bash _tools/local-start.sh down`, or inspect logs with
 `bash _tools/local-start.sh logs`.

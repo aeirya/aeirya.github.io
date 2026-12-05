@@ -3,7 +3,9 @@
 import argparse
 import json
 import secrets
+import shutil
 import subprocess
+import sys
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -15,7 +17,8 @@ ACTION_LOCK = threading.Lock()
 
 
 def command_for(action, compose):
-    base = ["docker", "compose", "-p", "aeirya-website", "-f", str(compose), "--profile", "preview"]
+    container_cli = ["kiri"] if sys.platform == "darwin" and shutil.which("kiri") else ["docker"]
+    base = container_cli + ["compose", "-p", "aeirya-website", "-f", str(compose), "--profile", "preview"]
     commands = {
         "status": base + ["ps", "--format", "{{.Service}}: {{.State}} ({{.Status}})"],
         "start": base + ["up", "-d", "editor", "jekyll"],
