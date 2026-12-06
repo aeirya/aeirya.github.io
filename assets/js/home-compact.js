@@ -383,7 +383,7 @@
     var choices = options.querySelectorAll('[data-audience]');
     var views = document.querySelectorAll('[data-audience-view]');
     var audienceKey = 'homepage-audience';
-    var audienceNames = { general: 'General visitor', researcher: 'Researcher', developer: 'Developer' };
+    var audienceNames = { general: 'General visitor', researcher: 'Researcher', developer: 'Developer', language: 'Language enthusiast', gamer: 'Gamer' };
     var audience = 'general';
     try {
       var savedAudience = localStorage.getItem(audienceKey);
