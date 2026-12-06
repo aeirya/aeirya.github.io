@@ -7,6 +7,7 @@
   var buttons = control.querySelectorAll('[data-layout]');
   var key = 'homepage-layout-mode';
   var mode = 'original';
+  var toolkitEnabled = new URLSearchParams(window.location.search).get('layout-tools') === '1';
   try {
     var saved = localStorage.getItem(key);
     if (saved === 'original' || saved === 'v1' || saved === 'v2') {
@@ -15,6 +16,8 @@
       mode = 'v1';
     }
   } catch (error) {}
+
+  if (toolkitEnabled) mode = 'v2';
 
   var main = document.querySelector('#main');
   var sidebar = main && main.querySelector('.sidebar');
@@ -30,20 +33,23 @@
   var sidebarInput = document.querySelector('#home-sidebar-offset');
   var contentInput = document.querySelector('#home-content-align');
   var preview = document.querySelector('#home-drawer-preview');
-  var tuningKey = 'homepage-v2-layout-tuning';
-  var settings = { sidebar: 0.5, content: 0.5 };
+  var tuningKey = 'homepage-v2-layout-toolkit';
+  var defaults = { sidebar: 0.70, content: 0.30 };
+  var settings = Object.assign({}, defaults);
   function ratio(value, fallback) {
     return typeof value === 'number' && Number.isFinite(value) ? Math.min(1, Math.max(0, value)) : fallback;
   }
   try {
-    var savedTuning = JSON.parse(localStorage.getItem(tuningKey) || '{}');
-    settings.sidebar = ratio(savedTuning.sidebar, 0.5);
-    settings.content = ratio(savedTuning.content, 0.5);
+    if (toolkitEnabled) {
+      var savedTuning = JSON.parse(localStorage.getItem(tuningKey) || '{}');
+      settings.sidebar = ratio(savedTuning.sidebar, defaults.sidebar);
+      settings.content = ratio(savedTuning.content, defaults.content);
+    }
   } catch (error) {}
 
   function updateControls() {
     if (!tuning) return;
-    tuning.hidden = mode !== 'v2';
+    tuning.hidden = !toolkitEnabled || mode !== 'v2';
     sidebarInput.value = settings.sidebar;
     contentInput.value = settings.content;
     document.querySelector('#home-sidebar-value').textContent = settings.sidebar.toFixed(2);
@@ -66,8 +72,15 @@
     main.style.setProperty('--rail-edge-offset', Math.max(0, originalLeft - foldedLeft) + 'px');
     main.style.setProperty('--rail-open-offset', (originalLeft - openLeft) + 'px');
     main.style.setProperty('--article-width', width + 'px');
-    main.style.setProperty('--article-folded-offset', (position(foldedLeft + foldedWidth + outset) - originalLeft - foldedWidth - gap) + 'px');
-    main.style.setProperty('--article-open-offset', (position(openLeft + openWidth) - originalLeft - openWidth - gap) + 'px');
+    // Consume existing whitespace before pushing the article. Its preferred
+    // alignment is measured once from the folded layout, not recalculated
+    // from the moving drawer. Keep a small breathing gap when possible.
+    var preferred = position(foldedLeft + foldedWidth + outset);
+    var openRight = openLeft + openWidth;
+    var clearance = settings.content === 0 ? 0 : Math.min(rootSize * 0.4, Math.max(0, rightmost - openRight));
+    var opened = Math.max(preferred, openRight + clearance);
+    main.style.setProperty('--article-folded-offset', (preferred - originalLeft - foldedWidth - gap) + 'px');
+    main.style.setProperty('--article-open-offset', (opened - originalLeft - openWidth - gap) + 'px');
   }
 
   // Reserve the original content height so widening the article cannot pull
@@ -209,7 +222,7 @@
     sidebarInput.addEventListener('input', function () { settings.sidebar = Number(sidebarInput.value); saveTuning(); });
     contentInput.addEventListener('input', function () { settings.content = Number(contentInput.value); saveTuning(); });
     tuning.querySelector('[data-layout-reset]').addEventListener('click', function () {
-      settings = { sidebar: 0.5, content: 0.5 };
+      settings = Object.assign({}, defaults);
       saveTuning();
     });
     preview.addEventListener('change', function () {
