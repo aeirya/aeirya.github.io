@@ -26,14 +26,14 @@
         {% if author.profile_education %}
           {% assign current_education = author.profile_education | first %}
           <details class="profile-disclosure">
-            <summary><i class="fas fa-fw fa-graduation-cap" aria-hidden="true"></i> {{ current_education.short | escape }}</summary>
+            <summary><i class="fas fa-fw fa-graduation-cap" aria-hidden="true"></i> <span class="profile-item-label">{{ current_education.short | escape }}</span></summary>
             <div class="profile-disclosure__body">
               {% for education in author.profile_education %}
                 {{ education.full | markdownify }}
               {% endfor %}
             </div>
           </details>
-          <p class="profile-research"><i class="fas fa-fw fa-microscope" aria-hidden="true"></i> <a href="{{ '/research/' | relative_url }}">Low-resource NLP</a></p>
+          <p class="profile-research"><a href="{{ '/research/' | relative_url }}"><i class="fas fa-fw fa-microscope" aria-hidden="true"></i> <span class="profile-item-label">Low-resource NLP</span></a></p>
         {% else %}
           {{ author.bio | markdownify }}
         {% endif %}
