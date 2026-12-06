@@ -807,7 +807,7 @@ body {
 
   .home-page.home-compact-v2 #main {
     --folded-width: 4rem;
-    --rail-outset: 0.9rem;
+    --rail-outset: 2.1rem;
     --rail-edge-offset: 0.5rem;
     --rail-open-offset: 0px;
     --article-width: auto;
@@ -870,7 +870,7 @@ body {
     content: "";
     position: absolute;
     inset-block: 0;
-    inset-inline: 0.15rem 0.75rem;
+    inset-inline: 0.15rem 1.95rem;
     border-radius: 10px;
     background: var(--duck-paper);
     z-index: -1;
@@ -1046,4 +1046,87 @@ body {
   .home-page.home-compact-v2 .page__footer-follow * {
     transition: none;
   }
+}
+
+/* Homepage audience lenses: additive context, never a gate to the other pages. */
+.home-audience-widget[hidden],
+.home-audience-options[hidden],
+.home-audience-view[hidden] { display: none !important; }
+
+.home-page .home-audience-view {
+  max-width: 34rem;
+  margin: 0 0 1.1rem;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--duck-line);
+  border-radius: 12px;
+  background: var(--duck-paper);
+  color: var(--duck-ink);
+  font-size: 0.8rem;
+}
+.home-audience-view h2 { margin: 0 0 0.35rem; font-size: 1rem; }
+.home-audience-view p { margin: 0 0 0.55rem; }
+.home-audience-links { display: flex; flex-wrap: wrap; gap: 0.3rem 0.8rem; }
+.home-audience-links a { font-size: 0.75rem; }
+
+.home-audience-widget {
+  position: fixed;
+  inset-inline-start: max(12px, env(safe-area-inset-left));
+  inset-block-end: max(12px, env(safe-area-inset-bottom));
+  z-index: 90;
+  max-width: calc(100vw - 24px);
+  color: var(--duck-ink);
+  font: inherit;
+  font-size: 0.72rem;
+}
+.home-audience-widget button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.home-audience-trigger {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.7rem;
+  background: var(--duck-paper);
+  border: 1px solid var(--duck-line);
+  border-radius: 999px;
+  box-shadow: 0 3px 14px rgba(37,49,65,.12);
+}
+.home-audience-chevron { font-size: 0.65em; transition: transform 160ms ease; }
+.home-audience-trigger[aria-expanded="true"] .home-audience-chevron { transform: rotate(180deg); }
+.home-audience-options {
+  position: absolute;
+  inset-inline-start: 0;
+  bottom: calc(100% + 0.4rem);
+  width: min(15rem, calc(100vw - 24px));
+  max-height: min(60vh, 20rem);
+  overflow: auto;
+  padding: 0.4rem;
+  border: 1px solid var(--duck-line);
+  border-radius: 12px;
+  background: var(--duck-paper);
+  box-shadow: 0 8px 26px rgba(37,49,65,.13);
+}
+.home-audience-options p { margin: 0.25rem 0.45rem; color: var(--duck-muted); }
+.home-audience-options button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  text-align: start;
+  border: 1px solid transparent;
+  background: transparent;
+  border-radius: 8px;
+  padding: 0.4rem 0.5rem;
+}
+.home-audience-options button:hover { background: var(--duck-soft); }
+.home-audience-options button[aria-pressed="true"] { background: var(--duck-accent-quiet); border-color: var(--duck-accent); }
+.home-audience-options button span { display: grid; gap: 0.12rem; }
+.home-audience-options button small { font-size: 0.85em; color: var(--duck-muted); }
+.home-audience-widget button:focus-visible { outline: 2px solid var(--duck-accent); outline-offset: 2px; }
+/* Make the very bottom of the footer reachable even behind the fixed widget. */
+.home-has-audience .page__footer { padding-bottom: 3.2rem; }
+@media (prefers-reduced-motion: reduce) {
+  .home-audience-chevron { transition: none; }
 }
