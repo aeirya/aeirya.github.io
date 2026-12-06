@@ -823,7 +823,7 @@ body {
     transition: grid-template-columns var(--drawer-duration) var(--drawer-ease);
   }
 
-  .home-page.home-compact-v2 #main:is(.drawer-open, :has(> .sidebar :focus-visible)) {
+  .home-page.home-compact-v2 #main:is(.drawer-open, :has(> .home-sidebar-stack > .sidebar :focus-visible)) {
     grid-template-columns: var(--original-sidebar-width) minmax(0, 1fr);
   }
 
@@ -842,11 +842,11 @@ body {
     transition: margin-inline-start var(--drawer-duration) var(--drawer-ease);
   }
 
-  .home-page.home-compact-v2 #main:is(.drawer-open, :has(> .sidebar :focus-visible)) > .archive {
+  .home-page.home-compact-v2 #main:is(.drawer-open, :has(> .home-sidebar-stack > .sidebar :focus-visible)) > .archive {
     margin-inline-start: var(--article-open-offset);
   }
 
-  .home-page.home-compact-v2 #main > .sidebar {
+  .home-page.home-compact-v2 #main > .home-sidebar-stack > .sidebar {
     grid-column: 1;
     grid-row: 1;
     float: none;
@@ -860,13 +860,13 @@ body {
       margin-inline-start var(--drawer-duration) var(--drawer-ease);
   }
 
-  .home-page.home-compact-v2 #main:is(.drawer-open, :has(> .sidebar :focus-visible)) > .sidebar {
+  .home-page.home-compact-v2 #main:is(.drawer-open, :has(> .home-sidebar-stack > .sidebar :focus-visible)) > .home-sidebar-stack > .sidebar {
     width: 100%;
     margin-inline-start: calc(-1 * var(--rail-open-offset));
   }
 
   /* The portrait can be a little wider than the white icon rail. */
-  .home-page.home-compact-v2 #main > .sidebar::before {
+  .home-page.home-compact-v2 #main > .home-sidebar-stack > .sidebar::before {
     content: "";
     position: absolute;
     inset-block: 0;
@@ -879,60 +879,60 @@ body {
     transition: opacity var(--drawer-duration) ease;
   }
 
-  .home-page.home-compact-v2 #main:is(.drawer-open, :has(> .sidebar :focus-visible)) > .sidebar::before {
+  .home-page.home-compact-v2 #main:is(.drawer-open, :has(> .home-sidebar-stack > .sidebar :focus-visible)) > .home-sidebar-stack > .sidebar::before {
     opacity: 0;
   }
 
   /* Keep the text at its final layout width throughout motion. The drawer
      clips its contents, rather than wrapping text on every animation frame. */
-  .home-page.home-compact-v2 #main > .sidebar :is(.author__content, .author__urls-wrapper) {
+  .home-page.home-compact-v2 #main > .home-sidebar-stack > .sidebar :is(.author__content, .author__urls-wrapper) {
     width: var(--original-sidebar-width);
   }
 
-  .home-page.home-compact-v2 #main > .sidebar :is(.author__bio, .author__urls-wrapper) {
+  .home-page.home-compact-v2 #main > .home-sidebar-stack > .sidebar :is(.author__bio, .author__urls-wrapper) {
     transition: transform var(--drawer-duration) var(--drawer-ease);
   }
 
-  .home-page.home-compact-v2 #main:not(.drawer-open):not(:has(> .sidebar :focus-visible)) > .sidebar
+  .home-page.home-compact-v2 #main:not(.drawer-open):not(:has(> .home-sidebar-stack > .sidebar :focus-visible)) > .home-sidebar-stack > .sidebar
     :is(.author__bio, .author__urls-wrapper) {
     transform: translateX(1.65rem);
   }
 
   /* The photo follows the actual track width, capped by the original theme. */
-  .home-page.home-compact-v2 #main > .sidebar .author__avatar {
+  .home-page.home-compact-v2 #main > .home-sidebar-stack > .sidebar .author__avatar {
     min-height: 5rem;
   }
 
-  .home-page.home-compact-v2 #main > .sidebar .author__avatar img {
+  .home-page.home-compact-v2 #main > .home-sidebar-stack > .sidebar .author__avatar img {
     width: 100%;
   }
 
-  .home-page.home-compact-v2 #main > .sidebar .author__name {
+  .home-page.home-compact-v2 #main > .home-sidebar-stack > .sidebar .author__name {
     transition: opacity 190ms ease 75ms;
   }
 
-  .home-page.home-compact-v2 #main > .sidebar
+  .home-page.home-compact-v2 #main > .home-sidebar-stack > .sidebar
     :is(.profile-item-label, .author__urls .label, .p-locality),
-  .home-page.home-compact-v2 #main > .sidebar .profile-disclosure > summary::after {
+  .home-page.home-compact-v2 #main > .home-sidebar-stack > .sidebar .profile-disclosure > summary::after {
     transition: opacity 190ms ease 75ms;
   }
 
-  .home-page.home-compact-v2 #main:not(.drawer-open):not(:has(> .sidebar :focus-visible)) > .sidebar
+  .home-page.home-compact-v2 #main:not(.drawer-open):not(:has(> .home-sidebar-stack > .sidebar :focus-visible)) > .home-sidebar-stack > .sidebar
     :is(.author__name, .profile-item-label, .author__urls .label, .p-locality),
-  .home-page.home-compact-v2 #main:not(.drawer-open):not(:has(> .sidebar :focus-visible)) > .sidebar
+  .home-page.home-compact-v2 #main:not(.drawer-open):not(:has(> .home-sidebar-stack > .sidebar :focus-visible)) > .home-sidebar-stack > .sidebar
     .profile-disclosure > summary::after {
     opacity: 0;
     transition-delay: 0ms;
   }
 
-  .home-page.home-compact-v2 #main > .sidebar .profile-disclosure[open] > .profile-disclosure__body {
+  .home-page.home-compact-v2 #main > .home-sidebar-stack > .sidebar .profile-disclosure[open] > .profile-disclosure__body {
     max-height: 24rem;
     overflow: hidden;
     transition: max-height var(--drawer-duration) var(--drawer-ease), opacity 140ms ease,
       padding var(--drawer-duration) ease, margin var(--drawer-duration) ease;
   }
 
-  .home-page.home-compact-v2 #main:not(.drawer-open):not(:has(> .sidebar :focus-visible)) > .sidebar
+  .home-page.home-compact-v2 #main:not(.drawer-open):not(:has(> .home-sidebar-stack > .sidebar :focus-visible)) > .home-sidebar-stack > .sidebar
     .profile-disclosure[open] > .profile-disclosure__body {
     max-height: 0;
     opacity: 0;
@@ -1040,9 +1040,9 @@ body {
   }
 
   .home-page.home-compact-v2 #main > .archive,
-  .home-page.home-compact-v2 #main > .sidebar,
-  .home-page.home-compact-v2 #main > .sidebar *,
-  .home-page.home-compact-v2 #main > .sidebar::before,
+  .home-page.home-compact-v2 #main > .home-sidebar-stack > .sidebar,
+  .home-page.home-compact-v2 #main > .home-sidebar-stack > .sidebar *,
+  .home-page.home-compact-v2 #main > .home-sidebar-stack > .sidebar::before,
   .home-page.home-compact-v2 .page__footer-follow * {
     transition: none;
   }
@@ -1120,37 +1120,114 @@ body {
 }
 .home-audience-options button:focus-visible { outline: 2px solid var(--duck-accent); outline-offset: 2px; }
 
-/* Two actual rows in the left column. No scroll-dependent position or
-   sidebar-height observer; the article spans the rows in the right column. */
+/* Historical v1 preview keeps the separate rows. */
 @media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
-  .home-page:is(.home-compact, .home-compact-v2) #main.has-audience-dock {
+  .home-page.home-compact #main.has-audience-dock {
     grid-template-rows: max-content minmax(0, 1fr);
-    row-gap: 1.2rem;
+    row-gap: 0.6rem;
   }
-  .home-page:is(.home-compact, .home-compact-v2) #main.has-audience-dock > .archive {
+  .home-page.home-compact #main.has-audience-dock > .archive {
     grid-column: 2;
     grid-row: 1 / 3;
   }
-  .home-page:is(.home-compact, .home-compact-v2) #main.has-audience-dock > .home-audience-widget {
+  .home-page.home-compact #main.has-audience-dock > .home-audience-widget {
     grid-column: 1;
     grid-row: 2;
-    align-self: start;
-    justify-self: start;
     width: 6rem;
     max-width: none;
   }
-  .home-page.home-compact-v2 #main.has-audience-dock > .home-audience-widget {
-    margin-inline-start: calc(-1 * var(--rail-edge-offset));
+
+  /* Both panels share one sticky container, bounded by #main (before footer).
+     The children participate in flex flow: neither can slide over the other. */
+  .home-page.home-compact-v2 #main > .home-sidebar-stack {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: start;
+    position: sticky;
+    top: 0.65rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: calc(0.55rem + 0.25rem * var(--scroll-density, 0));
+    min-width: 0;
+    width: 100%;
+    padding-bottom: 0.5rem;
+    z-index: 20;
   }
-  .home-page:is(.home-compact, .home-compact-v2) #main.has-audience-dock .home-audience-options {
+
+  .home-page.home-compact-v2 #main > .home-sidebar-stack > .sidebar.sticky {
+    position: relative;
+    top: auto;
+    flex: none;
+    max-height: max(5rem, calc(100dvh - 9rem - 4rem * var(--scroll-density, 0)));
+  }
+
+  .home-page.home-compact-v2 .home-sidebar-stack .h-card {
+    margin-block: calc(1rem - 0.75rem * var(--scroll-density, 0));
+  }
+  .home-page.home-compact-v2 #main > .home-sidebar-stack > .sidebar .author__avatar {
+    min-height: calc(5rem - 2.5rem * var(--scroll-density, 0));
+  }
+  .home-page.home-compact-v2 #main > .home-sidebar-stack > .sidebar .author__avatar img {
+    width: calc(100% - 1.7rem * var(--scroll-density, 0));
+    max-width: calc(190px - 2rem * var(--scroll-density, 0));
+  }
+  .home-page.home-compact-v2 #main > .home-sidebar-stack > .sidebar .author__name {
+    margin-block: calc(10px - 7px * var(--scroll-density, 0));
+  }
+  .home-page.home-compact-v2 #main:not(.drawer-open):not(:has(> .home-sidebar-stack > .sidebar :focus-visible)) .home-sidebar-stack .author__name {
+    max-height: calc(1.6rem * (1 - var(--scroll-density, 0)));
+    overflow: hidden;
+  }
+  .home-page.home-compact-v2 #main > .home-sidebar-stack > .sidebar .author__bio {
+    margin-top: calc(10px - 8px * var(--scroll-density, 0));
+    margin-bottom: calc(20px - 16px * var(--scroll-density, 0));
+  }
+  .home-page.home-compact-v2 .home-sidebar-stack .profile-research {
+    margin-bottom: calc(1em - 0.7em * var(--scroll-density, 0));
+  }
+  .home-page.home-compact-v2 #main > .home-sidebar-stack > .sidebar .author__urls > li > a {
+    padding-block: calc(2px - 2px * var(--scroll-density, 0));
+    margin-bottom: calc(5px - 4px * var(--scroll-density, 0));
+  }
+
+  .home-page.home-compact-v2 .home-sidebar-stack > .home-audience-widget {
+    flex: none;
+    margin: 0;
+    margin-inline-start: calc(-1 * var(--rail-edge-offset));
+    width: 6rem;
+    max-width: none;
+    padding: calc(0.25rem + 0.12rem * var(--scroll-density, 0));
+  }
+  .home-page.home-compact-v2 .home-sidebar-stack .home-audience-heading {
+    padding-block: calc(0.2rem + 0.12rem * var(--scroll-density, 0));
+  }
+  .home-page.home-compact-v2 .home-sidebar-stack .home-audience-options {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: calc(0.15rem + 0.18rem * var(--scroll-density, 0));
+  }
+  .home-page.home-compact-v2 .home-sidebar-stack .home-audience-options button {
+    justify-content: flex-start;
+    text-align: start;
+    gap: 0.25rem;
+    width: 100%;
+    min-height: calc(1.5rem + 0.85rem * var(--scroll-density, 0));
+    padding: calc(0.18rem + 0.18rem * var(--scroll-density, 0)) 0.22rem;
+  }
+  .home-page.home-compact-v2 .home-sidebar-stack .home-audience-options button i {
+    flex: 0 0 1.1em;
+  }
+  .home-page.home-compact #main.has-audience-dock .home-audience-options {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
   }
-  .home-page:is(.home-compact, .home-compact-v2) #main.has-audience-dock .home-audience-options button {
-    flex-direction: column;
-    gap: 0.2rem;
+  .home-page.home-compact #main.has-audience-dock .home-audience-options button {
+    justify-content: flex-start;
+    text-align: start;
     width: 100%;
-    min-height: 2.25rem;
-    text-align: center;
   }
 }
+
+/* Prevent scroll anchoring from compensating for scroll-driven density. */
+.home-page.home-compact-v2 #main { overflow-anchor: none; }

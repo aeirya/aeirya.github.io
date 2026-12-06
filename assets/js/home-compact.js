@@ -121,12 +121,12 @@
       railProbe.appendChild(profile);
       main.appendChild(railProbe);
       var profileHeight = profile.getBoundingClientRect().height;
-      if (audienceWidget && !audienceWidget.hidden && audienceWidget.parentElement === main) {
+      if (audienceWidget && !audienceWidget.hidden && (audienceWidget.parentElement === main || audienceWidget.parentElement === sidebarStack)) {
         var dockStyle = getComputedStyle(audienceWidget);
         var profileStyle = getComputedStyle(profile);
         profileHeight += audienceWidget.offsetHeight + parseFloat(dockStyle.marginBottom) +
           parseFloat(profileStyle.marginTop) + parseFloat(profileStyle.marginBottom) +
-          parseFloat(style.rowGap);
+          Math.max(parseFloat(style.rowGap) || 0, 20) + 10;
       }
       height = Math.max(height, profileHeight);
       railProbe.remove();
@@ -240,18 +240,50 @@
   // Audience preferences are independent of visual layout and stay on this device.
   var audienceWidget = document.querySelector('.home-audience-widget');
   var positionAudience;
+  var sidebarStack;
+  var scrollFrame;
   if (audienceWidget) {
-    // A normal-flow grid item beneath the profile, never a sticky layer.
-    // On small screens and in Original preview it lives above the article.
+    // One sticky stack keeps the two panels in flow and stops at #main.
+    // The historical v1 and touch layouts retain their own placement.
+    sidebarStack = document.createElement('div');
+    sidebarStack.className = 'home-sidebar-stack';
+
+    function updateScrollDensity() {
+      scrollFrame = undefined;
+      if (mode !== 'v2' || !desktop.matches) {
+        main.style.removeProperty('--scroll-density');
+        return;
+      }
+      var scrollRange = document.documentElement.scrollHeight - window.innerHeight;
+      var distance = Math.max(1, Math.min(180, scrollRange * 0.8));
+      var progress = Math.max(0, Math.min(1, window.scrollY / distance));
+      main.style.setProperty('--scroll-density', progress.toFixed(3));
+    }
+
+    function onScroll() {
+      if (scrollFrame === undefined) scrollFrame = requestAnimationFrame(updateScrollDensity);
+    }
+
     positionAudience = function () {
       var docked = desktop.matches && mode !== 'original' && sidebar;
-      main.classList.toggle('has-audience-dock', Boolean(docked));
-      if (docked) {
-        if (audienceWidget.parentElement !== main) main.insertBefore(audienceWidget, archive);
+      var stacked = docked && mode === 'v2';
+      main.classList.toggle('has-audience-dock', Boolean(docked && !stacked));
+      if (stacked) {
+        if (sidebarStack.parentElement !== main) main.insertBefore(sidebarStack, archive);
+        if (sidebar.parentElement !== sidebarStack) sidebarStack.appendChild(sidebar);
+        if (audienceWidget.parentElement !== sidebarStack) sidebarStack.appendChild(audienceWidget);
       } else {
-        if (audienceWidget.parentElement !== archive) archive.prepend(audienceWidget);
+        if (sidebar && sidebar.parentElement !== main) main.insertBefore(sidebar, archive);
+        if (docked) {
+          if (audienceWidget.parentElement !== main) main.insertBefore(audienceWidget, archive);
+        } else {
+          if (audienceWidget.parentElement !== archive) archive.prepend(audienceWidget);
+        }
+        sidebarStack.remove();
       }
+      updateScrollDensity();
     };
+    window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', positionAudience);
     var options = audienceWidget.querySelector('.home-audience-options');
     var choices = options.querySelectorAll('[data-audience]');
