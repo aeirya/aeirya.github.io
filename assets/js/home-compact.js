@@ -12,6 +12,26 @@
   var sidebar = main && main.querySelector('.sidebar');
   var drawerTimer;
   var drawerIntent = false;
+  var lastMouseX, lastMouseY;
+  var audienceHover = false;
+
+  function setAudienceHover(open) {
+    if (!audienceWidget || audienceHover === open) return;
+    audienceHover = open;
+    audienceWidget.classList.toggle('audience-hover', open);
+  }
+
+  // Enter through the stationary compact rail. Once open, its entire
+  // expanded surface (plus a small exit tolerance) remains interactive.
+  function audienceHit(x, y) {
+    if (!audienceWidget || audienceWidget.hidden) return false;
+    var rect = audienceWidget.getBoundingClientRect();
+    var rootSize = parseFloat(getComputedStyle(document.documentElement).fontSize);
+    var slack = audienceHover ? 6 : 0;
+    var width = audienceHover || scrolled ? rect.width : Math.min(rect.width, 3.6 * rootSize);
+    return x >= rect.left - slack && x <= rect.left + width + slack &&
+      y >= rect.top - slack && y <= rect.bottom + slack;
+  }
   var archive = main && main.querySelector('.archive');
   var desktop = window.matchMedia('(min-width: 1024px) and (hover: hover) and (pointer: fine)');
   var measureFrame;
@@ -168,7 +188,13 @@
     // clickable layer is needed: hover intent is calculated from geometry.
     document.addEventListener('pointermove', function (event) {
       if (event.pointerType !== 'mouse' || mode !== 'v2' || !desktop.matches) return;
-      if (event.target.closest && event.target.closest('.home-audience-widget')) {
+      // Layout-generated pointer events must not reopen a moving target.
+      if (event.clientX === lastMouseX && event.clientY === lastMouseY) return;
+      lastMouseX = event.clientX;
+      lastMouseY = event.clientY;
+      var inAudience = audienceHit(lastMouseX, lastMouseY);
+      setAudienceHover(inAudience && !scrolled);
+      if (inAudience || (event.target.closest && event.target.closest('.home-audience-widget'))) {
         // Do not move the panel out from under the pointer.
         clearTimeout(drawerTimer);
         drawerIntent = main.classList.contains('drawer-open');
@@ -188,13 +214,18 @@
       setDrawer(inside, inside ? 65 : 150);
     });
     document.addEventListener('pointerout', function (event) {
-      if (event.pointerType === 'mouse' && !event.relatedTarget) setDrawer(false, 150);
+      if (event.pointerType === 'mouse' && !event.relatedTarget) {
+        lastMouseX = lastMouseY = undefined;
+        setAudienceHover(false);
+        setDrawer(false, 150);
+      }
     });
   }
 
   function apply() {
     clearTimeout(drawerTimer);
     drawerIntent = false;
+    setAudienceHover(false);
     if (preview) preview.checked = false;
     if (main) main.classList.remove('drawer-open');
     document.body.classList.toggle('home-compact', mode === 'v1');
@@ -270,8 +301,21 @@
       // tiny scroll reversals near the threshold do not toggle the layout.
       var y = window.scrollY;
       var previous = scrolled;
-      if (!scrolled && y >= scrollThreshold) scrolled = true;
-      else if (scrolled && y <= scrollThreshold * 0.4) scrolled = false;
+      // Compacting the stack can shorten the document enough to clamp
+      // scrollY back to the top. Do not enter the scroll state on a page
+      // that cannot still scroll past the exit threshold after compaction.
+      var range = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      if (!scrolled && y >= scrollThreshold) {
+        var style = getComputedStyle(main);
+        var target = parseFloat(style.getPropertyValue('--home-scrolled-height'));
+        var articleStyle = getComputedStyle(archive);
+        var articleHeight = archive.getBoundingClientRect().height +
+          parseFloat(articleStyle.marginTop) + parseFloat(articleStyle.marginBottom);
+        var remaining = range + Math.max(target || 0, articleHeight) - main.getBoundingClientRect().height;
+        if (remaining >= Math.max(24, scrollThreshold * 0.4 + 8)) scrolled = true;
+      } else if (scrolled && y <= scrollThreshold * 0.4 && y < range - 1) {
+        scrolled = false;
+      }
       if (previous !== scrolled) {
         main.classList.toggle('sidebar-scrolled', scrolled);
         // The sidebar and footer share one CSS transition.
@@ -279,6 +323,9 @@
     }
 
     function onScroll() {
+      // Scrolling can carry the sticky panel underneath a stationary
+      // pointer. Only an intentional pointer movement may reveal it again.
+      setAudienceHover(false);
       if (scrollFrame === undefined) scrollFrame = requestAnimationFrame(updateScrollDensity);
     }
 
@@ -301,9 +348,19 @@
       }
       var scrollRange = document.documentElement.scrollHeight - window.innerHeight;
       scrollThreshold = Math.max(12, Math.min(48, scrollRange * 0.5));
+      if (scrollRange <= 1 && scrolled) {
+        scrolled = false;
+        main.classList.remove('sidebar-scrolled');
+      }
       updateScrollDensity();
     };
     window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('wheel', function (event) {
+      if (scrolled && window.scrollY <= 1 && event.deltaY < 0) {
+        scrolled = false;
+        main.classList.remove('sidebar-scrolled');
+      }
+    }, { passive: true });
     window.addEventListener('resize', positionAudience);
     var options = audienceWidget.querySelector('.home-audience-options');
     var choices = options.querySelectorAll('[data-audience]');
