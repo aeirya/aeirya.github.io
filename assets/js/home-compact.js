@@ -28,10 +28,21 @@
   // the footer upward. Measure at the original width without moving the live UI.
   function reserveFooterSpace() {
     if (!archive || mode === 'original' || !desktop.matches) {
-      if (main) main.style.removeProperty('--home-original-height');
+      if (main) {
+        main.style.removeProperty('--home-original-height');
+        main.style.removeProperty('--rail-edge-offset');
+      }
       return;
     }
     var style = getComputedStyle(main);
+    // Keep the entire drawer at the viewport edge even when the article is
+    // centered inside the theme's maximum-width container.
+    if (mode === 'v2') {
+      var edgeOffset = main.getBoundingClientRect().left + parseFloat(style.paddingInlineStart) - 4;
+      main.style.setProperty('--rail-edge-offset', Math.max(0, edgeOffset) + 'px');
+    } else {
+      main.style.removeProperty('--rail-edge-offset');
+    }
     var column = parseFloat(style.getPropertyValue('--home-original-column'));
     var width = main.clientWidth - parseFloat(style.paddingInlineStart) -
       parseFloat(style.paddingInlineEnd) - column;
@@ -113,17 +124,21 @@
   }
 
   if (sidebar) {
-    // The white rail moves inward as it opens. Keep its original left edge
-    // inside the hit area so the animation cannot evict a stationary pointer.
+    // The viewport edge belongs to the drawer. No overlay or invisible
+    // clickable layer is needed: hover intent is calculated from geometry.
     document.addEventListener('pointermove', function (event) {
       if (event.pointerType !== 'mouse' || mode !== 'v2' || !desktop.matches) return;
       var rect = sidebar.getBoundingClientRect();
-      var style = getComputedStyle(main);
-      var rootSize = parseFloat(getComputedStyle(document.documentElement).fontSize);
-      var outset = parseFloat(style.getPropertyValue('--rail-outset')) * rootSize;
-      var left = main.getBoundingClientRect().left + parseFloat(style.paddingInlineStart) - outset;
-      var inside = event.clientX >= Math.min(left, rect.left) && event.clientX < rect.right &&
-        event.clientY >= rect.top && event.clientY < rect.bottom;
+      var mainRect = main.getBoundingClientRect();
+      var right = Math.min(rect.right + 8, archive.getBoundingClientRect().left - 4);
+      var x = event.clientX;
+      var y = event.clientY;
+      // The first 12px also wake the drawer from the top-left corner.
+      // Stop at the end of the main section so the footer stays independent.
+      var edge = x >= 0 && x <= 12 && y >= 0 && y < mainRect.bottom &&
+        mainRect.top < window.innerHeight;
+      var rail = x >= 0 && x < right && y >= rect.top - 12 && y < rect.bottom + 12;
+      var inside = edge || rail;
       setDrawer(inside, inside ? 65 : 150);
     });
     document.addEventListener('pointerout', function (event) {
