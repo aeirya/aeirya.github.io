@@ -87,7 +87,24 @@
     var width = main.clientWidth - parseFloat(style.paddingInlineStart) -
       parseFloat(style.paddingInlineEnd) - column;
     if (!(width > 0)) return;
-    if (mode === 'v2') applyGeometry(style, column, width);
+    if (mode === 'v2') {
+      applyGeometry(style, column, width);
+      // Reserve only the extra portrait height needed for a normal drawer
+      // expansion, not a full historical page height or viewport filler.
+      if (sidebarStack && sidebarStack.parentElement === main) {
+        var rootSize = parseFloat(getComputedStyle(document.documentElement).fontSize);
+        var density = main.classList.contains('sidebar-scrolled') ? 1 : 0;
+        var portrait = sidebar.querySelector('.author__avatar img');
+        var openPortrait = Math.min(column - rootSize - 1.7 * rootSize * density, 190 - 2 * rootSize * density);
+        var limit = parseFloat(getComputedStyle(sidebar).maxHeight);
+        var growth = portrait ? Math.max(0, openPortrait - portrait.getBoundingClientRect().width) : 0;
+        if (Number.isFinite(limit)) growth = Math.min(growth, Math.max(0, limit - sidebar.offsetHeight));
+        main.style.setProperty('--home-original-height', (sidebarStack.offsetHeight + growth) + 'px');
+      } else {
+        main.style.removeProperty('--home-original-height');
+      }
+      return;
+    }
 
     var probe = archive.cloneNode(true);
     probe.setAttribute('aria-hidden', 'true');
@@ -144,20 +161,6 @@
   window.addEventListener('load', scheduleMeasure);
   if (document.fonts) document.fonts.ready.then(scheduleMeasure);
 
-  // Retain the actual open height as well, including minor theme differences
-  // between the measured profile and a live disclosure.
-  function retainOpenHeight() {
-    if (mode !== 'v2' || !desktop.matches || !main) return;
-    if (main.classList.contains('drawer-open') || sidebar.querySelector(':focus-visible')) {
-      var height = main.getBoundingClientRect().height;
-      main.style.setProperty('--home-original-height', height + 'px');
-    }
-  }
-
-  if (main) main.addEventListener('transitionend', function (event) {
-    if (event.target === main && event.propertyName === 'grid-template-columns') retainOpenHeight();
-  });
-
   // A short hover-intent delay filters accidental brushes of the moving edge.
   // Keeping the pointer target on the actual grid track avoids overlay flicker.
   function setDrawer(open, delay) {
@@ -167,7 +170,6 @@
     clearTimeout(drawerTimer);
     drawerTimer = setTimeout(function () {
       if (mode === 'v2') {
-        if (!open) retainOpenHeight();
         main.classList.toggle('drawer-open', open);
       }
     }, delay);
@@ -231,7 +233,6 @@
     });
     preview.addEventListener('change', function () {
       clearTimeout(drawerTimer);
-      if (!preview.checked) retainOpenHeight();
       drawerIntent = preview.checked;
       main.classList.toggle('drawer-open', preview.checked);
     });
@@ -242,6 +243,8 @@
   var positionAudience;
   var sidebarStack;
   var scrollFrame;
+  var scrolled = false;
+  var scrollThreshold = 48;
   if (audienceWidget) {
     // One sticky stack keeps the two panels in flow and stops at #main.
     // The historical v1 and touch layouts retain their own placement.
@@ -251,13 +254,20 @@
     function updateScrollDensity() {
       scrollFrame = undefined;
       if (mode !== 'v2' || !desktop.matches) {
-        main.style.removeProperty('--scroll-density');
+        main.classList.remove('sidebar-scrolled');
+        scrolled = false;
         return;
       }
-      var scrollRange = document.documentElement.scrollHeight - window.innerHeight;
-      var distance = Math.max(1, Math.min(180, scrollRange * 0.8));
-      var progress = Math.max(0, Math.min(1, window.scrollY / distance));
-      main.style.setProperty('--scroll-density', progress.toFixed(3));
+      // One discrete density change per direction, with hysteresis so
+      // tiny scroll reversals near the threshold do not toggle the layout.
+      var y = window.scrollY;
+      var previous = scrolled;
+      if (!scrolled && y >= scrollThreshold) scrolled = true;
+      else if (scrolled && y <= scrollThreshold * 0.4) scrolled = false;
+      if (previous !== scrolled) {
+        main.classList.toggle('sidebar-scrolled', scrolled);
+        scheduleMeasure();
+      }
     }
 
     function onScroll() {
@@ -281,6 +291,8 @@
         }
         sidebarStack.remove();
       }
+      var scrollRange = document.documentElement.scrollHeight - window.innerHeight;
+      scrollThreshold = Math.max(12, Math.min(48, scrollRange * 0.5));
       updateScrollDensity();
     };
     window.addEventListener('scroll', onScroll, { passive: true });

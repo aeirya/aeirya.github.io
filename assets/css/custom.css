@@ -1139,6 +1139,12 @@ body {
 
   /* Both panels share one sticky container, bounded by #main (before footer).
      The children participate in flex flow: neither can slide over the other. */
+  .home-page.home-compact-v2 #main {
+    --scroll-density: 0;
+  }
+  .home-page.home-compact-v2 #main.sidebar-scrolled {
+    --scroll-density: 1;
+  }
   .home-page.home-compact-v2 #main > .home-sidebar-stack {
     grid-column: 1;
     grid-row: 1;
@@ -1231,3 +1237,33 @@ body {
 
 /* Prevent scroll anchoring from compensating for scroll-driven density. */
 .home-page.home-compact-v2 #main { overflow-anchor: none; }
+
+/* Public homepage: use content height, rather than a reserved empty floor. */
+.home-page.home-compact-v2 .initial-content { flex-grow: 0; }
+.home-page.home-compact-v2 .page__footer { margin-top: 0.75rem; }
+.home-page.home-compact-v2 #main > .archive { margin-bottom: 0.5rem; }
+.home-page.home-compact-v2 #main > .archive .vibed-compact { margin-bottom: 0.65rem; }
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  .home-page.home-compact-v2 #main:not(.sidebar-scrolled) .home-sidebar-stack > .home-audience-widget {
+    width: 6rem;
+  }
+  .home-page.home-compact-v2 #main:not(.sidebar-scrolled) .home-sidebar-stack .home-audience-options {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .home-page.home-compact-v2 #main:not(.sidebar-scrolled) .home-sidebar-stack .home-audience-options button {
+    justify-content: center;
+    padding: 0.3rem 0;
+    min-height: 1.65rem;
+    font-size: 0.85rem;
+  }
+  .home-page.home-compact-v2 #main:not(.sidebar-scrolled) .home-sidebar-stack .home-audience-options button span {
+    display: none;
+  }
+  /* A single short easing for the two states, not scroll-linked sizing. */
+  .home-page.home-compact-v2 .home-sidebar-stack .home-audience-options button {
+    transition: min-height 160ms ease, padding 160ms ease;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-page.home-compact-v2 .home-sidebar-stack .home-audience-options button { transition: none; }
+}
