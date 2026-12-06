@@ -23,6 +23,52 @@
   var archive = main && main.querySelector('.archive');
   var desktop = window.matchMedia('(min-width: 1024px) and (hover: hover) and (pointer: fine)');
   var measureFrame;
+  var tuning = document.querySelector('.home-layout-tuning');
+  // Keep the temporary controls outside the moving grid, so dragging a slider
+  // cannot move its own hit target.
+  if (tuning && main) main.before(tuning);
+  var sidebarInput = document.querySelector('#home-sidebar-offset');
+  var contentInput = document.querySelector('#home-content-align');
+  var preview = document.querySelector('#home-drawer-preview');
+  var tuningKey = 'homepage-v2-layout-tuning';
+  var settings = { sidebar: 0.5, content: 0.5 };
+  function ratio(value, fallback) {
+    return typeof value === 'number' && Number.isFinite(value) ? Math.min(1, Math.max(0, value)) : fallback;
+  }
+  try {
+    var savedTuning = JSON.parse(localStorage.getItem(tuningKey) || '{}');
+    settings.sidebar = ratio(savedTuning.sidebar, 0.5);
+    settings.content = ratio(savedTuning.content, 0.5);
+  } catch (error) {}
+
+  function updateControls() {
+    if (!tuning) return;
+    tuning.hidden = mode !== 'v2';
+    sidebarInput.value = settings.sidebar;
+    contentInput.value = settings.content;
+    document.querySelector('#home-sidebar-value').textContent = settings.sidebar.toFixed(2);
+    document.querySelector('#home-content-value').textContent = settings.content.toFixed(2);
+  }
+
+  function applyGeometry(style, column, width) {
+    var originalLeft = main.getBoundingClientRect().left + parseFloat(style.paddingInlineStart);
+    var rootSize = parseFloat(getComputedStyle(document.documentElement).fontSize);
+    var foldedLeft = Math.max(12, originalLeft / 2);
+    var openLeft = originalLeft * settings.sidebar;
+    var foldedWidth = parseFloat(style.getPropertyValue('--folded-width')) * rootSize;
+    var outset = parseFloat(style.getPropertyValue('--rail-outset')) * rootSize;
+    var gap = parseFloat(style.columnGap);
+    var openWidth = column - rootSize;
+    var rightmost = document.documentElement.clientWidth - width;
+    function position(left) {
+      return left + Math.max(0, rightmost - left) * settings.content;
+    }
+    main.style.setProperty('--rail-edge-offset', Math.max(0, originalLeft - foldedLeft) + 'px');
+    main.style.setProperty('--rail-open-offset', (originalLeft - openLeft) + 'px');
+    main.style.setProperty('--article-width', width + 'px');
+    main.style.setProperty('--article-folded-offset', (position(foldedLeft + foldedWidth + outset) - originalLeft - foldedWidth - gap) + 'px');
+    main.style.setProperty('--article-open-offset', (position(openLeft + openWidth) - originalLeft - openWidth - gap) + 'px');
+  }
 
   // Reserve the original content height so widening the article cannot pull
   // the footer upward. Measure at the original width without moving the live UI.
@@ -35,19 +81,11 @@
       return;
     }
     var style = getComputedStyle(main);
-    // The folded rail sits halfway into the left gutter, while the opened
-    // drawer returns to the original content alignment. Edge hover stays active.
-    if (mode === 'v2') {
-      var originalLeft = main.getBoundingClientRect().left + parseFloat(style.paddingInlineStart);
-      var foldedLeft = Math.max(12, originalLeft / 2);
-      main.style.setProperty('--rail-edge-offset', Math.max(0, originalLeft - foldedLeft) + 'px');
-    } else {
-      main.style.removeProperty('--rail-edge-offset');
-    }
     var column = parseFloat(style.getPropertyValue('--home-original-column'));
     var width = main.clientWidth - parseFloat(style.paddingInlineStart) -
       parseFloat(style.paddingInlineEnd) - column;
     if (!(width > 0)) return;
+    if (mode === 'v2') applyGeometry(style, column, width);
 
     var probe = archive.cloneNode(true);
     probe.setAttribute('aria-hidden', 'true');
@@ -55,7 +93,7 @@
     probe.querySelectorAll('[id]').forEach(function (element) { element.removeAttribute('id'); });
     Object.assign(probe.style, {
       position: 'absolute', top: '0', left: '0', visibility: 'hidden',
-      pointerEvents: 'none', width: width + 'px', float: 'none'
+      pointerEvents: 'none', width: width + 'px', float: 'none', marginInlineStart: '0'
     });
     main.appendChild(probe);
     var probeStyle = getComputedStyle(probe);
@@ -113,6 +151,7 @@
   // A short hover-intent delay filters accidental brushes of the moving edge.
   // Keeping the pointer target on the actual grid track avoids overlay flicker.
   function setDrawer(open, delay) {
+    if (preview && preview.checked && mode === 'v2') return;
     if (drawerIntent === open) return;
     drawerIntent = open;
     clearTimeout(drawerTimer);
@@ -150,13 +189,35 @@
   function apply() {
     clearTimeout(drawerTimer);
     drawerIntent = false;
+    if (preview) preview.checked = false;
     if (main) main.classList.remove('drawer-open');
     document.body.classList.toggle('home-compact', mode === 'v1');
     document.body.classList.toggle('home-compact-v2', mode === 'v2');
     buttons.forEach(function (button) {
       button.setAttribute('aria-pressed', String(button.dataset.layout === mode));
     });
+    updateControls();
     reserveFooterSpace();
+  }
+
+  if (tuning) {
+    function saveTuning() {
+      updateControls();
+      try { localStorage.setItem(tuningKey, JSON.stringify(settings)); } catch (error) {}
+      scheduleMeasure();
+    }
+    sidebarInput.addEventListener('input', function () { settings.sidebar = Number(sidebarInput.value); saveTuning(); });
+    contentInput.addEventListener('input', function () { settings.content = Number(contentInput.value); saveTuning(); });
+    tuning.querySelector('[data-layout-reset]').addEventListener('click', function () {
+      settings = { sidebar: 0.5, content: 0.5 };
+      saveTuning();
+    });
+    preview.addEventListener('change', function () {
+      clearTimeout(drawerTimer);
+      if (!preview.checked) retainOpenHeight();
+      drawerIntent = preview.checked;
+      main.classList.toggle('drawer-open', preview.checked);
+    });
   }
 
   control.hidden = false;

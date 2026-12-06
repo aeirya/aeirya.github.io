@@ -637,6 +637,7 @@ body {
 
 /* Optional homepage icon rail. On touch/small screens use the regular layout. */
 .home-layout-switch,
+.home-layout-tuning,
 .home-compact-toggle {
   display: none;
 }
@@ -794,7 +795,7 @@ body {
 
 
 /* Compact v2: a docked drawer. Animate the grid track itself, never an overlay.
-   The expanded track + gap exactly match the original theme's sidebar allotment. */
+   Temporary controls tune the expanded left margin and article alignment. */
 @media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
   .home-page #main {
     --home-original-column: 200px;
@@ -808,6 +809,10 @@ body {
     --folded-width: 4rem;
     --rail-outset: 0.9rem;
     --rail-edge-offset: 0.5rem;
+    --rail-open-offset: 0px;
+    --article-width: auto;
+    --article-folded-offset: 0px;
+    --article-open-offset: 0px;
     --original-sidebar-width: calc(var(--home-original-column) - 1rem);
     --drawer-duration: 340ms;
     --drawer-ease: cubic-bezier(0.32, 0.72, 0.28, 1);
@@ -829,8 +834,16 @@ body {
 
   .home-page.home-compact-v2 #main > .archive {
     float: none;
-    width: auto;
+    grid-column: 2;
+    grid-row: 1;
+    width: var(--article-width);
     min-width: 0;
+    margin-inline-start: var(--article-folded-offset);
+    transition: margin-inline-start var(--drawer-duration) var(--drawer-ease);
+  }
+
+  .home-page.home-compact-v2 #main:is(.drawer-open, :has(> .sidebar :focus-visible)) > .archive {
+    margin-inline-start: var(--article-open-offset);
   }
 
   .home-page.home-compact-v2 #main > .sidebar {
@@ -849,7 +862,7 @@ body {
 
   .home-page.home-compact-v2 #main:is(.drawer-open, :has(> .sidebar :focus-visible)) > .sidebar {
     width: 100%;
-    margin-inline-start: 0;
+    margin-inline-start: calc(-1 * var(--rail-open-offset));
   }
 
   /* The portrait can be a little wider than the white icon rail. */
@@ -927,6 +940,36 @@ body {
     margin-block: 0;
   }
 
+  .home-page.home-compact-v2 .home-layout-tuning:not([hidden]) {
+    display: grid;
+    gap: 0.2rem;
+    width: calc(100% - 2rem);
+    max-width: 24rem;
+    margin: 0 auto 0.8rem;
+    padding: 0.55rem 0.75rem;
+    border: 1px solid var(--duck-line);
+    border-radius: 8px;
+    background: var(--duck-paper);
+    color: var(--duck-muted);
+    font-size: 0.7rem;
+  }
+
+  .home-layout-tuning__heading,
+  .home-layout-tuning label:not(.home-layout-tuning__pin) {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+  }
+
+  .home-layout-tuning output { font-variant-numeric: tabular-nums; }
+  .home-layout-tuning input[type="range"] { width: 100%; margin: 0; accent-color: var(--duck-accent); }
+  .home-layout-tuning__hint { font-size: 0.65rem; }
+  .home-layout-tuning .home-layout-tuning__pin { display: flex; align-items: center; gap: 0.3rem; margin: 0; }
+  .home-layout-tuning__pin input { margin: 0; }
+  .home-layout-tuning button { cursor: pointer; font: inherit; color: var(--duck-muted); }
+
   /* Compact v1 retains fixed footer slots. Both modes retain row height. */
   .home-page:is(.home-compact, .home-compact-v2) .page__footer-follow {
     width: fit-content;
@@ -996,6 +1039,7 @@ body {
     --drawer-duration: 0ms;
   }
 
+  .home-page.home-compact-v2 #main > .archive,
   .home-page.home-compact-v2 #main > .sidebar,
   .home-page.home-compact-v2 #main > .sidebar *,
   .home-page.home-compact-v2 #main > .sidebar::before,
