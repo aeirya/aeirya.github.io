@@ -120,7 +120,15 @@
       });
       railProbe.appendChild(profile);
       main.appendChild(railProbe);
-      height = Math.max(height, profile.getBoundingClientRect().height);
+      var profileHeight = profile.getBoundingClientRect().height;
+      if (audienceWidget && !audienceWidget.hidden && audienceWidget.parentElement === main) {
+        var dockStyle = getComputedStyle(audienceWidget);
+        var profileStyle = getComputedStyle(profile);
+        profileHeight += audienceWidget.offsetHeight + parseFloat(dockStyle.marginBottom) +
+          parseFloat(profileStyle.marginTop) + parseFloat(profileStyle.marginBottom) +
+          parseFloat(getComputedStyle(document.documentElement).fontSize) * 1.5;
+      }
+      height = Math.max(height, profileHeight);
       railProbe.remove();
     }
     main.style.setProperty('--home-original-height', height + 'px');
@@ -170,7 +178,12 @@
     // clickable layer is needed: hover intent is calculated from geometry.
     document.addEventListener('pointermove', function (event) {
       if (event.pointerType !== 'mouse' || mode !== 'v2' || !desktop.matches) return;
-      if (event.target.closest && event.target.closest('.home-audience-widget')) { setDrawer(false, 150); return; }
+      if (event.target.closest && event.target.closest('.home-audience-widget')) {
+        // Do not move the docked selector out from under the pointer.
+        clearTimeout(drawerTimer);
+        drawerIntent = main.classList.contains('drawer-open');
+        return;
+      }
       var rect = sidebar.getBoundingClientRect();
       var mainRect = main.getBoundingClientRect();
       var right = Math.min(rect.right + 8, archive.getBoundingClientRect().left - 4);
@@ -200,6 +213,7 @@
       button.setAttribute('aria-pressed', String(button.dataset.layout === mode));
     });
     updateControls();
+    if (typeof positionAudience === 'function') positionAudience();
     reserveFooterSpace();
   }
 
@@ -225,8 +239,27 @@
 
   // Audience preferences are independent of visual layout and stay on this device.
   var audienceWidget = document.querySelector('.home-audience-widget');
+  var positionAudience;
   if (audienceWidget) {
-    document.body.appendChild(audienceWidget);
+    // A separate grid item under the profile, not a viewport-fixed control.
+    // On small screens and in Original preview it lives above the article.
+    positionAudience = function () {
+      if (desktop.matches && mode !== 'original' && sidebar) {
+        if (audienceWidget.parentElement !== main) main.insertBefore(audienceWidget, archive);
+        var sidebarStyle = getComputedStyle(sidebar);
+        var gap = parseFloat(getComputedStyle(document.documentElement).fontSize) * 1.5;
+        var top = sidebar.offsetHeight + parseFloat(sidebarStyle.marginTop) +
+          parseFloat(sidebarStyle.marginBottom) + gap;
+        main.style.setProperty('--audience-dock-top', top + 'px');
+      } else {
+        if (audienceWidget.parentElement !== archive) archive.prepend(audienceWidget);
+        main.style.removeProperty('--audience-dock-top');
+      }
+    };
+    if (sidebar && typeof ResizeObserver !== 'undefined') {
+      new ResizeObserver(positionAudience).observe(sidebar);
+    }
+    window.addEventListener('resize', positionAudience);
     var trigger = audienceWidget.querySelector('.home-audience-trigger');
     var options = audienceWidget.querySelector('.home-audience-options');
     var choices = options.querySelectorAll('[data-audience]');
@@ -270,10 +303,10 @@
         trigger.focus();
       }
     });
-    // The widget occupies the lower-left corner independently of drawer hover.
+    // The widget lives in the homepage layout independently of drawer hover.
     setAudience(audience);
     audienceWidget.hidden = false;
-    document.body.classList.add('home-has-audience');
+    positionAudience();
   }
 
   control.hidden = !toolkitEnabled;
