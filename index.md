@@ -5,6 +5,10 @@ classes:
   - home-page
 ---
 
+<button type="button" class="home-compact-toggle" aria-pressed="false" hidden>
+  <i class="fas fa-fw fa-table-columns" aria-hidden="true"></i> Compact layout
+</button>
+
 <div class="home-clean-links" markdown="1">
 
 [Master's student](https://lct-master.org) with focus on [__computational linguistics__](/research/) for __low-resource__ languages like [Gilaki](/gilaki/).
