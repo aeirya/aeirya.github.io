@@ -89,20 +89,8 @@
     if (!(width > 0)) return;
     if (mode === 'v2') {
       applyGeometry(style, column, width);
-      // Reserve only the extra portrait height needed for a normal drawer
-      // expansion, not a full historical page height or viewport filler.
-      if (sidebarStack && sidebarStack.parentElement === main) {
-        var rootSize = parseFloat(getComputedStyle(document.documentElement).fontSize);
-        var density = parseFloat(getComputedStyle(main).getPropertyValue('--scroll-density')) || 0;
-        var portrait = sidebar.querySelector('.author__avatar img');
-        var openPortrait = Math.min(column - rootSize - 1.7 * rootSize * density, 190 - 2 * rootSize * density);
-        var limit = parseFloat(getComputedStyle(sidebar).maxHeight);
-        var growth = portrait ? Math.max(0, openPortrait - portrait.getBoundingClientRect().width) : 0;
-        if (Number.isFinite(limit)) growth = Math.min(growth, Math.max(0, limit - sidebar.offsetHeight));
-        main.style.setProperty('--home-original-height', (sidebarStack.offsetHeight + growth) + 'px');
-      } else {
-        main.style.removeProperty('--home-original-height');
-      }
+      main.style.removeProperty('--home-original-height');
+      if (measureStackHeights) measureStackHeights();
       return;
     }
 
@@ -242,20 +230,38 @@
   var audienceWidget = document.querySelector('.home-audience-widget');
   var positionAudience;
   var sidebarStack;
+  var measureStackHeights;
   var scrollFrame;
   var scrolled = false;
   var scrollThreshold = 48;
-  var densityTimer;
   if (audienceWidget) {
     // One sticky stack keeps the two panels in flow and stops at #main.
     // The historical v1 and touch layouts retain their own placement.
     sidebarStack = document.createElement('div');
     sidebarStack.className = 'home-sidebar-stack';
+    // Measure both resting heights of the expanded stack offscreen.
+    // The same CSS density value interpolates between these two endpoints
+    // and controls the actual sidebar, so the footer has no second animation.
+    measureStackHeights = function () {
+      if (mode !== 'v2' || !desktop.matches || sidebarStack.parentElement !== main) return;
+      var probe = sidebarStack.cloneNode(true);
+      probe.classList.add('home-sidebar-sizing');
+      probe.setAttribute('aria-hidden', 'true');
+      probe.inert = true;
+      probe.querySelectorAll('[id]').forEach(function (element) { element.removeAttribute('id'); });
+      main.appendChild(probe);
+      probe.style.setProperty('--scroll-density', '0');
+      var topHeight = probe.getBoundingClientRect().height;
+      probe.style.setProperty('--scroll-density', '1');
+      var scrolledHeight = probe.getBoundingClientRect().height;
+      probe.remove();
+      main.style.setProperty('--home-top-height', topHeight + 'px');
+      main.style.setProperty('--home-scrolled-height', scrolledHeight + 'px');
+    };
 
     function updateScrollDensity() {
       scrollFrame = undefined;
       if (mode !== 'v2' || !desktop.matches) {
-        clearTimeout(densityTimer);
         main.classList.remove('sidebar-scrolled');
         scrolled = false;
         return;
@@ -268,14 +274,7 @@
       else if (scrolled && y <= scrollThreshold * 0.4) scrolled = false;
       if (previous !== scrolled) {
         main.classList.toggle('sidebar-scrolled', scrolled);
-        // Keep the existing footer reservation while the single density
-        // animation runs; measure the settled geometry, not an in-between frame.
-        clearTimeout(densityTimer);
-        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-          scheduleMeasure();
-        } else {
-          densityTimer = setTimeout(scheduleMeasure, 260);
-        }
+        // The sidebar and footer share one CSS transition.
       }
     }
 
