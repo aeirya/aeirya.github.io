@@ -808,6 +808,7 @@ body {
   .home-page.home-compact-v2 #main {
     --folded-width: 4rem;
     --rail-outset: 2.1rem;
+    --rail-inset: 0.15rem;
     --rail-edge-offset: 0.5rem;
     --rail-open-offset: 0px;
     --article-width: auto;
@@ -870,7 +871,7 @@ body {
     content: "";
     position: absolute;
     inset-block: 0;
-    inset-inline: 0.15rem 1.95rem;
+    inset-inline: var(--rail-inset) calc(var(--rail-outset) - var(--rail-inset));
     border-radius: 10px;
     background: var(--duck-paper);
     z-index: -1;
@@ -1200,20 +1201,20 @@ body {
   .home-page.home-compact-v2 .home-sidebar-stack > .home-audience-widget {
     flex: none;
     margin: 0;
-    margin-inline-start: calc(-1 * var(--rail-edge-offset));
+    margin-inline-start: calc(var(--rail-inset) - var(--rail-edge-offset));
     width: 6rem;
     max-width: none;
-    padding: calc(0.18rem + 0.06rem * var(--scroll-density, 0));
+    padding: calc(0.23rem + 0.06rem * var(--scroll-density, 0));
     transition: width 200ms var(--drawer-ease);
   }
   .home-page.home-compact-v2 .home-sidebar-stack .home-audience-heading {
     font-size: 0.59rem;
-    padding-block: calc(0.12rem + 0.07rem * var(--scroll-density, 0));
+    padding-block: calc(0.16rem + 0.07rem * var(--scroll-density, 0));
   }
   .home-page.home-compact-v2 .home-sidebar-stack .home-audience-options {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: calc(0.10rem + 0.10rem * var(--scroll-density, 0));
+    gap: calc(0.15rem + 0.10rem * var(--scroll-density, 0));
   }
   .home-page.home-compact-v2 .home-sidebar-stack .home-audience-options button {
     justify-content: flex-start;
@@ -1264,8 +1265,8 @@ body {
   .home-page.home-compact-v2 #main > .home-sidebar-stack > .home-audience-widget {
     --audience-reveal: 0;
     --audience-open: max(var(--scroll-density), var(--audience-reveal));
-    width: calc(3.6rem + 2.95rem * var(--audience-open));
-    max-width: calc(var(--folded-width) + 1rem + var(--article-folded-offset) + var(--rail-edge-offset) - 0.15rem);
+    width: calc(var(--folded-width) + 2.55rem * var(--audience-open));
+    max-width: calc(var(--folded-width) + 1rem + var(--article-folded-offset) + var(--rail-edge-offset) - var(--rail-inset) - 0.15rem);
     transition: --audience-reveal 200ms var(--drawer-ease);
   }
   .home-page.home-compact-v2 #main > .home-sidebar-stack > .home-audience-widget:is(.audience-hover, :has(:focus-visible)),
@@ -1280,7 +1281,7 @@ body {
     justify-content: center;
     gap: calc(0.22rem * var(--audience-open));
     padding: calc(0.10rem + 0.12rem * var(--scroll-density)) 0.20rem;
-    height: calc(1.2rem + 0.65rem * var(--scroll-density));
+    height: calc(1.35rem + 0.65rem * var(--scroll-density));
     min-height: 0;
     font-size: 0.61rem;
     overflow: hidden;
@@ -1356,6 +1357,7 @@ body {
     display: flex;
     align-items: center;
     gap: 0.2rem;
+    padding: calc(0.18rem + 0.06rem * var(--scroll-density));
     width: 6.8rem;
   }
   .home-page.home-compact-v2 #main:is(.drawer-open, :has(> .home-sidebar-stack > .sidebar :focus-visible)) > .home-sidebar-stack:not(.home-sidebar-sizing) > .home-audience-widget .home-audience-heading {

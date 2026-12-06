@@ -30,7 +30,8 @@
     var rootSize = parseFloat(getComputedStyle(document.documentElement).fontSize);
     var slack = audienceHover ? 6 : 0;
     var drawerOpen = main.classList.contains('drawer-open') || sidebar.querySelector(':focus-visible');
-    var width = drawerOpen || audienceHover || scrolled || audienceScrollReveal ? rect.width : Math.min(rect.width, 3.6 * rootSize);
+    var foldedWidth = parseFloat(getComputedStyle(main).getPropertyValue('--folded-width')) * rootSize;
+    var width = drawerOpen || audienceHover || scrolled || audienceScrollReveal ? rect.width : Math.min(rect.width, foldedWidth);
     return x >= rect.left - slack && x <= rect.left + width + slack &&
       y >= rect.top - slack && y <= rect.bottom + slack;
   }
