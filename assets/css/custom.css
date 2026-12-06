@@ -1204,6 +1204,7 @@ body {
     width: 6rem;
     max-width: none;
     padding: calc(0.25rem + 0.12rem * var(--scroll-density, 0));
+    transition: width 200ms var(--drawer-ease);
   }
   .home-page.home-compact-v2 .home-sidebar-stack .home-audience-heading {
     padding-block: calc(0.2rem + 0.12rem * var(--scroll-density, 0));
@@ -1289,11 +1290,24 @@ body {
   }
   /* A single short easing for the two states, not scroll-linked sizing. */
   .home-page.home-compact-v2 .home-sidebar-stack .home-audience-options button {
-    transition: min-height 160ms ease, padding 160ms ease;
+    transition: none;
   }
 }
 @media (prefers-reduced-motion: reduce) {
   .home-page.home-compact-v2 .home-sidebar-stack .home-audience-options button,
   .home-page.home-compact-v2 #main .home-sidebar-stack > .home-audience-widget,
   .home-page.home-compact-v2 #main .home-sidebar-stack .home-audience-options button span { transition: none; }
+}
+
+/* Smooth the single density-state change, not the scroll position itself. */
+@property --scroll-density {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .home-page.home-compact-v2 #main {
+    transition: grid-template-columns var(--drawer-duration) var(--drawer-ease),
+      --scroll-density 240ms ease-in-out, min-height 240ms ease-in-out;
+  }
 }

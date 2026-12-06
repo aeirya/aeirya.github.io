@@ -93,7 +93,7 @@
       // expansion, not a full historical page height or viewport filler.
       if (sidebarStack && sidebarStack.parentElement === main) {
         var rootSize = parseFloat(getComputedStyle(document.documentElement).fontSize);
-        var density = main.classList.contains('sidebar-scrolled') ? 1 : 0;
+        var density = parseFloat(getComputedStyle(main).getPropertyValue('--scroll-density')) || 0;
         var portrait = sidebar.querySelector('.author__avatar img');
         var openPortrait = Math.min(column - rootSize - 1.7 * rootSize * density, 190 - 2 * rootSize * density);
         var limit = parseFloat(getComputedStyle(sidebar).maxHeight);
@@ -245,6 +245,7 @@
   var scrollFrame;
   var scrolled = false;
   var scrollThreshold = 48;
+  var densityTimer;
   if (audienceWidget) {
     // One sticky stack keeps the two panels in flow and stops at #main.
     // The historical v1 and touch layouts retain their own placement.
@@ -254,6 +255,7 @@
     function updateScrollDensity() {
       scrollFrame = undefined;
       if (mode !== 'v2' || !desktop.matches) {
+        clearTimeout(densityTimer);
         main.classList.remove('sidebar-scrolled');
         scrolled = false;
         return;
@@ -266,7 +268,14 @@
       else if (scrolled && y <= scrollThreshold * 0.4) scrolled = false;
       if (previous !== scrolled) {
         main.classList.toggle('sidebar-scrolled', scrolled);
-        scheduleMeasure();
+        // Keep the existing footer reservation while the single density
+        // animation runs; measure the settled geometry, not an in-between frame.
+        clearTimeout(densityTimer);
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          scheduleMeasure();
+        } else {
+          densityTimer = setTimeout(scheduleMeasure, 260);
+        }
       }
     }
 
