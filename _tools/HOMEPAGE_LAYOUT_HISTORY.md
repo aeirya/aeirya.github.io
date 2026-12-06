@@ -29,3 +29,9 @@ The pin checkbox holds the drawer open. Reset restores 0.70 / 0.30.
 Experimental values are stored locally for toolkit sessions only; the normal homepage uses the approved defaults. Removing the query parameter returns to normal use and preserves the user's ordinary layout selection.
 
 For future layout changes, record the design decision and pull request here, and tag significant milestones without moving older tags. Tags are source snapshots, not separately hosted websites.
+
+## Audience lenses and portrait refinement
+
+The normal homepage now defaults to Compact v2 and hides the layout selector. The original and Compact v1 remain available via the layout toolkit, and their source tags are unchanged.
+The compact portrait is larger while the white icon rail retains its previous width.
+The bottom-left audience widget offers General visitor, Researcher and Developer lenses. Each specialist lens adds a curated introduction and relevant links while leaving the common homepage content and navigation available. The selection is stored locally, not used as an access restriction.

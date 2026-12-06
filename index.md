@@ -21,6 +21,42 @@ classes:
   <label class="home-layout-tuning__pin"><input type="checkbox" id="home-drawer-preview"> Keep sidebar expanded while adjusting</label>
 </div>
 
+<div class="home-audience-view" data-audience-view="researcher" hidden>
+  <h2>Research &amp; language technology</h2>
+  <p>I work on low-resource NLP, morphology and language diversity, with a particular interest in computational tools for Gilaki.</p>
+  <div class="home-audience-links">
+    <a href="{{ '/research/' | relative_url }}"><i class="fas fa-fw fa-microscope" aria-hidden="true"></i> Research interests</a>
+    <a href="{{ '/gilaki/' | relative_url }}"><i class="fas fa-fw fa-language" aria-hidden="true"></i> Gilaki projects</a>
+    <a href="https://github.com/aeirya/gilaki-inflection"><i class="fab fa-fw fa-github" aria-hidden="true"></i> Morphology code</a>
+    <a href="{{ '/shortcv/' | relative_url }}"><i class="fas fa-fw fa-file-alt" aria-hidden="true"></i> Academic CV</a>
+  </div>
+</div>
+
+<div class="home-audience-view" data-audience-view="developer" hidden>
+  <h2>Software &amp; systems</h2>
+  <p>Explore my engineering work across developer tooling, open-source infrastructure, compilers and language technology.</p>
+  <div class="home-audience-links">
+    <a href="{{ '/projects/ojs/' | relative_url }}"><i class="fas fa-fw fa-server" aria-hidden="true"></i> OJS infrastructure</a>
+    <a href="{{ '/projects/opfel/' | relative_url }}"><i class="fas fa-fw fa-terminal" aria-hidden="true"></i> Local LLM tooling</a>
+    <a href="https://github.com/aeirya/Compiler"><i class="fas fa-fw fa-code" aria-hidden="true"></i> C++ compiler</a>
+    <a href="https://github.com/aeirya"><i class="fab fa-fw fa-github" aria-hidden="true"></i> GitHub repositories</a>
+  </div>
+</div>
+
+<div class="home-audience-widget" hidden>
+  <button type="button" class="home-audience-trigger" aria-expanded="false" aria-controls="home-audience-options">
+    <i class="fas fa-fw fa-user-circle" aria-hidden="true"></i>
+    <span>Viewing as: <strong data-audience-current>General visitor</strong></span>
+    <i class="fas fa-chevron-up home-audience-chevron" aria-hidden="true"></i>
+  </button>
+  <div class="home-audience-options" id="home-audience-options" hidden>
+    <p>What brings you here?</p>
+    <button type="button" data-audience="general" aria-pressed="true"><i class="fas fa-fw fa-compass" aria-hidden="true"></i><span><strong>General visitor</strong><small>Explore, read and discover</small></span></button>
+    <button type="button" data-audience="researcher" aria-pressed="false"><i class="fas fa-fw fa-microscope" aria-hidden="true"></i><span><strong>Researcher</strong><small>Research, NLP and academic work</small></span></button>
+    <button type="button" data-audience="developer" aria-pressed="false"><i class="fas fa-fw fa-code" aria-hidden="true"></i><span><strong>Developer</strong><small>Projects, source code and systems</small></span></button>
+  </div>
+</div>
+
 <div class="home-clean-links" markdown="1">
 
 [Master's student](https://lct-master.org) with focus on [__computational linguistics__](/research/) for __low-resource__ languages like [Gilaki](/gilaki/).

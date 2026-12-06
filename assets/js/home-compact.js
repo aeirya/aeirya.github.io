@@ -5,19 +5,8 @@
   if (!control) return;
 
   var buttons = control.querySelectorAll('[data-layout]');
-  var key = 'homepage-layout-mode';
-  var mode = 'original';
+  var mode = 'v2';
   var toolkitEnabled = new URLSearchParams(window.location.search).get('layout-tools') === '1';
-  try {
-    var saved = localStorage.getItem(key);
-    if (saved === 'original' || saved === 'v1' || saved === 'v2') {
-      mode = saved;
-    } else if (localStorage.getItem('homepage-compact-layout') === 'true') {
-      mode = 'v1';
-    }
-  } catch (error) {}
-
-  if (toolkitEnabled) mode = 'v2';
 
   var main = document.querySelector('#main');
   var sidebar = main && main.querySelector('.sidebar');
@@ -181,6 +170,7 @@
     // clickable layer is needed: hover intent is calculated from geometry.
     document.addEventListener('pointermove', function (event) {
       if (event.pointerType !== 'mouse' || mode !== 'v2' || !desktop.matches) return;
+      if (event.target.closest && event.target.closest('.home-audience-widget')) { setDrawer(false, 150); return; }
       var rect = sidebar.getBoundingClientRect();
       var mainRect = main.getBoundingClientRect();
       var right = Math.min(rect.right + 8, archive.getBoundingClientRect().left - 4);
@@ -233,13 +223,66 @@
     });
   }
 
-  control.hidden = false;
+  // Audience preferences are independent of visual layout and stay on this device.
+  var audienceWidget = document.querySelector('.home-audience-widget');
+  if (audienceWidget) {
+    document.body.appendChild(audienceWidget);
+    var trigger = audienceWidget.querySelector('.home-audience-trigger');
+    var options = audienceWidget.querySelector('.home-audience-options');
+    var choices = options.querySelectorAll('[data-audience]');
+    var views = document.querySelectorAll('[data-audience-view]');
+    var audienceKey = 'homepage-audience';
+    var audienceNames = { general: 'General visitor', researcher: 'Researcher', developer: 'Developer' };
+    var audience = 'general';
+    try {
+      var savedAudience = localStorage.getItem(audienceKey);
+      if (Object.prototype.hasOwnProperty.call(audienceNames, savedAudience)) audience = savedAudience;
+    } catch (error) {}
+
+    function setAudience(value) {
+      audience = value;
+      views.forEach(function (view) { view.hidden = view.dataset.audienceView !== value; });
+      choices.forEach(function (choice) { choice.setAttribute('aria-pressed', String(choice.dataset.audience === value)); });
+      audienceWidget.querySelector('[data-audience-current]').textContent = audienceNames[value];
+      scheduleMeasure();
+    }
+
+    function setAudienceOpen(open) {
+      options.hidden = !open;
+      trigger.setAttribute('aria-expanded', String(open));
+    }
+
+    trigger.addEventListener('click', function () { setAudienceOpen(options.hidden); });
+    choices.forEach(function (choice) {
+      choice.addEventListener('click', function () {
+        setAudience(choice.dataset.audience);
+        try { localStorage.setItem(audienceKey, audience); } catch (error) {}
+        setAudienceOpen(false);
+        trigger.focus();
+      });
+    });
+    document.addEventListener('pointerdown', function (event) {
+      if (!audienceWidget.contains(event.target)) setAudienceOpen(false);
+    });
+    audienceWidget.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && !options.hidden) {
+        setAudienceOpen(false);
+        trigger.focus();
+      }
+    });
+    // The widget occupies the lower-left corner independently of drawer hover.
+    setAudience(audience);
+    audienceWidget.hidden = false;
+    document.body.classList.add('home-has-audience');
+  }
+
+  control.hidden = !toolkitEnabled;
   apply();
   buttons.forEach(function (button) {
     button.addEventListener('click', function () {
       mode = button.dataset.layout;
       apply();
-      try { localStorage.setItem(key, mode); } catch (error) {}
+      // Historical layout modes are previews, never public defaults.
     });
   });
 }());
