@@ -1268,7 +1268,8 @@ body {
     max-width: calc(var(--folded-width) + 1rem + var(--article-folded-offset) + var(--rail-edge-offset) - 0.15rem);
     transition: --audience-reveal 200ms var(--drawer-ease);
   }
-  .home-page.home-compact-v2 #main > .home-sidebar-stack > .home-audience-widget:is(.audience-hover, :has(:focus-visible)) {
+  .home-page.home-compact-v2 #main > .home-sidebar-stack > .home-audience-widget:is(.audience-hover, :has(:focus-visible)),
+  .home-page.home-compact-v2 #main.audience-scroll-reveal > .home-sidebar-stack > .home-audience-widget {
     --audience-reveal: 1;
   }
   .home-page.home-compact-v2 #main .home-sidebar-stack .home-audience-heading {
