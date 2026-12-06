@@ -16,7 +16,31 @@
     }
   } catch (error) {}
 
+  var main = document.querySelector('#main');
+  var sidebar = main && main.querySelector('.sidebar');
+  var drawerTimer;
+
+  // A short hover-intent delay filters accidental brushes of the moving edge.
+  // Keeping the pointer target on the actual grid track avoids overlay flicker.
+  function setDrawer(open, delay) {
+    clearTimeout(drawerTimer);
+    drawerTimer = setTimeout(function () {
+      if (mode === 'v2') main.classList.toggle('drawer-open', open);
+    }, delay);
+  }
+
+  if (sidebar) {
+    sidebar.addEventListener('pointerenter', function (event) {
+      if (event.pointerType === 'mouse') setDrawer(true, 65);
+    });
+    sidebar.addEventListener('pointerleave', function (event) {
+      if (event.pointerType === 'mouse') setDrawer(false, 130);
+    });
+  }
+
   function apply() {
+    clearTimeout(drawerTimer);
+    if (main) main.classList.remove('drawer-open');
     document.body.classList.toggle('home-compact', mode === 'v1');
     document.body.classList.toggle('home-compact-v2', mode === 'v2');
     buttons.forEach(function (button) {

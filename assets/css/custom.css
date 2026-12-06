@@ -808,16 +808,24 @@ body {
   }
 }
 
-/* Compact v2: fold the original profile inward instead of restyling it.
-   The expanded sidebar uses the original Minimal Mistakes dimensions. */
+
+/* Compact v2: a docked drawer. Animate the grid track itself, never an overlay.
+   The expanded track + gap exactly match the original theme's sidebar allotment. */
 @media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
   .home-page.home-compact-v2 #main {
     --folded-width: 6rem;
-    --original-sidebar-width: calc(200px - 1em);
+    --original-sidebar-width: calc(200px - 1rem);
+    --drawer-duration: 240ms;
+    --drawer-ease: cubic-bezier(0.25, 0.8, 0.25, 1);
     display: grid;
     grid-template-columns: var(--folded-width) minmax(0, 1fr);
     gap: 1rem;
     align-items: start;
+    transition: grid-template-columns var(--drawer-duration) var(--drawer-ease);
+  }
+
+  .home-page.home-compact-v2 #main:is(.drawer-open, :has(> .sidebar :focus-visible)) {
+    grid-template-columns: var(--original-sidebar-width) minmax(0, 1fr);
   }
 
   .home-page.home-compact-v2 #main::before,
@@ -835,32 +843,84 @@ body {
     grid-column: 1;
     grid-row: 1;
     float: none;
-    width: var(--folded-width);
+    width: 100%;
+    min-width: 0;
     overflow: hidden auto;
-    z-index: 35;
-    opacity: 1;
-    transition: width 200ms ease, background-color 200ms ease;
-  }
-
-  .home-page.home-compact-v2 #main > .sidebar:is(:hover, :has(:focus-visible)) {
-    width: var(--original-sidebar-width);
     background-color: var(--duck-paper);
-    border-radius: 8px;
-    box-shadow: 8px 0 16px -12px rgba(37, 49, 65, 0.2);
+    border-radius: 10px;
+    opacity: 1;
+    transition: background-color var(--drawer-duration) ease;
   }
 
+  .home-page.home-compact-v2 #main:is(.drawer-open, :has(> .sidebar :focus-visible)) > .sidebar {
+    background-color: transparent;
+  }
+
+  /* Keep the text at its final layout width throughout motion. The drawer
+     clips its contents, rather than wrapping text on every animation frame. */
+  .home-page.home-compact-v2 #main > .sidebar :is(.author__content, .author__urls-wrapper) {
+    width: var(--original-sidebar-width);
+  }
+
+  .home-page.home-compact-v2 #main > .sidebar :is(.author__bio, .author__urls-wrapper) {
+    transition: transform var(--drawer-duration) var(--drawer-ease);
+  }
+
+  .home-page.home-compact-v2 #main:not(.drawer-open):not(:has(> .sidebar :focus-visible)) > .sidebar
+    :is(.author__bio, .author__urls-wrapper) {
+    transform: translateX(calc((var(--folded-width) - 1rem) / 2));
+  }
+
+  /* The photo follows the actual track width, capped by the original theme. */
   .home-page.home-compact-v2 #main > .sidebar .author__avatar img {
-    transition: width 200ms ease;
+    width: 100%;
   }
 
-  .home-page.home-compact-v2 #main > .sidebar:not(:hover):not(:has(:focus-visible)) .author__avatar img {
-    width: 5.4rem;
-    max-width: 100%;
-    padding: 3px;
+  .home-page.home-compact-v2 #main > .sidebar .author__name {
+    max-height: 3rem;
+    overflow: hidden;
+    transition: max-height var(--drawer-duration) var(--drawer-ease),
+      margin var(--drawer-duration) var(--drawer-ease), opacity 120ms ease;
   }
 
-  .home-page.home-compact-v2 #main > .sidebar:not(:hover):not(:has(:focus-visible))
+  .home-page.home-compact-v2 #main > .sidebar
+    :is(.profile-item-label, .author__urls .label, .p-locality),
+  .home-page.home-compact-v2 #main > .sidebar .profile-disclosure > summary::after {
+    transition: opacity 140ms ease;
+  }
+
+  .home-page.home-compact-v2 #main:not(.drawer-open):not(:has(> .sidebar :focus-visible)) > .sidebar
     :is(.author__name, .profile-item-label, .author__urls .label, .p-locality),
+  .home-page.home-compact-v2 #main:not(.drawer-open):not(:has(> .sidebar :focus-visible)) > .sidebar
+    .profile-disclosure > summary::after {
+    opacity: 0;
+  }
+
+  .home-page.home-compact-v2 #main:not(.drawer-open):not(:has(> .sidebar :focus-visible)) > .sidebar .author__name {
+    max-height: 0;
+    margin-block: 0;
+  }
+
+  .home-page.home-compact-v2 #main > .sidebar .profile-disclosure[open] > .profile-disclosure__body {
+    max-height: 24rem;
+    overflow: hidden;
+    transition: max-height var(--drawer-duration) var(--drawer-ease), opacity 140ms ease,
+      padding var(--drawer-duration) ease, margin var(--drawer-duration) ease;
+  }
+
+  .home-page.home-compact-v2 #main:not(.drawer-open):not(:has(> .sidebar :focus-visible)) > .sidebar
+    .profile-disclosure[open] > .profile-disclosure__body {
+    max-height: 0;
+    opacity: 0;
+    padding-block: 0;
+    margin-block: 0;
+  }
+
+  .home-page.home-compact-v2 .page__footer-follow {
+    width: fit-content;
+    max-width: 100%;
+  }
+
   .home-page.home-compact-v2 .page__footer-follow:not(:hover):not(:has(:focus-visible)) .footer-social-label {
     position: absolute;
     width: 1px;
@@ -872,39 +932,6 @@ body {
     white-space: nowrap;
   }
 
-  .home-page.home-compact-v2 #main > .sidebar:not(:hover):not(:has(:focus-visible))
-    :is(.author__bio, .author__urls) {
-    text-align: center;
-  }
-
-  .home-page.home-compact-v2 #main > .sidebar:not(:hover):not(:has(:focus-visible))
-    :is(.author__bio, .author__urls) i {
-    width: 1.6em;
-    font-size: 1.15em;
-  }
-
-  .home-page.home-compact-v2 #main > .sidebar:not(:hover):not(:has(:focus-visible))
-    :is(.author__urls > li, .author__bio > p, .profile-disclosure > summary) {
-    min-height: 1.6rem;
-    line-height: 1.6rem;
-  }
-
-  .home-page.home-compact-v2 #main > .sidebar:not(:hover):not(:has(:focus-visible)) .author__urls a {
-    padding-inline: 0;
-    margin-bottom: 0;
-  }
-
-  .home-page.home-compact-v2 #main > .sidebar:not(:hover):not(:has(:focus-visible))
-    .profile-disclosure > summary::after,
-  .home-page.home-compact-v2 #main > .sidebar:not(:hover):not(:has(:focus-visible)) .profile-disclosure__body {
-    display: none;
-  }
-
-  .home-page.home-compact-v2 .page__footer-follow {
-    width: fit-content;
-    max-width: 100%;
-  }
-
   .home-page.home-compact-v2 .page__footer-follow:not(:hover):not(:has(:focus-visible)) .social-icons li:has(> strong) {
     display: none;
   }
@@ -912,13 +939,17 @@ body {
 
 @media (min-width: 1280px) and (hover: hover) and (pointer: fine) {
   .home-page.home-compact-v2 #main {
-    --original-sidebar-width: calc(300px - 1em);
+    --original-sidebar-width: calc(300px - 1rem);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .home-page.home-compact-v2 #main {
+    --drawer-duration: 0ms;
+  }
+
   .home-page.home-compact-v2 #main > .sidebar,
-  .home-page.home-compact-v2 #main > .sidebar .author__avatar img {
+  .home-page.home-compact-v2 #main > .sidebar * {
     transition: none;
   }
 }
