@@ -1347,3 +1347,34 @@ body {
     margin-inline-start: 0;
   }
 }
+
+/* When the profile drawer is open, keep the audience controls in one line.
+   Keep the same left anchor and the reserved vertical stack measurement:
+   opening the drawer must not pull the footer or change the scroll range. */
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  .home-page.home-compact-v2 #main:is(.drawer-open, :has(> .home-sidebar-stack > .sidebar :focus-visible)) > .home-sidebar-stack:not(.home-sidebar-sizing) > .home-audience-widget {
+    display: flex;
+    align-items: center;
+    gap: 0.2rem;
+    width: 6.8rem;
+  }
+  .home-page.home-compact-v2 #main:is(.drawer-open, :has(> .home-sidebar-stack > .sidebar :focus-visible)) > .home-sidebar-stack:not(.home-sidebar-sizing) > .home-audience-widget .home-audience-heading {
+    flex: none;
+    padding: 0 0.1rem;
+  }
+  .home-page.home-compact-v2 #main:is(.drawer-open, :has(> .home-sidebar-stack > .sidebar :focus-visible)) > .home-sidebar-stack:not(.home-sidebar-sizing) > .home-audience-widget .home-audience-options {
+    flex: 1;
+    min-width: 0;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.1rem;
+  }
+  .home-page.home-compact-v2 #main:is(.drawer-open, :has(> .home-sidebar-stack > .sidebar :focus-visible)) > .home-sidebar-stack:not(.home-sidebar-sizing) > .home-audience-widget .home-audience-options button {
+    height: 1.2rem;
+    padding: 0.1rem 0;
+    gap: 0;
+  }
+  .home-page.home-compact-v2 #main:is(.drawer-open, :has(> .home-sidebar-stack > .sidebar :focus-visible)) > .home-sidebar-stack:not(.home-sidebar-sizing) > .home-audience-widget .home-audience-options button span {
+    max-width: 0;
+    opacity: 0;
+  }
+}
