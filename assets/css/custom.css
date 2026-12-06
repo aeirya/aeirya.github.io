@@ -636,19 +636,30 @@ body {
 }
 
 /* Optional homepage icon rail. On touch/small screens use the regular layout. */
+.home-layout-switch,
 .home-compact-toggle {
   display: none;
 }
 
 @media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
-  .home-page .home-compact-toggle:not([hidden]) {
+  .home-page .home-layout-switch:not([hidden]) {
+    display: inline-flex;
+    gap: 0.15rem;
+    margin-bottom: 0.75rem;
+    padding: 0.15rem;
+    border: 1px solid var(--duck-line);
+    border-radius: 10px;
+    background: var(--duck-paper);
+  }
+
+  .home-page .home-layout-switch .home-compact-toggle {
     display: inline-flex;
     align-items: center;
     gap: 0.35em;
-    margin: 0 0 0.75rem;
+    margin: 0;
     padding: 0.35em 0.65em;
-    border: 1px solid var(--duck-line);
-    border-radius: 8px;
+    border: 1px solid transparent;
+    border-radius: 7px;
     background: var(--duck-paper);
     color: var(--duck-muted);
     font: inherit;
@@ -793,6 +804,121 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .home-page.home-compact #main > .sidebar {
+    transition: none;
+  }
+}
+
+/* Compact v2: fold the original profile inward instead of restyling it.
+   The expanded sidebar uses the original Minimal Mistakes dimensions. */
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  .home-page.home-compact-v2 #main {
+    --folded-width: 6rem;
+    --original-sidebar-width: calc(200px - 1em);
+    display: grid;
+    grid-template-columns: var(--folded-width) minmax(0, 1fr);
+    gap: 1rem;
+    align-items: start;
+  }
+
+  .home-page.home-compact-v2 #main::before,
+  .home-page.home-compact-v2 #main::after {
+    display: none;
+  }
+
+  .home-page.home-compact-v2 #main > .archive {
+    float: none;
+    width: auto;
+    min-width: 0;
+  }
+
+  .home-page.home-compact-v2 #main > .sidebar {
+    grid-column: 1;
+    grid-row: 1;
+    float: none;
+    width: var(--folded-width);
+    overflow: hidden auto;
+    z-index: 35;
+    opacity: 1;
+    transition: width 200ms ease, background-color 200ms ease;
+  }
+
+  .home-page.home-compact-v2 #main > .sidebar:is(:hover, :has(:focus-visible)) {
+    width: var(--original-sidebar-width);
+    background-color: var(--duck-paper);
+    border-radius: 8px;
+    box-shadow: 8px 0 16px -12px rgba(37, 49, 65, 0.2);
+  }
+
+  .home-page.home-compact-v2 #main > .sidebar .author__avatar img {
+    transition: width 200ms ease;
+  }
+
+  .home-page.home-compact-v2 #main > .sidebar:not(:hover):not(:has(:focus-visible)) .author__avatar img {
+    width: 5.4rem;
+    max-width: 100%;
+    padding: 3px;
+  }
+
+  .home-page.home-compact-v2 #main > .sidebar:not(:hover):not(:has(:focus-visible))
+    :is(.author__name, .profile-item-label, .author__urls .label, .p-locality),
+  .home-page.home-compact-v2 .page__footer-follow:not(:hover):not(:has(:focus-visible)) .footer-social-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .home-page.home-compact-v2 #main > .sidebar:not(:hover):not(:has(:focus-visible))
+    :is(.author__bio, .author__urls) {
+    text-align: center;
+  }
+
+  .home-page.home-compact-v2 #main > .sidebar:not(:hover):not(:has(:focus-visible))
+    :is(.author__bio, .author__urls) i {
+    width: 1.6em;
+    font-size: 1.15em;
+  }
+
+  .home-page.home-compact-v2 #main > .sidebar:not(:hover):not(:has(:focus-visible))
+    :is(.author__urls > li, .author__bio > p, .profile-disclosure > summary) {
+    min-height: 1.6rem;
+    line-height: 1.6rem;
+  }
+
+  .home-page.home-compact-v2 #main > .sidebar:not(:hover):not(:has(:focus-visible)) .author__urls a {
+    padding-inline: 0;
+    margin-bottom: 0;
+  }
+
+  .home-page.home-compact-v2 #main > .sidebar:not(:hover):not(:has(:focus-visible))
+    .profile-disclosure > summary::after,
+  .home-page.home-compact-v2 #main > .sidebar:not(:hover):not(:has(:focus-visible)) .profile-disclosure__body {
+    display: none;
+  }
+
+  .home-page.home-compact-v2 .page__footer-follow {
+    width: fit-content;
+    max-width: 100%;
+  }
+
+  .home-page.home-compact-v2 .page__footer-follow:not(:hover):not(:has(:focus-visible)) .social-icons li:has(> strong) {
+    display: none;
+  }
+}
+
+@media (min-width: 1280px) and (hover: hover) and (pointer: fine) {
+  .home-page.home-compact-v2 #main {
+    --original-sidebar-width: calc(300px - 1em);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-page.home-compact-v2 #main > .sidebar,
+  .home-page.home-compact-v2 #main > .sidebar .author__avatar img {
     transition: none;
   }
 }

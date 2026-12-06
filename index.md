@@ -5,9 +5,11 @@ classes:
   - home-page
 ---
 
-<button type="button" class="home-compact-toggle" aria-pressed="false" hidden>
-  <i class="fas fa-fw fa-table-columns" aria-hidden="true"></i> Compact layout
-</button>
+<div class="home-layout-switch" role="group" aria-label="Homepage layout" hidden>
+  <button type="button" class="home-compact-toggle" data-layout="original" aria-pressed="true">Original</button>
+  <button type="button" class="home-compact-toggle" data-layout="v1" aria-pressed="false">Compact v1</button>
+  <button type="button" class="home-compact-toggle" data-layout="v2" aria-pressed="false">Compact v2</button>
+</div>
 
 <div class="home-clean-links" markdown="1">
 
