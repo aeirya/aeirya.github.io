@@ -11,6 +11,16 @@ classes:
   <button type="button" class="home-compact-toggle" data-layout="v2" aria-pressed="false">Compact v2</button>
 </div>
 
+<div class="home-layout-tuning" hidden>
+  <div class="home-layout-tuning__heading"><strong>Temporary layout controls</strong> <button type="button" data-layout-reset>Reset</button></div>
+  <label for="home-sidebar-offset">Expanded sidebar left margin <output id="home-sidebar-value">0.50</output></label>
+  <input id="home-sidebar-offset" type="range" min="0" max="1" step="0.01" value="0.5">
+  <label for="home-content-align">Main content alignment <output id="home-content-value">0.50</output></label>
+  <input id="home-content-align" type="range" min="0" max="1" step="0.01" value="0.5">
+  <div class="home-layout-tuning__hint">0 = adjacent to sidebar · 1 = right screen edge</div>
+  <label class="home-layout-tuning__pin"><input type="checkbox" id="home-drawer-preview"> Keep sidebar expanded while adjusting</label>
+</div>
+
 <div class="home-clean-links" markdown="1">
 
 [Master's student](https://lct-master.org) with focus on [__computational linguistics__](/research/) for __low-resource__ languages like [Gilaki](/gilaki/).
