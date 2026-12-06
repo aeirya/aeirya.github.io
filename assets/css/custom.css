@@ -807,7 +807,7 @@ body {
   .home-page.home-compact-v2 #main {
     --folded-width: 4rem;
     --rail-outset: 0.9rem;
-    --rail-edge-offset: calc(1rem - 4px);
+    --rail-edge-offset: 0.5rem;
     --original-sidebar-width: calc(var(--home-original-column) - 1rem);
     --drawer-duration: 340ms;
     --drawer-ease: cubic-bezier(0.32, 0.72, 0.28, 1);
@@ -843,11 +843,13 @@ body {
     overflow: hidden auto;
     isolation: isolate;
     opacity: 1;
-    transition: width var(--drawer-duration) var(--drawer-ease);
+    transition: width var(--drawer-duration) var(--drawer-ease),
+      margin-inline-start var(--drawer-duration) var(--drawer-ease);
   }
 
   .home-page.home-compact-v2 #main:is(.drawer-open, :has(> .sidebar :focus-visible)) > .sidebar {
     width: 100%;
+    margin-inline-start: 0;
   }
 
   /* The portrait can be a little wider than the white icon rail. */
