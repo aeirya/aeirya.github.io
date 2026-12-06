@@ -46,9 +46,9 @@ classes:
 <div class="home-audience-widget" role="group" aria-labelledby="home-audience-heading" hidden>
   <div class="home-audience-heading" id="home-audience-heading"><i class="fas fa-fw fa-user-circle" aria-hidden="true"></i> Viewing as</div>
   <div class="home-audience-options">
-    <button type="button" data-audience="general" aria-pressed="true" title="Explore, read and discover"><i class="fas fa-fw fa-compass" aria-hidden="true"></i><span>General visitor</span></button>
-    <button type="button" data-audience="researcher" aria-pressed="false" title="Research, NLP and academic work"><i class="fas fa-fw fa-microscope" aria-hidden="true"></i><span>Researcher</span></button>
-    <button type="button" data-audience="developer" aria-pressed="false" title="Projects, source code and systems"><i class="fas fa-fw fa-code" aria-hidden="true"></i><span>Developer</span></button>
+    <button type="button" data-audience="general" aria-pressed="true" aria-label="General visitor" title="General visitor — explore, read and discover"><i class="fas fa-fw fa-compass" aria-hidden="true"></i><span>General visitor</span></button>
+    <button type="button" data-audience="researcher" aria-pressed="false" aria-label="Researcher" title="Researcher — research, NLP and academic work"><i class="fas fa-fw fa-book-open" aria-hidden="true"></i><span>Researcher</span></button>
+    <button type="button" data-audience="developer" aria-pressed="false" aria-label="Developer" title="Developer — projects, source code and systems"><i class="fas fa-fw fa-code" aria-hidden="true"></i><span>Developer</span></button>
   </div>
 </div>
 
