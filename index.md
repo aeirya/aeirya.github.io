@@ -43,17 +43,12 @@ classes:
   </div>
 </div>
 
-<div class="home-audience-widget" hidden>
-  <button type="button" class="home-audience-trigger" aria-expanded="false" aria-controls="home-audience-options">
-    <i class="fas fa-fw fa-user-circle" aria-hidden="true"></i>
-    <span>Viewing as: <strong data-audience-current>General visitor</strong></span>
-    <i class="fas fa-chevron-up home-audience-chevron" aria-hidden="true"></i>
-  </button>
-  <div class="home-audience-options" id="home-audience-options" hidden>
-    <p>What brings you here?</p>
-    <button type="button" data-audience="general" aria-pressed="true"><i class="fas fa-fw fa-compass" aria-hidden="true"></i><span><strong>General visitor</strong><small>Explore, read and discover</small></span></button>
-    <button type="button" data-audience="researcher" aria-pressed="false"><i class="fas fa-fw fa-microscope" aria-hidden="true"></i><span><strong>Researcher</strong><small>Research, NLP and academic work</small></span></button>
-    <button type="button" data-audience="developer" aria-pressed="false"><i class="fas fa-fw fa-code" aria-hidden="true"></i><span><strong>Developer</strong><small>Projects, source code and systems</small></span></button>
+<div class="home-audience-widget" role="group" aria-labelledby="home-audience-heading" hidden>
+  <div class="home-audience-heading" id="home-audience-heading"><i class="fas fa-fw fa-user-circle" aria-hidden="true"></i> Viewing as</div>
+  <div class="home-audience-options">
+    <button type="button" data-audience="general" aria-pressed="true" title="Explore, read and discover"><i class="fas fa-fw fa-compass" aria-hidden="true"></i><span>General visitor</span></button>
+    <button type="button" data-audience="researcher" aria-pressed="false" title="Research, NLP and academic work"><i class="fas fa-fw fa-microscope" aria-hidden="true"></i><span>Researcher</span></button>
+    <button type="button" data-audience="developer" aria-pressed="false" title="Projects, source code and systems"><i class="fas fa-fw fa-code" aria-hidden="true"></i><span>Developer</span></button>
   </div>
 </div>
 

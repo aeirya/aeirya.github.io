@@ -126,7 +126,7 @@
         var profileStyle = getComputedStyle(profile);
         profileHeight += audienceWidget.offsetHeight + parseFloat(dockStyle.marginBottom) +
           parseFloat(profileStyle.marginTop) + parseFloat(profileStyle.marginBottom) +
-          parseFloat(getComputedStyle(document.documentElement).fontSize) * 1.5;
+          parseFloat(style.rowGap);
       }
       height = Math.max(height, profileHeight);
       railProbe.remove();
@@ -179,7 +179,7 @@
     document.addEventListener('pointermove', function (event) {
       if (event.pointerType !== 'mouse' || mode !== 'v2' || !desktop.matches) return;
       if (event.target.closest && event.target.closest('.home-audience-widget')) {
-        // Do not move the docked selector out from under the pointer.
+        // Do not move the panel out from under the pointer.
         clearTimeout(drawerTimer);
         drawerIntent = main.classList.contains('drawer-open');
         return;
@@ -241,26 +241,18 @@
   var audienceWidget = document.querySelector('.home-audience-widget');
   var positionAudience;
   if (audienceWidget) {
-    // A separate grid item under the profile, not a viewport-fixed control.
+    // A normal-flow grid item beneath the profile, never a sticky layer.
     // On small screens and in Original preview it lives above the article.
     positionAudience = function () {
-      if (desktop.matches && mode !== 'original' && sidebar) {
+      var docked = desktop.matches && mode !== 'original' && sidebar;
+      main.classList.toggle('has-audience-dock', Boolean(docked));
+      if (docked) {
         if (audienceWidget.parentElement !== main) main.insertBefore(audienceWidget, archive);
-        var sidebarStyle = getComputedStyle(sidebar);
-        var gap = parseFloat(getComputedStyle(document.documentElement).fontSize) * 1.5;
-        var top = sidebar.offsetHeight + parseFloat(sidebarStyle.marginTop) +
-          parseFloat(sidebarStyle.marginBottom) + gap;
-        main.style.setProperty('--audience-dock-top', top + 'px');
       } else {
         if (audienceWidget.parentElement !== archive) archive.prepend(audienceWidget);
-        main.style.removeProperty('--audience-dock-top');
       }
     };
-    if (sidebar && typeof ResizeObserver !== 'undefined') {
-      new ResizeObserver(positionAudience).observe(sidebar);
-    }
     window.addEventListener('resize', positionAudience);
-    var trigger = audienceWidget.querySelector('.home-audience-trigger');
     var options = audienceWidget.querySelector('.home-audience-options');
     var choices = options.querySelectorAll('[data-audience]');
     var views = document.querySelectorAll('[data-audience-view]');
@@ -276,32 +268,14 @@
       audience = value;
       views.forEach(function (view) { view.hidden = view.dataset.audienceView !== value; });
       choices.forEach(function (choice) { choice.setAttribute('aria-pressed', String(choice.dataset.audience === value)); });
-      audienceWidget.querySelector('[data-audience-current]').textContent = audienceNames[value];
       scheduleMeasure();
     }
 
-    function setAudienceOpen(open) {
-      options.hidden = !open;
-      trigger.setAttribute('aria-expanded', String(open));
-    }
-
-    trigger.addEventListener('click', function () { setAudienceOpen(options.hidden); });
     choices.forEach(function (choice) {
       choice.addEventListener('click', function () {
         setAudience(choice.dataset.audience);
         try { localStorage.setItem(audienceKey, audience); } catch (error) {}
-        setAudienceOpen(false);
-        trigger.focus();
       });
-    });
-    document.addEventListener('pointerdown', function (event) {
-      if (!audienceWidget.contains(event.target)) setAudienceOpen(false);
-    });
-    audienceWidget.addEventListener('keydown', function (event) {
-      if (event.key === 'Escape' && !options.hidden) {
-        setAudienceOpen(false);
-        trigger.focus();
-      }
     });
     // The widget lives in the homepage layout independently of drawer hover.
     setAudience(audience);
