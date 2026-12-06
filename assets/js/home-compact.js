@@ -35,11 +35,12 @@
       return;
     }
     var style = getComputedStyle(main);
-    // Keep the entire drawer at the viewport edge even when the article is
-    // centered inside the theme's maximum-width container.
+    // The folded rail sits halfway into the left gutter, while the opened
+    // drawer returns to the original content alignment. Edge hover stays active.
     if (mode === 'v2') {
-      var edgeOffset = main.getBoundingClientRect().left + parseFloat(style.paddingInlineStart) - 4;
-      main.style.setProperty('--rail-edge-offset', Math.max(0, edgeOffset) + 'px');
+      var originalLeft = main.getBoundingClientRect().left + parseFloat(style.paddingInlineStart);
+      var foldedLeft = Math.max(12, originalLeft / 2);
+      main.style.setProperty('--rail-edge-offset', Math.max(0, originalLeft - foldedLeft) + 'px');
     } else {
       main.style.removeProperty('--rail-edge-offset');
     }
