@@ -19,6 +19,7 @@
   var main = document.querySelector('#main');
   var sidebar = main && main.querySelector('.sidebar');
   var drawerTimer;
+  var drawerIntent = false;
   var archive = main && main.querySelector('.archive');
   var desktop = window.matchMedia('(min-width: 1024px) and (hover: hover) and (pointer: fine)');
   var measureFrame;
@@ -100,6 +101,8 @@
   // A short hover-intent delay filters accidental brushes of the moving edge.
   // Keeping the pointer target on the actual grid track avoids overlay flicker.
   function setDrawer(open, delay) {
+    if (drawerIntent === open) return;
+    drawerIntent = open;
     clearTimeout(drawerTimer);
     drawerTimer = setTimeout(function () {
       if (mode === 'v2') {
@@ -110,16 +113,27 @@
   }
 
   if (sidebar) {
-    sidebar.addEventListener('pointerenter', function (event) {
-      if (event.pointerType === 'mouse') setDrawer(true, 65);
+    // The white rail moves inward as it opens. Keep its original left edge
+    // inside the hit area so the animation cannot evict a stationary pointer.
+    document.addEventListener('pointermove', function (event) {
+      if (event.pointerType !== 'mouse' || mode !== 'v2' || !desktop.matches) return;
+      var rect = sidebar.getBoundingClientRect();
+      var style = getComputedStyle(main);
+      var rootSize = parseFloat(getComputedStyle(document.documentElement).fontSize);
+      var outset = parseFloat(style.getPropertyValue('--rail-outset')) * rootSize;
+      var left = main.getBoundingClientRect().left + parseFloat(style.paddingInlineStart) - outset;
+      var inside = event.clientX >= Math.min(left, rect.left) && event.clientX < rect.right &&
+        event.clientY >= rect.top && event.clientY < rect.bottom;
+      setDrawer(inside, inside ? 65 : 150);
     });
-    sidebar.addEventListener('pointerleave', function (event) {
-      if (event.pointerType === 'mouse') setDrawer(false, 130);
+    document.addEventListener('pointerout', function (event) {
+      if (event.pointerType === 'mouse' && !event.relatedTarget) setDrawer(false, 150);
     });
   }
 
   function apply() {
     clearTimeout(drawerTimer);
+    drawerIntent = false;
     if (main) main.classList.remove('drawer-open');
     document.body.classList.toggle('home-compact', mode === 'v1');
     document.body.classList.toggle('home-compact-v2', mode === 'v2');

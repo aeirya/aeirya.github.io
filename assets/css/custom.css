@@ -805,10 +805,11 @@ body {
   }
 
   .home-page.home-compact-v2 #main {
-    --folded-width: 4.5rem;
+    --folded-width: 4rem;
+    --rail-outset: 0.9rem;
     --original-sidebar-width: calc(var(--home-original-column) - 1rem);
-    --drawer-duration: 240ms;
-    --drawer-ease: cubic-bezier(0.25, 0.8, 0.25, 1);
+    --drawer-duration: 340ms;
+    --drawer-ease: cubic-bezier(0.32, 0.72, 0.28, 1);
     display: grid;
     grid-template-columns: var(--folded-width) minmax(0, 1fr);
     gap: 1rem;
@@ -835,17 +836,37 @@ body {
     grid-column: 1;
     grid-row: 1;
     float: none;
-    width: 100%;
+    width: calc(100% + var(--rail-outset));
+    margin-inline-start: calc(-1 * var(--rail-outset));
     min-width: 0;
     overflow: hidden auto;
-    background-color: var(--duck-paper);
-    border-radius: 10px;
+    isolation: isolate;
     opacity: 1;
-    transition: background-color var(--drawer-duration) ease;
+    transition: width var(--drawer-duration) var(--drawer-ease),
+      margin-inline-start var(--drawer-duration) var(--drawer-ease);
   }
 
   .home-page.home-compact-v2 #main:is(.drawer-open, :has(> .sidebar :focus-visible)) > .sidebar {
-    background-color: transparent;
+    width: 100%;
+    margin-inline-start: 0;
+  }
+
+  /* The portrait can be a little wider than the white icon rail. */
+  .home-page.home-compact-v2 #main > .sidebar::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline: 0.15rem 0.75rem;
+    border-radius: 10px;
+    background: var(--duck-paper);
+    z-index: -1;
+    pointer-events: none;
+    opacity: 1;
+    transition: opacity var(--drawer-duration) ease;
+  }
+
+  .home-page.home-compact-v2 #main:is(.drawer-open, :has(> .sidebar :focus-visible)) > .sidebar::before {
+    opacity: 0;
   }
 
   /* Keep the text at its final layout width throughout motion. The drawer
@@ -860,7 +881,7 @@ body {
 
   .home-page.home-compact-v2 #main:not(.drawer-open):not(:has(> .sidebar :focus-visible)) > .sidebar
     :is(.author__bio, .author__urls-wrapper) {
-    transform: translateX(0.35rem);
+    transform: translateX(1.65rem);
   }
 
   /* The photo follows the actual track width, capped by the original theme. */
@@ -873,13 +894,13 @@ body {
   }
 
   .home-page.home-compact-v2 #main > .sidebar .author__name {
-    transition: opacity 120ms ease;
+    transition: opacity 190ms ease 75ms;
   }
 
   .home-page.home-compact-v2 #main > .sidebar
     :is(.profile-item-label, .author__urls .label, .p-locality),
   .home-page.home-compact-v2 #main > .sidebar .profile-disclosure > summary::after {
-    transition: opacity 140ms ease;
+    transition: opacity 190ms ease 75ms;
   }
 
   .home-page.home-compact-v2 #main:not(.drawer-open):not(:has(> .sidebar :focus-visible)) > .sidebar
@@ -887,6 +908,7 @@ body {
   .home-page.home-compact-v2 #main:not(.drawer-open):not(:has(> .sidebar :focus-visible)) > .sidebar
     .profile-disclosure > summary::after {
     opacity: 0;
+    transition-delay: 0ms;
   }
 
   .home-page.home-compact-v2 #main > .sidebar .profile-disclosure[open] > .profile-disclosure__body {
@@ -904,13 +926,13 @@ body {
     margin-block: 0;
   }
 
-  /* Keep the original footer slots and height in every state. */
+  /* Compact v1 retains fixed footer slots. Both modes retain row height. */
   .home-page:is(.home-compact, .home-compact-v2) .page__footer-follow {
     width: fit-content;
     max-width: 100%;
   }
 
-  .home-page:is(.home-compact, .home-compact-v2) .page__footer-follow
+  .home-page.home-compact .page__footer-follow
     :is(.footer-social-label, .social-icons li > strong) {
     position: static;
     width: auto;
@@ -923,9 +945,41 @@ body {
     transition: opacity 140ms ease;
   }
 
-  .home-page:is(.home-compact, .home-compact-v2) .page__footer-follow:not(:hover):not(:has(:focus-visible))
+  .home-page.home-compact .page__footer-follow:not(:hover):not(:has(:focus-visible))
     :is(.footer-social-label, .social-icons li > strong) {
     opacity: 0;
+  }
+
+  /* v2: the icons are grouped when idle and slide apart to reveal text.
+     Keep the same line height, so the footer never moves vertically. */
+  .home-page.home-compact-v2 .page__footer-follow .social-icons {
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    min-height: 1.8rem;
+  }
+
+  .home-page.home-compact-v2 .page__footer-follow .social-icons li {
+    flex: none;
+    white-space: nowrap;
+  }
+
+  .home-page.home-compact-v2 .page__footer-follow .social-icons li:has(> strong),
+  .home-page.home-compact-v2 .page__footer-follow .footer-social-label {
+    display: inline-block;
+    max-width: 12em;
+    overflow: hidden;
+    vertical-align: bottom;
+    opacity: 1;
+    transition: max-width 300ms cubic-bezier(0.32, 0.72, 0.28, 1),
+      opacity 180ms ease 60ms;
+  }
+
+  .home-page.home-compact-v2 .page__footer-follow:not(:hover):not(:has(:focus-visible))
+    :is(.footer-social-label, .social-icons li:has(> strong)) {
+    max-width: 0;
+    opacity: 0;
+    transition-delay: 0ms;
   }
 
 }
@@ -942,7 +996,9 @@ body {
   }
 
   .home-page.home-compact-v2 #main > .sidebar,
-  .home-page.home-compact-v2 #main > .sidebar * {
+  .home-page.home-compact-v2 #main > .sidebar *,
+  .home-page.home-compact-v2 #main > .sidebar::before,
+  .home-page.home-compact-v2 .page__footer-follow * {
     transition: none;
   }
 }
