@@ -14,6 +14,7 @@
   var drawerIntent = false;
   var lastMouseX, lastMouseY;
   var audienceHover = false;
+  var audienceScrollReveal = false;
 
   function setAudienceHover(open) {
     if (!audienceWidget || audienceHover === open) return;
@@ -28,7 +29,7 @@
     var rect = audienceWidget.getBoundingClientRect();
     var rootSize = parseFloat(getComputedStyle(document.documentElement).fontSize);
     var slack = audienceHover ? 6 : 0;
-    var width = audienceHover || scrolled ? rect.width : Math.min(rect.width, 3.6 * rootSize);
+    var width = audienceHover || scrolled || audienceScrollReveal ? rect.width : Math.min(rect.width, 3.6 * rootSize);
     return x >= rect.left - slack && x <= rect.left + width + slack &&
       y >= rect.top - slack && y <= rect.bottom + slack;
   }
@@ -193,7 +194,7 @@
       lastMouseX = event.clientX;
       lastMouseY = event.clientY;
       var inAudience = audienceHit(lastMouseX, lastMouseY);
-      setAudienceHover(inAudience && !scrolled);
+      setAudienceHover(inAudience && !scrolled && !audienceScrollReveal);
       if (inAudience || (event.target.closest && event.target.closest('.home-audience-widget'))) {
         // Do not move the panel out from under the pointer.
         clearTimeout(drawerTimer);
@@ -290,11 +291,17 @@
       main.style.setProperty('--home-scrolled-height', scrolledHeight + 'px');
     };
 
+    function setAudienceScrollReveal(open) {
+      audienceScrollReveal = open;
+      main.classList.toggle('audience-scroll-reveal', open);
+    }
+
     function updateScrollDensity() {
       scrollFrame = undefined;
       if (mode !== 'v2' || !desktop.matches) {
         main.classList.remove('sidebar-scrolled');
         scrolled = false;
+        setAudienceScrollReveal(false);
         return;
       }
       // One discrete density change per direction, with hysteresis so
@@ -305,7 +312,11 @@
       // scrollY back to the top. Do not enter the scroll state on a page
       // that cannot still scroll past the exit threshold after compaction.
       var range = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-      if (!scrolled && y >= scrollThreshold) {
+      // Even a very short scrollable page should reveal the audience labels
+      // at its bottom. On such pages use a width-only reveal: it cannot
+      // change the document height and feed back into the scroll position.
+      var enter = Math.min(scrollThreshold, Math.max(1, range));
+      if (!scrolled && !audienceScrollReveal && y > 0 && y >= enter) {
         var style = getComputedStyle(main);
         var target = parseFloat(style.getPropertyValue('--home-scrolled-height'));
         var articleStyle = getComputedStyle(archive);
@@ -313,6 +324,9 @@
           parseFloat(articleStyle.marginTop) + parseFloat(articleStyle.marginBottom);
         var remaining = range + Math.max(target || 0, articleHeight) - main.getBoundingClientRect().height;
         if (remaining >= Math.max(24, scrollThreshold * 0.4 + 8)) scrolled = true;
+        else setAudienceScrollReveal(true);
+      } else if (audienceScrollReveal && y <= enter * 0.4) {
+        setAudienceScrollReveal(false);
       } else if (scrolled && y <= scrollThreshold * 0.4 && y < range - 1) {
         scrolled = false;
       }
@@ -348,9 +362,10 @@
       }
       var scrollRange = document.documentElement.scrollHeight - window.innerHeight;
       scrollThreshold = Math.max(12, Math.min(48, scrollRange * 0.5));
-      if (scrollRange <= 1 && scrolled) {
+      if (scrollRange <= 0) {
         scrolled = false;
         main.classList.remove('sidebar-scrolled');
+        setAudienceScrollReveal(false);
       }
       updateScrollDensity();
     };
