@@ -1,23 +1,36 @@
 /* A homepage-only preference; the regular layout works without JavaScript. */
 (function () {
   'use strict';
-  var toggle = document.querySelector('.home-compact-toggle');
-  if (!toggle) return;
+  var control = document.querySelector('.home-layout-switch');
+  if (!control) return;
 
-  var key = 'homepage-compact-layout';
-  var enabled = false;
-  try { enabled = localStorage.getItem(key) === 'true'; } catch (error) {}
+  var buttons = control.querySelectorAll('[data-layout]');
+  var key = 'homepage-layout-mode';
+  var mode = 'original';
+  try {
+    var saved = localStorage.getItem(key);
+    if (saved === 'original' || saved === 'v1' || saved === 'v2') {
+      mode = saved;
+    } else if (localStorage.getItem('homepage-compact-layout') === 'true') {
+      mode = 'v1';
+    }
+  } catch (error) {}
 
   function apply() {
-    document.body.classList.toggle('home-compact', enabled);
-    toggle.setAttribute('aria-pressed', String(enabled));
+    document.body.classList.toggle('home-compact', mode === 'v1');
+    document.body.classList.toggle('home-compact-v2', mode === 'v2');
+    buttons.forEach(function (button) {
+      button.setAttribute('aria-pressed', String(button.dataset.layout === mode));
+    });
   }
 
   apply();
-  toggle.hidden = false;
-  toggle.addEventListener('click', function () {
-    enabled = !enabled;
-    apply();
-    try { localStorage.setItem(key, String(enabled)); } catch (error) {}
+  control.hidden = false;
+  buttons.forEach(function (button) {
+    button.addEventListener('click', function () {
+      mode = button.dataset.layout;
+      apply();
+      try { localStorage.setItem(key, mode); } catch (error) {}
+    });
   });
 }());
