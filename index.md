@@ -43,12 +43,36 @@ classes:
   </div>
 </div>
 
+<div class="home-audience-view" data-audience-view="language" hidden>
+  <h2>Languages, scripts &amp; learning</h2>
+  <p>Explore writing systems, interactive language-learning experiments, and projects celebrating linguistic diversity.</p>
+  <div class="home-audience-links">
+    <a href="{{ '/learn-writing-systems/' | relative_url }}"><i class="fas fa-fw fa-language" aria-hidden="true"></i> Script Atlas</a>
+    <a href="{{ '/language-learner/' | relative_url }}"><i class="fas fa-fw fa-book-open" aria-hidden="true"></i> Language Learner (experimental)</a>
+    <a href="{{ '/birds-eye-czech/' | relative_url }}">Bird’s-eye Czech</a>
+    <a href="{{ '/esponyol-inator/' | relative_url }}">Spanish practice</a>
+    <a href="{{ '/gilaki/' | relative_url }}">Gilaki projects</a>
+  </div>
+</div>
+
+<div class="home-audience-view" data-audience-view="gamer" hidden>
+  <h2>Games &amp; interactive worlds</h2>
+  <p>Explore my game-development experiments, from elemental combat to tabletop-inspired strategy. Both games are in early development.</p>
+  <div class="home-audience-links">
+    <a href="http://154.211.2.250:47362/"><i class="fas fa-fw fa-fire" aria-hidden="true"></i> Elements</a>
+    <a href="{{ '/strategy-boardgame/' | relative_url }}"><i class="fas fa-fw fa-chess" aria-hidden="true"></i> Ērān</a>
+    <a href="{{ '/vibed/' | relative_url }}"><i class="fas fa-fw fa-gamepad" aria-hidden="true"></i> Interactive projects</a>
+  </div>
+</div>
+
 <div class="home-audience-widget" role="group" aria-labelledby="home-audience-heading" hidden>
   <div class="home-audience-heading" id="home-audience-heading"><i class="fas fa-fw fa-user-circle" aria-hidden="true"></i> View as</div>
   <div class="home-audience-options">
     <button type="button" data-audience="general" aria-pressed="true" aria-label="General visitor" title="General visitor — explore, read and discover"><i class="fas fa-fw fa-compass" aria-hidden="true"></i><span>General visitor</span></button>
     <button type="button" data-audience="researcher" aria-pressed="false" aria-label="Researcher" title="Researcher — research, NLP and academic work"><i class="fas fa-fw fa-book-open" aria-hidden="true"></i><span>Researcher</span></button>
     <button type="button" data-audience="developer" aria-pressed="false" aria-label="Developer" title="Developer — projects, source code and systems"><i class="fas fa-fw fa-code" aria-hidden="true"></i><span>Developer</span></button>
+    <button type="button" data-audience="language" aria-pressed="false" aria-label="Language enthusiast" title="Language enthusiast — languages, scripts and learning"><i class="fas fa-fw fa-language" aria-hidden="true"></i><span>Language enthusiast</span></button>
+    <button type="button" data-audience="gamer" aria-pressed="false" aria-label="Gamer" title="Gamer — games and interactive worlds"><i class="fas fa-fw fa-gamepad" aria-hidden="true"></i><span>Gamer</span></button>
   </div>
 </div>
 

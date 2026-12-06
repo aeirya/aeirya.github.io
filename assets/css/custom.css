@@ -1265,7 +1265,7 @@ body {
   .home-page.home-compact-v2 #main > .home-sidebar-stack > .home-audience-widget {
     --audience-reveal: 0;
     --audience-open: max(var(--scroll-density), var(--audience-reveal));
-    width: calc(var(--folded-width) + 2.55rem * var(--audience-open));
+    width: calc(var(--folded-width) + 3.5rem * var(--audience-open));
     max-width: calc(var(--folded-width) + 1rem + var(--article-folded-offset) + var(--rail-edge-offset) - var(--rail-inset) - 0.15rem);
     transition: --audience-reveal 200ms var(--drawer-ease);
   }
@@ -1358,7 +1358,8 @@ body {
     align-items: center;
     gap: 0.2rem;
     padding: calc(0.18rem + 0.06rem * var(--scroll-density));
-    width: 6.8rem;
+    width: 9.2rem;
+    max-width: calc(var(--original-sidebar-width) + var(--rail-edge-offset) - var(--rail-open-offset) - var(--rail-inset));
   }
   .home-page.home-compact-v2 #main:is(.drawer-open, :has(> .home-sidebar-stack > .sidebar :focus-visible)) > .home-sidebar-stack:not(.home-sidebar-sizing) > .home-audience-widget .home-audience-heading {
     flex: none;
@@ -1367,7 +1368,7 @@ body {
   .home-page.home-compact-v2 #main:is(.drawer-open, :has(> .home-sidebar-stack > .sidebar :focus-visible)) > .home-sidebar-stack:not(.home-sidebar-sizing) > .home-audience-widget .home-audience-options {
     flex: 1;
     min-width: 0;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 0.1rem;
   }
   .home-page.home-compact-v2 #main:is(.drawer-open, :has(> .home-sidebar-stack > .sidebar :focus-visible)) > .home-sidebar-stack:not(.home-sidebar-sizing) > .home-audience-widget .home-audience-options button {
@@ -1378,5 +1379,15 @@ body {
   .home-page.home-compact-v2 #main:is(.drawer-open, :has(> .home-sidebar-stack > .sidebar :focus-visible)) > .home-sidebar-stack:not(.home-sidebar-sizing) > .home-audience-widget .home-audience-options button span {
     max-width: 0;
     opacity: 0;
+  }
+}
+
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  .home-page.home-compact-v2 #main .home-sidebar-stack [data-audience="language"] span {
+    font-size: 0.53rem;
+  }
+  /* Leave room for five options on short laptop windows. */
+  .home-page.home-compact-v2 #main > .home-sidebar-stack > .sidebar.sticky {
+    max-height: max(5rem, calc(100dvh - 12rem - 6rem * var(--scroll-density)));
   }
 }
