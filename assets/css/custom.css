@@ -764,8 +764,7 @@ body {
 
   /* Keep the same rows and accessible text while the labels are clipped. */
   .home-page.home-compact #main > .sidebar:not(:hover):not(:has(:focus-visible))
-    :is(.author__name, .profile-item-label, .author__urls .label, .p-locality),
-  .home-page.home-compact .page__footer-follow:not(:hover):not(:has(:focus-visible)) .footer-social-label {
+    :is(.author__name, .profile-item-label, .author__urls .label, .p-locality) {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -784,22 +783,7 @@ body {
     display: none;
   }
 
-  .home-page.home-compact .page__footer-follow {
-    width: fit-content;
-    max-width: 100%;
-  }
 
-  .home-page.home-compact .page__footer-follow .social-icons a {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.3em;
-    padding-inline-end: 0.45em;
-    min-height: 1.6rem;
-  }
-
-  .home-page.home-compact .page__footer-follow .social-icons li:has(> strong) {
-    display: none;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -812,9 +796,17 @@ body {
 /* Compact v2: a docked drawer. Animate the grid track itself, never an overlay.
    The expanded track + gap exactly match the original theme's sidebar allotment. */
 @media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  .home-page #main {
+    --home-original-column: 200px;
+  }
+
+  .home-page:is(.home-compact, .home-compact-v2) #main {
+    min-height: var(--home-original-height, 0px);
+  }
+
   .home-page.home-compact-v2 #main {
-    --folded-width: 6rem;
-    --original-sidebar-width: calc(200px - 1rem);
+    --folded-width: 4.5rem;
+    --original-sidebar-width: calc(var(--home-original-column) - 1rem);
     --drawer-duration: 240ms;
     --drawer-ease: cubic-bezier(0.25, 0.8, 0.25, 1);
     display: grid;
@@ -868,19 +860,20 @@ body {
 
   .home-page.home-compact-v2 #main:not(.drawer-open):not(:has(> .sidebar :focus-visible)) > .sidebar
     :is(.author__bio, .author__urls-wrapper) {
-    transform: translateX(calc((var(--folded-width) - 1rem) / 2));
+    transform: translateX(0.35rem);
   }
 
   /* The photo follows the actual track width, capped by the original theme. */
+  .home-page.home-compact-v2 #main > .sidebar .author__avatar {
+    min-height: 5rem;
+  }
+
   .home-page.home-compact-v2 #main > .sidebar .author__avatar img {
     width: 100%;
   }
 
   .home-page.home-compact-v2 #main > .sidebar .author__name {
-    max-height: 3rem;
-    overflow: hidden;
-    transition: max-height var(--drawer-duration) var(--drawer-ease),
-      margin var(--drawer-duration) var(--drawer-ease), opacity 120ms ease;
+    transition: opacity 120ms ease;
   }
 
   .home-page.home-compact-v2 #main > .sidebar
@@ -894,11 +887,6 @@ body {
   .home-page.home-compact-v2 #main:not(.drawer-open):not(:has(> .sidebar :focus-visible)) > .sidebar
     .profile-disclosure > summary::after {
     opacity: 0;
-  }
-
-  .home-page.home-compact-v2 #main:not(.drawer-open):not(:has(> .sidebar :focus-visible)) > .sidebar .author__name {
-    max-height: 0;
-    margin-block: 0;
   }
 
   .home-page.home-compact-v2 #main > .sidebar .profile-disclosure[open] > .profile-disclosure__body {
@@ -916,30 +904,35 @@ body {
     margin-block: 0;
   }
 
-  .home-page.home-compact-v2 .page__footer-follow {
+  /* Keep the original footer slots and height in every state. */
+  .home-page:is(.home-compact, .home-compact-v2) .page__footer-follow {
     width: fit-content;
     max-width: 100%;
   }
 
-  .home-page.home-compact-v2 .page__footer-follow:not(:hover):not(:has(:focus-visible)) .footer-social-label {
-    position: absolute;
-    width: 1px;
-    height: 1px;
+  .home-page:is(.home-compact, .home-compact-v2) .page__footer-follow
+    :is(.footer-social-label, .social-icons li > strong) {
+    position: static;
+    width: auto;
+    height: auto;
     padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
+    margin: 0;
+    overflow: visible;
+    clip-path: none;
+    opacity: 1;
+    transition: opacity 140ms ease;
   }
 
-  .home-page.home-compact-v2 .page__footer-follow:not(:hover):not(:has(:focus-visible)) .social-icons li:has(> strong) {
-    display: none;
+  .home-page:is(.home-compact, .home-compact-v2) .page__footer-follow:not(:hover):not(:has(:focus-visible))
+    :is(.footer-social-label, .social-icons li > strong) {
+    opacity: 0;
   }
+
 }
 
 @media (min-width: 1280px) and (hover: hover) and (pointer: fine) {
-  .home-page.home-compact-v2 #main {
-    --original-sidebar-width: calc(300px - 1rem);
+  .home-page #main {
+    --home-original-column: 300px;
   }
 }
 
