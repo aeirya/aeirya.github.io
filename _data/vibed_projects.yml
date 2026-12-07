@@ -119,6 +119,15 @@
   description: A minimal native macOS menu bar app for singing practice, with real-time pitch detection, musical note and frequency readouts, and a floating widget. Audio stays on the device.
   theme: whiteboard
   motif: "♪ · A4 · ♫"
+- title: Opfel
+  section: "Tools & experiments"
+  tags: ["Local AI", "Developer tools"]
+  url: /projects/opfel/
+  source: https://github.com/aeirya/opfel
+  category: Local AI utility
+  description: Connect Apfeller plugins to local Ollama models through a lightweight alternative backend.
+  theme: whiteboard
+  motif: "AI ↔ CLI"
 - title: Whiteboard
   section: "Tools & experiments"
   tags: ["Drawing", "Earlier project"]
