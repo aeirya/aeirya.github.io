@@ -36,7 +36,7 @@
       y >= rect.top - slack && y <= rect.bottom + slack;
   }
   var archive = main && main.querySelector('.archive');
-  var desktop = window.matchMedia('(min-width: 1024px) and (hover: hover) and (pointer: fine)');
+  var desktop = window.matchMedia('(min-width: 1024px) and (min-aspect-ratio: 5/4) and (hover: hover) and (pointer: fine)');
   var measureFrame;
   var tuning = document.querySelector('.home-layout-tuning');
   // Keep the temporary controls outside the moving grid, so dragging a slider
@@ -348,7 +348,22 @@
     positionAudience = function () {
       var docked = desktop.matches && mode !== 'original' && sidebar;
       var stacked = docked && mode === 'v2';
+      var portrait = mode === 'v2' && !desktop.matches;
+      if (portrait) {
+        clearTimeout(drawerTimer);
+        drawerIntent = false;
+        main.classList.remove('drawer-open');
+        setAudienceHover(false);
+      }
+      main.classList.toggle('home-portrait', portrait);
       main.classList.toggle('has-audience-dock', Boolean(docked && !stacked));
+      if (!portrait) closePortraitMenu();
+      choices.forEach(function (choice) {
+        var secondary = !['researcher', 'developer'].includes(choice.dataset.audience);
+        var parent = portrait && secondary ? overflowMenu : options;
+        if (choice.parentElement !== parent) parent.appendChild(choice);
+      });
+      if (!portrait && options.firstElementChild !== choices[0]) choices.forEach(function (choice) { options.insertBefore(choice, more); });
       if (stacked) {
         if (sidebarStack.parentElement !== main) main.insertBefore(sidebarStack, archive);
         if (sidebar.parentElement !== sidebarStack) sidebarStack.appendChild(sidebar);
@@ -356,6 +371,8 @@
       } else {
         if (sidebar && sidebar.parentElement !== main) main.insertBefore(sidebar, archive);
         if (docked) {
+          if (audienceWidget.parentElement !== main) main.insertBefore(audienceWidget, archive);
+        } else if (portrait && sidebar) {
           if (audienceWidget.parentElement !== main) main.insertBefore(audienceWidget, archive);
         } else {
           if (audienceWidget.parentElement !== archive) archive.prepend(audienceWidget);
@@ -381,6 +398,38 @@
     window.addEventListener('resize', positionAudience);
     var options = audienceWidget.querySelector('.home-audience-options');
     var choices = options.querySelectorAll('[data-audience]');
+    var more = document.createElement('button');
+    more.type = 'button';
+    more.className = 'home-audience-more';
+    more.setAttribute('aria-label', 'More audience options');
+    more.setAttribute('aria-expanded', 'false');
+    more.innerHTML = '<i class="fas fa-fw fa-ellipsis-h" aria-hidden="true"></i>';
+    more.setAttribute('aria-controls', 'home-audience-overflow');
+    options.appendChild(more);
+    var overflowMenu = document.createElement('div');
+    overflowMenu.className = 'home-audience-overflow';
+    overflowMenu.id = 'home-audience-overflow';
+    overflowMenu.hidden = true;
+    audienceWidget.appendChild(overflowMenu);
+    function closePortraitMenu() {
+      audienceWidget.classList.remove('portrait-menu-open');
+      more.setAttribute('aria-expanded', 'false');
+      overflowMenu.hidden = true;
+    }
+    more.addEventListener('click', function () {
+      var open = audienceWidget.classList.toggle('portrait-menu-open');
+      more.setAttribute('aria-expanded', String(open));
+      overflowMenu.hidden = !open;
+    });
+    document.addEventListener('pointerdown', function (event) {
+      if (!audienceWidget.contains(event.target)) closePortraitMenu();
+    });
+    audienceWidget.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && audienceWidget.classList.contains('portrait-menu-open')) {
+        closePortraitMenu();
+        more.focus();
+      }
+    });
     var views = document.querySelectorAll('[data-audience-view]');
     var audienceKey = 'homepage-audience';
     var audienceNames = { general: 'General visitor', researcher: 'Researcher', developer: 'Developer', language: 'Language enthusiast', gamer: 'Gamer' };
@@ -392,6 +441,8 @@
 
     function setAudience(value) {
       audience = value;
+      audienceWidget.dataset.currentAudience = value;
+      more.setAttribute('aria-label', 'More audience options — current: ' + audienceNames[value]);
       views.forEach(function (view) { view.hidden = view.dataset.audienceView !== value; });
       choices.forEach(function (choice) { choice.setAttribute('aria-pressed', String(choice.dataset.audience === value)); });
       scheduleMeasure();
@@ -400,6 +451,10 @@
     choices.forEach(function (choice) {
       choice.addEventListener('click', function () {
         setAudience(choice.dataset.audience);
+        if (audienceWidget.classList.contains('portrait-menu-open')) {
+          closePortraitMenu();
+          if (!choice.getClientRects().length) more.focus();
+        }
         try { localStorage.setItem(audienceKey, audience); } catch (error) {}
       });
     });

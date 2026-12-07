@@ -642,7 +642,7 @@ body {
   display: none;
 }
 
-@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+@media (min-width: 1024px) and (min-aspect-ratio: 5/4) and (hover: hover) and (pointer: fine) {
   .home-page .home-layout-switch:not([hidden]) {
     display: inline-flex;
     gap: 0.15rem;
@@ -796,7 +796,7 @@ body {
 
 /* Compact v2: a docked drawer. Animate the grid track itself, never an overlay.
    Temporary controls tune the expanded left margin and article alignment. */
-@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+@media (min-width: 1024px) and (min-aspect-ratio: 5/4) and (hover: hover) and (pointer: fine) {
   .home-page #main {
     --home-original-column: 200px;
   }
@@ -1122,7 +1122,7 @@ body {
 .home-audience-options button:focus-visible { outline: 2px solid var(--duck-accent); outline-offset: 2px; }
 
 /* Historical v1 preview keeps the separate rows. */
-@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+@media (min-width: 1024px) and (min-aspect-ratio: 5/4) and (hover: hover) and (pointer: fine) {
   .home-page.home-compact #main.has-audience-dock {
     grid-template-rows: max-content minmax(0, 1fr);
     row-gap: 0.6rem;
@@ -1258,7 +1258,7 @@ body {
   inherits: true;
   initial-value: 0;
 }
-@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+@media (min-width: 1024px) and (min-aspect-ratio: 5/4) and (hover: hover) and (pointer: fine) {
   /* Do not let a scrollbar appearing/disappearing shift the archive. */
   html:has(body.home-page.home-compact-v2) { scrollbar-gutter: stable; }
 
@@ -1296,7 +1296,7 @@ body {
     opacity: var(--audience-open);
   }
 }
-@media (min-width: 1024px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+@media (min-width: 1024px) and (min-aspect-ratio: 5/4) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .home-page.home-compact-v2 #main {
     transition: grid-template-columns var(--drawer-duration) var(--drawer-ease),
       --scroll-density 280ms ease-in-out;
@@ -1309,7 +1309,7 @@ body {
 /* Minimal Mistakes applies transition:all to images, links and paragraphs.
    Limit those to visual effects so inherited density sizes do not start a
    fresh animation every frame or continue moving after the stack settles. */
-@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+@media (min-width: 1024px) and (min-aspect-ratio: 5/4) and (hover: hover) and (pointer: fine) {
   .home-page.home-compact-v2 #main .home-sidebar-stack .sidebar :is(img, a, p, i) {
     transition-property: color, background-color, border-color, box-shadow;
   }
@@ -1317,7 +1317,7 @@ body {
 
 /* Measure the expanded stack at the two resting densities. The shared
    density variable drives the reserved height, without a second transition. */
-@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+@media (min-width: 1024px) and (min-aspect-ratio: 5/4) and (hover: hover) and (pointer: fine) {
   .home-page.home-compact-v2 #main {
     min-height: calc(var(--home-top-height, 0px) * (1 - var(--scroll-density)) + var(--home-scrolled-height, 0px) * var(--scroll-density));
   }
@@ -1352,7 +1352,7 @@ body {
 /* When the profile drawer is open, keep the audience controls in one line.
    Keep the same left anchor and the reserved vertical stack measurement:
    opening the drawer must not pull the footer or change the scroll range. */
-@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+@media (min-width: 1024px) and (min-aspect-ratio: 5/4) and (hover: hover) and (pointer: fine) {
   .home-page.home-compact-v2 #main:is(.drawer-open, :has(> .home-sidebar-stack > .sidebar :focus-visible)) > .home-sidebar-stack:not(.home-sidebar-sizing) > .home-audience-widget {
     display: flex;
     align-items: center;
@@ -1382,7 +1382,7 @@ body {
   }
 }
 
-@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+@media (min-width: 1024px) and (min-aspect-ratio: 5/4) and (hover: hover) and (pointer: fine) {
   .home-page.home-compact-v2 #main .home-sidebar-stack [data-audience="language"] span {
     font-size: 0.53rem;
   }
@@ -1390,4 +1390,124 @@ body {
   .home-page.home-compact-v2 #main > .home-sidebar-stack > .sidebar.sticky {
     max-height: max(5rem, calc(100dvh - 12rem - 6rem * var(--scroll-density)));
   }
+}
+
+/* Portrait/narrow homepage: profile left, quick audience controls right.
+   No separate full-width audience row, and no sticky or scroll-linked resize. */
+.home-audience-more { display: none !important; }
+.home-page.home-compact-v2 #main.home-portrait {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  column-gap: .5rem;
+}
+.home-page.home-compact-v2 #main.home-portrait::before,
+.home-page.home-compact-v2 #main.home-portrait::after { display: none; }
+.home-page.home-compact-v2 #main.home-portrait > .sidebar {
+  grid-column: 1;
+  grid-row: 1;
+  float: none;
+  width: auto;
+  min-width: 0;
+  position: relative;
+  top: auto;
+  overflow: visible;
+  max-height: none;
+}
+.home-page.home-compact-v2 #main.home-portrait > .archive {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  float: none;
+  width: 100%;
+  min-width: 0;
+}
+.home-page.home-compact-v2 #main.home-portrait > .home-audience-widget {
+  grid-column: 2;
+  grid-row: 1;
+  position: relative;
+  justify-self: end;
+  align-self: start;
+  margin: 1rem 0 0;
+  padding: .2rem;
+  z-index: 15;
+  border-radius: 9px;
+}
+.home-portrait .home-audience-heading {
+  font-size: .56rem;
+  padding: .05rem .1rem .18rem;
+}
+.home-portrait .home-audience-heading i { display: none; }
+.home-portrait .home-audience-options {
+  display: flex;
+  gap: .15rem;
+  flex-wrap: nowrap;
+}
+.home-portrait .home-audience-options button {
+  min-width: 1.65rem;
+  min-height: 1.65rem;
+  padding: .25rem;
+  font-size: .7rem;
+}
+.home-portrait .home-audience-options [data-audience] span { display: none; }
+.home-portrait .home-audience-options .home-audience-more { display: flex !important; }
+.home-portrait .home-audience-widget:is([data-current-audience="language"], [data-current-audience="gamer"]) .home-audience-more {
+  background: #dce8ff;
+  color: #244b9a;
+  border-color: #7d9de0;
+}
+.home-audience-overflow[hidden] { display: none !important; }
+.home-portrait .home-audience-overflow {
+  position: absolute;
+  inset-inline-end: 0;
+  top: calc(100% + .25rem);
+  display: grid;
+  gap: .15rem;
+  width: 10rem;
+  max-width: calc(100vw - 2rem);
+  padding: .25rem;
+  background: #edf3fa;
+  border: 1px solid #d5e0f0;
+  border-radius: 9px;
+  box-shadow: 0 3px 12px #0001;
+}
+.home-portrait .home-audience-overflow button {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: .3rem;
+  min-height: 32px;
+  padding: .35rem;
+  background: #fff;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  font: inherit;
+  font-size: .65rem;
+  text-align: start;
+  color: var(--duck-muted);
+  cursor: pointer;
+}
+.home-portrait .home-audience-overflow button[aria-pressed="true"] {
+  background: #dce8ff;
+  border-color: #7d9de0;
+  color: #244b9a;
+}
+.home-portrait .home-audience-overflow button:focus-visible { outline: 2px solid var(--duck-accent); outline-offset: 1px; }
+@media (min-width: 1024px) {
+  /* Use the horizontal profile presentation even on a tall desktop display. */
+  .home-page.home-compact-v2 #main.home-portrait .author__avatar {
+    display: table-cell;
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+  .home-page.home-compact-v2 #main.home-portrait .author__content {
+    display: table-cell;
+    padding-inline: .5rem;
+    width: auto;
+  }
+  .home-page.home-compact-v2 #main.home-portrait .author__name { margin-top: 0; }
+}
+@media (max-width: 480px) {
+  .home-portrait .home-audience-options button { min-width: 32px; min-height: 32px; }
+  .home-page.home-compact-v2 #main.home-portrait .author__content { padding-inline: .35rem; }
+  .home-page.home-compact-v2 #main.home-portrait .author__content .profile-item-label { overflow-wrap: anywhere; }
 }
