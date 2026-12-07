@@ -102,6 +102,16 @@
   description: A collaborative web platform for collecting and validating Gilaki language data.
   theme: corpus
   motif: "[ verb ] ✓"
+- title: Tasks & Things
+  status: Early development
+  section: "Tools & experiments"
+  tags: ["Productivity", "Local-first"]
+  url: /projects/tasks-and-things/
+  homepage: true
+  category: Personal task manager
+  description: A calm, keyboard-first task manager with optional focus assistance and private local AI.
+  theme: whiteboard
+  motif: "☐ · ✓ · ◷"
 - title: Whiteboard
   section: "Tools & experiments"
   tags: ["Drawing", "Earlier project"]
