@@ -112,6 +112,15 @@
   description: A calm, keyboard-first task manager with optional focus assistance and private local AI.
   theme: whiteboard
   motif: "☐ · ✓ · ◷"
+- title: Unisono
+  section: "Tools & experiments"
+  tags: ["Music", "macOS"]
+  url: https://github.com/aeirya/unisono
+  homepage: true
+  category: Singing practice
+  description: A minimal native macOS menu bar app for singing practice, with real-time pitch detection, musical note and frequency readouts, and a floating widget. Audio stays on the device.
+  theme: whiteboard
+  motif: "♪ · A4 · ♫"
 - title: Whiteboard
   section: "Tools & experiments"
   tags: ["Drawing", "Earlier project"]
