@@ -9,6 +9,9 @@ author_profile: true
 
 **All projects are currently in early development.** Contributions and feedback are welcome!
 
+Related research resource:
+- [SIG Iranic](https://sigiranic.github.io/) — a research portal for Iranian languages, with language profiles, a papers catalog, datasets, NLP tools, and script and text tools.
+
 Recent repositories for Gilaki language technologies:
 - [Morphological analyzer for Gilaki verbs](https://github.com/aeirya/gilaki-inflection)
 - [Gilaki lexical DB](https://github.com/aeirya/gillex)
