@@ -102,3 +102,35 @@ header.site-header{display:block;white-space:normal;padding:0 max(16px,calc((100
 .presentation-mode .nav-step{display:none}
 @media(max-width:700px){header.site-header{padding:0 10px}.top-nav-row{display:block;padding:7px 0}.site-brand{display:none}#nav,#subnav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}#nav a{font-size:13px;padding:7px 9px}#subnav a,#subnav button{font-size:12px;padding:5px 7px}.sub-nav-row{gap:4px}.nav-step{display:none}}
 @media print{header.site-header{display:none}}
+
+/* Consistent reference navigation and readable long-form pages. */
+header.site-header .view-switch{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;gap:6px;min-height:36px;padding:7px 12px;border-radius:8px;background:var(--accent);color:white;font-size:14px;font-weight:750;text-decoration:none;white-space:nowrap}
+header.site-header .view-switch:hover{background:#05655a}
+header.site-header .view-switch:focus-visible{outline:3px solid #9fdbd0;outline-offset:3px}
+#nav a:focus-visible,#subnav a:focus-visible,.reference-toc a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.reference-layout{display:grid;grid-template-columns:205px minmax(0,1fr);gap:22px;align-items:start;margin:24px 0}
+.reference-toc{position:sticky;top:calc(var(--header-height,115px) + 14px);display:flex;flex-direction:column;gap:4px;max-height:calc(100dvh - var(--header-height,115px) - 30px);overflow:auto;padding:3px;min-width:0}
+.reference-toc .toc-label{font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:750;color:var(--muted);padding:4px 9px}
+.reference-toc a,.reference-toc button{text-align:left;white-space:normal;text-decoration:none;font-size:14px;line-height:1.4;padding:9px 10px;border:1px solid transparent;border-radius:8px;color:var(--ink);background:transparent}
+.reference-toc a:hover,.reference-toc button:hover{border-color:var(--accent)}
+.reference-toc button[aria-pressed=true],.reference-toc a[aria-current=location]{background:var(--light);color:var(--accent);border-color:#b9dbd2;font-weight:750}
+.reference-body{min-width:0}
+.reference-body>.panel:first-child,.reference-body>.grid:first-child{margin-top:0!important}
+.reference-body [id]{scroll-margin-top:calc(var(--header-height,115px) + 16px)}
+.reference-body .lineage-scroll,.reference-body .rule-table-wrap{overflow:auto}
+.reference-body .qa-answer{min-width:0;overflow-wrap:anywhere}
+.reference-body .qa-answer table{display:block;max-width:100%;overflow:auto}
+.reference-body .qa-answer svg{max-width:100%}
+.reference-layout .qa-tabs{margin:0}
+.topic-links{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;margin:16px 0 0;padding-top:12px;border-top:1px solid var(--line)}
+.topic-links a{text-underline-offset:3px}
+.reading-paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:24px 0 0}
+.reading-paths a{display:block;text-decoration:none;background:white;border:1px solid var(--line);border-radius:10px;padding:13px 15px;color:var(--ink)}
+.reading-paths a:hover{border-color:var(--accent);background:var(--light)}
+.reading-paths strong{display:block;color:var(--accent);font-size:16px}
+.reading-paths span{display:block;color:var(--muted);font-size:13px;margin-top:3px}
+.presentation-mode .reference-only{display:none!important}
+@media(max-width:850px){.reference-layout{grid-template-columns:1fr;gap:12px}.reference-toc{position:static;max-height:none;flex-direction:row;overflow-x:auto;border-bottom:1px solid var(--line);padding:3px 2px 8px}.reference-toc .toc-label{display:none}.reference-toc a,.reference-toc button{flex:0 0 auto;max-width:180px;border-color:var(--line)}.reading-paths{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){header.site-header .top-nav-row{display:grid;grid-template-columns:1fr auto;gap:5px 10px}.top-nav-row .site-brand{display:inline-block;grid-column:1;grid-row:1}.top-nav-row #nav{grid-column:1/-1;grid-row:2}.top-nav-row .view-switch{grid-column:2;grid-row:1;font-size:13px;min-height:34px}}
+@media(max-width:420px){.reading-paths{grid-template-columns:1fr}}
+@media print{.reference-layout{display:block}.reference-toc,.reading-paths,.topic-links{display:none}}
