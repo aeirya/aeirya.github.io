@@ -97,7 +97,7 @@ function show(i,topic=''){current=Math.max(0,Math.min(sections.length-1,i));cons
 function step(delta){const group=groupFor(sections[current]);const pos=group.items.findIndex(([k])=>k===sections[current]);const target=group.items[pos+delta];if(target)routeTo(target[0])}
 $('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
 window.addEventListener('keydown',e=>{if(current===0||e.defaultPrevented||e.target.closest('input,select,textarea,button,summary,a,[contenteditable],[tabindex]')||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
-function readRoute(){const [id,topic='']=location.hash.slice(1).split('/');if(separatePages[id]){location.replace(separatePages[id]+location.search);return}show(Math.max(0,sections.indexOf(id)),topic)}
+function readRoute(){const [id,topic='']=location.hash.slice(1).split('/');if(separatePages[id]){location.replace(separatePages[id]+location.search);return}if(id==='takeaways'){show(0);jumpTo('takeaways');return}show(Math.max(0,sections.indexOf(id)),topic)}
 window.addEventListener('hashchange',readRoute);
 
 
