@@ -18,7 +18,7 @@
 #results-atlas .atlas-nav button[aria-pressed=true]{background:var(--light);color:var(--accent);border-color:#b9dbd2;font-weight:750}
 #results-atlas .atlas-nav button small{display:block;color:var(--muted);font-size:11px;letter-spacing:.04em}
 #results-atlas .atlas-nav button:hover{border-color:var(--accent)}
-#results-atlas .atlas-content{min-width:0;margin:0}
+#results-atlas .atlas-content{min-width:0;margin:0}#atlasPanels,#atlasNav{scroll-margin-top:calc(var(--header-height,100px) + 12px)}
 #results-atlas .atlas-item{margin:0 0 24px;min-width:0;scroll-margin-top:calc(var(--header-height,100px) + 16px)}
 #results-atlas .atlas-item[hidden]{display:none}
 #results-atlas .atlas-item h3{font-size:clamp(23px,3vw,32px);letter-spacing:-.025em;margin:4px 0 12px}
@@ -360,6 +360,7 @@ const intrinsicParts=Array.from(intr.firstElementChild.children);
 const downstreamRoot=$('downstreamExtended'), downstreamParts=Array.from(downstreamRoot.firstElementChild.children);
 const exampleRoot=$('examplesExtended'), exampleParts=Array.from(exampleRoot.firstElementChild.children);
 const atlasNav=$('atlasNav'), atlasPanels=$('atlasPanels'), atlasItems=[];
+$('results-atlas').insertBefore(intrinsicParts[0],$('results-atlas').querySelector('.atlas-layout'));intrinsicParts[0].classList.add('result-extra');
 function atlasItem(key,ref,title,nodes){
  const article=el('article');article.className='atlas-item';article.id='atlas-'+key;
  const tag=el('div',ref,'tag'),heading=el('h3',title);article.append(tag,heading);
@@ -393,7 +394,7 @@ function selectAtlas(i,scroll=false){
  Array.from(atlasNav.children).forEach((b,j)=>b.setAttribute('aria-pressed',String(j===selected)));
  $('atlasProgress').textContent=selected===0?atlasItems.length+' topics':selected+' / '+atlasItems.length;
  $('atlasPrev').disabled=selected===0;$('atlasNext').disabled=selected===entries.length-1;
- if(scroll)atlasPanels.scrollIntoView({block:'start',behavior:'auto'});
+ if(scroll)(window.matchMedia('(max-width:760px)').matches?atlasNav:atlasPanels).scrollIntoView({block:'start',behavior:'auto'});
 }
 entries.forEach((item,i)=>{const b=el('button');b.type='button';b.append(el('small',item.ref),document.createTextNode(item.title));b.onclick=()=>selectAtlas(i,true);atlasNav.append(b)});
 $('atlasPrev').onclick=()=>selectAtlas(selected-1,true);$('atlasNext').onclick=()=>selectAtlas(selected+1,true);
