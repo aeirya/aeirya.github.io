@@ -47,7 +47,7 @@
 
 @media (max-width: 800px) {
   .photos-page .photo-grid {
-    grid-template-columns: repeat(2, 1fr);
+    gap: 4px;
   }
 }
 
@@ -55,10 +55,6 @@
   .photos-page .page__inner-wrap > header,
   .photos-page .page__content {
     width: calc(100vw - 2rem);
-  }
-
-  .photos-page .photo-grid {
-    grid-template-columns: 1fr;
   }
 }
 
