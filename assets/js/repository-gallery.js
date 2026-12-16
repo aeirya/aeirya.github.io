@@ -81,11 +81,17 @@
     const a = el("a", r.name);
     a.href = r.url;
     title.append(a);
-    box.append(title, el("p", r.owner + " · " + (r.category || "Other"), "rg-muted"));
+    const domain = el("div", undefined, "rg-domain-row");
+    domain.append(el("span", r.category || "Other", "rg-tag rg-tag--domain"),
+      el("span", r.owner, "rg-muted"));
+    box.append(title, domain);
     box.append(el("p", r.description || "No description available."));
     const tags = el("div", undefined, "rg-tags");
-    for (const tag of [r.language, r.maturity, ...(Array.isArray(r.topics) ? r.topics.slice(0, 4) : [])].filter(Boolean)) {
-      tags.append(el("span", tag, "rg-tag"));
+    if (r.language) tags.append(el("span", r.language, "rg-tag rg-tag--language"));
+    if (r.maturity) tags.append(el("span", r.maturity,
+      "rg-tag " + (r.maturity === "Unspecified" ? "rg-tag--unknown" : "rg-tag--maturity")));
+    for (const topic of (Array.isArray(r.topics) ? r.topics : [])) {
+      tags.append(el("span", topic, "rg-tag rg-tag--topic"));
     }
     box.append(tags);
     const stars = r.stars == null ? "" : " · ★ " + r.stars;
