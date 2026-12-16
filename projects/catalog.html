@@ -1,0 +1,61 @@
+---
+layout: single
+title: "Repository gallery"
+permalink: /projects/catalog/
+excerpt: "Browse public repositories by domain, language, ownership and development history."
+classes: wide
+---
+
+<p>Explore my public repositories and selected project ecosystems. Organization repositories are listed as ecosystem work, not necessarily my individual contributions. <a href="{{ '/projects/' | relative_url }}">Curated project archive</a> · <a href="https://github.com/aeirya/aeirya/blob/master/CATALOG.md">GitHub catalog</a></p>
+
+<div id="repo-gallery" class="rg">
+  <div class="rg-summary" id="rg-summary" aria-live="polite">Loading public catalog…</div>
+  <p id="rg-notice" role="status"></p>
+  <div class="rg-controls">
+    <label class="rg-search">Search <input id="rg-search" type="search" placeholder="Repository, description, topic…"></label>
+    <label>Domain <select id="rg-category"><option value="">All domains</option></select></label>
+    <label>Language <select id="rg-language"><option value="">All languages</option></select></label>
+    <label>Owner <select id="rg-owner"><option value="">All owners</option></select></label>
+    <label>Maturity <select id="rg-maturity"><option value="">All statuses</option></select></label>
+    <label>Created in <select id="rg-year"><option value="">All years</option></select></label>
+    <label>Sort <select id="rg-sort"><option value="recent">Last push</option><option value="created">Newest created</option><option value="stars">Stars</option><option value="name">Name</option></select></label>
+    <label class="rg-check"><input id="rg-include-forks" type="checkbox" checked> Include forks</label>
+    <label class="rg-check"><input id="rg-include-archived" type="checkbox" checked> Include archived</label>
+    <button id="rg-reset" type="button">Reset filters</button>
+  </div>
+  <details class="rg-timeline" open><summary>Repository creation timeline</summary>
+    <p class="rg-muted">Counts by creation year, not contribution or commit counts. Select a year to filter.</p>
+    <div id="rg-timeline"></div>
+  </details>
+  <div id="rg-count" aria-live="polite" class="rg-muted"></div>
+  <div id="rg-results" class="rg-grid"></div>
+  <noscript>JavaScript is required for filtering. <a href="https://github.com/aeirya/aeirya/blob/master/CATALOG.md">Read the Markdown catalog instead.</a></noscript>
+</div>
+
+<style>
+.rg { --rg-border: #8b949e55; --rg-accent: #3279bd; font-size: .85em; }
+.rg-summary { padding: .8rem 0; font-weight: 600; font-size: 1.15em; }
+.rg-controls { display:grid; grid-template-columns:repeat(auto-fit,minmax(155px,1fr)); gap:.65rem; margin-bottom:1.2rem; }
+.rg-controls label { display:flex; flex-direction:column; gap:.2rem; margin:0; font-size:.9em; }
+.rg-controls .rg-search { grid-column:1/-1; }
+.rg-controls input, .rg-controls select, .rg-controls button { font:inherit; width:100%; min-width:0; margin:0; padding:.45rem; color:inherit; background:transparent; border:1px solid var(--rg-border); border-radius:5px; }
+.rg-controls select option { color:#222; background:#fff; }
+.rg-controls .rg-check { flex-direction:row; align-items:center; gap:.4rem; }
+.rg-controls .rg-check input { width:auto; }
+.rg-controls button,.rg-timeline button { cursor:pointer; }
+.rg-timeline { border:1px solid var(--rg-border); border-radius:8px; padding:.8rem; margin:0 0 1rem; }
+.rg-timeline summary { cursor:pointer; font-weight:600; }
+.rg-timeline button { display:grid; grid-template-columns:3em 1fr 2.5em; gap:.5rem; align-items:center; width:100%; color:inherit; background:transparent; border:0; text-align:left; font:inherit; padding:.2rem; }
+.rg-timeline button[aria-pressed="true"] { outline:2px solid var(--rg-accent); border-radius:3px; }
+.rg-bar-track { display:block; height:.5em; background:var(--rg-border); border-radius:4px; }
+.rg-bar { display:block; height:100%; background:var(--rg-accent); border-radius:4px; }
+.rg-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr)); gap:.75rem; }
+.rg-card { border:1px solid var(--rg-border); border-radius:8px; padding:.8rem; display:flex; flex-direction:column; gap:.4rem; min-width:0; overflow-wrap:anywhere; }
+.rg-card h3 { margin:0; font-size:1.05em; }
+.rg-card p { margin:0; line-height:1.45; }
+.rg-muted { opacity:.78; font-size:.88em; }
+.rg-tags { display:flex; flex-wrap:wrap; gap:.25rem; }
+.rg-tag { border:1px solid var(--rg-border); border-radius:5px; padding:.12rem .35rem; font-size:.78em; }
+.rg-meta { margin-top:auto; padding-top:.35rem; font-size:.78em; opacity:.8; }
+</style>
+<script defer src="{{ '/assets/js/repository-gallery.js' | relative_url }}"></script>
