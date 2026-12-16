@@ -8,7 +8,7 @@ classes: wide
 
 A small collection of tools, experiments, projects, and open-source work.
 
-For a shorter, curated overview, see my [portfolio](/portfolio/).
+For a shorter, curated overview, see my [portfolio](/portfolio/). For the automatically maintained public repository index, [browse the interactive repository gallery](/projects/catalog/).
 
 ## Featured
 
