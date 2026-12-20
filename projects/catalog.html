@@ -33,7 +33,7 @@ classes: wide
 </div>
 
 <style>
-.rg { --rg-border: #8b949e55; --rg-accent: #3279bd; font-size: .85em; }
+.rg { --rg-border: #8b949e55; --rg-accent: #0092ca; /* Minimal Mistakes Air primary color */ font-size: .85em; }
 .rg-summary { padding: .8rem 0; font-weight: 600; font-size: 1.15em; }
 .rg-controls { display:grid; grid-template-columns:repeat(auto-fit,minmax(155px,1fr)); gap:.65rem; margin-bottom:1.2rem; }
 .rg-controls label { display:flex; flex-direction:column; gap:.2rem; margin:0; font-size:.9em; }
@@ -55,7 +55,14 @@ classes: wide
 .rg-card p { margin:0; line-height:1.45; }
 .rg-muted { opacity:.78; font-size:.88em; }
 .rg-tags { display:flex; flex-wrap:wrap; gap:.25rem; }
-.rg-tag { border:1px solid var(--rg-border); border-radius:5px; padding:.12rem .35rem; font-size:.78em; }
+.rg-tag { display:inline-flex; align-items:center; border:1px solid transparent; border-radius:5px; padding:.18rem .48rem; font-size:.82em; line-height:1.35; font-weight:600; }
+.rg-tag--domain { background:#00668e; color:#fff; border-color:#005575; }
+.rg-tag--language { background:#d0edf8; color:#004768; border-color:#82c3dc; }
+.rg-tag--maturity { background:#e2f2f8; color:#18546b; border-color:#9fcbdc; }
+.rg-tag--topic { background:#f0f9fc; color:#075471; border-color:#b0d7e6; }
+.rg-tag--unknown { background:transparent; color:inherit; border-color:var(--rg-border); font-weight:400; }
+.rg-card .rg-domain-row { display:flex; flex-wrap:wrap; align-items:center; gap:.35rem; }
+.rg-card .rg-domain-row .rg-muted { font-size:.78em; }
 .rg-meta { margin-top:auto; padding-top:.35rem; font-size:.78em; opacity:.8; }
 </style>
 <script defer src="{{ '/assets/js/repository-gallery.js' | relative_url }}"></script>
