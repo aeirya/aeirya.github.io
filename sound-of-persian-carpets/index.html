@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The sound of the Persian carpet · Aeirya Mohammadi</title>
+<meta name="description" content="An interactive short read about Iranian carpet pattern readers: how a visual design becomes a spoken sequence and is woven back into an image.">
+<meta property="og:title" content="The sound of the Persian carpet">
+<meta property="og:description" content="From a drawing to a voice to a woven image. An interactive short read on naqše-khāni.">
+<meta property="og:url" content="https://aeirya.github.io/sound-of-persian-carpets/">
+<meta name="theme-color" content="#f8f6f0">
+<style>
+:root{--paper:#f8f6f0;--ink:#242b28;--muted:#58635a;--teal:#17665b;--line:#ded9ce;--rust:#a64932;--warm:#ede5d7;--navy:#283f49}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:20px}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main,nav{max-width:1120px;margin:auto;padding:20px 24px}nav{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;font-size:14px}a{color:var(--teal);text-underline-offset:3px}a:hover{color:var(--rust)}h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:500;line-height:1.13}h1{font-size:clamp(44px,6.6vw,78px);letter-spacing:-.05em;margin:12px 0 18px;max-width:730px}h2{font-size:clamp(31px,4vw,47px);letter-spacing:-.035em;margin:0 0 14px}h3{font-size:24px;letter-spacing:-.02em;margin:0 0 8px}p{margin:8px 0 15px}.eyebrow{font-size:13px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--teal)}.hero{display:grid;grid-template-columns:1.13fr .87fr;align-items:center;gap:36px;border-bottom:1px solid var(--line);padding:15px 0 32px}.hero p{max-width:570px;font-size:19px;color:var(--muted);line-height:1.6}.fa{font-family:Georgia,"Times New Roman",serif;direction:rtl}.persian-title{font-size:clamp(22px,3vw,34px);color:var(--teal);margin:0;text-align:left}.hero-art{position:relative;margin:0;padding:16px 16px 10px;background:#eee7da;border:1px solid #e0d5c3;border-radius:4px;box-shadow:0 14px 35px #493b2520;transform:rotate(1.2deg)}canvas{display:block;width:100%;height:auto}.hero-art canvas{border:6px solid #a68b66;box-shadow:0 3px 12px #493b2538}.hero-art figcaption{font-size:12px;color:#686152;margin:9px 0 0;text-align:center}.jump{display:flex;gap:12px 19px;flex-wrap:wrap;margin:15px 0 0;font-size:14px}.story{max-width:740px}.section{padding:42px 0 36px;border-bottom:1px solid var(--line)}.section-intro{max-width:770px;color:var(--muted)}.pipeline{display:grid;grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr) 24px minmax(0,1fr);align-items:stretch;gap:10px;margin:20px 0}.pipe{padding:17px 18px;background:#fff;border:1px solid var(--line);border-radius:8px;min-width:0}.pipe strong{font-size:15px;color:var(--teal)}.pipe p{font-size:15px;color:var(--muted);margin:8px 0 0}.pipe-visual{height:83px;display:grid;place-items:center;gap:4px}.pipe-visual canvas{max-width:122px}.phrase{text-align:center;color:var(--teal);font-size:22px;line-height:1.4}.phrase small{display:block;color:var(--muted);font:13px/1.4 system-ui,sans-serif}.pipe-arrow{align-self:center;text-align:center;color:var(--teal);font-size:24px}.note{border-left:3px solid #b58051;background:#f0ebe1;color:#554938;padding:12px 16px;font-size:14px;margin:18px 0}.demo{background:#fff;border:1px solid var(--line);border-radius:10px;padding:22px;box-shadow:0 4px 18px #3a341b08;margin-top:24px}.demo-head{display:flex;justify-content:space-between;gap:15px;align-items:flex-start;flex-wrap:wrap}.demo-head h3{margin:0}.status{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}.progress{height:6px;background:#e8e3d8;border-radius:8px;overflow:hidden;margin:12px 0 20px}.progress span{display:block;background:var(--teal);height:100%;width:0;transition:width .18s ease}.boards{display:grid;grid-template-columns:1fr 1fr;gap:16px}.board{min-width:0;margin:0}.board figcaption{font-weight:650;font-size:14px;margin-bottom:8px;display:flex;justify-content:space-between;gap:8px;align-items:center}.board figcaption small{font-weight:400;color:var(--muted);font-size:12px}.board-wrap{position:relative;border:1px solid #d5ccbc;padding:8px;border-radius:5px;background:#f5f0e7}.board-wrap canvas{aspect-ratio:19/13}.board-cover{position:absolute;inset:8px;display:grid;place-items:center;background:#f0ebe2;color:var(--muted);border:1px dashed #cdbfa9;font-size:14px;text-align:center;padding:8px}.board-cover[hidden]{display:none}.reader{background:#eef4f1;border:1px solid #cadbd2;border-radius:7px;padding:15px 16px;margin-top:18px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px}.reader .eyebrow{font-size:12px;letter-spacing:.07em}.reader-phrase{display:flex;align-items:center;gap:12px;margin:5px 0 0;min-height:44px}.swatch{flex:none;width:36px;height:36px;border-radius:4px;border:1px solid #0002;background:#d1c5b2}.reader-phrase strong{font-size:23px;line-height:1.2;font-family:Georgia,serif;font-weight:500}.reader-phrase .fa{display:block;font-size:19px;color:var(--teal);margin-top:5px}.reader small{color:var(--muted);font-size:12px}.read-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:14px}.run{display:inline-flex;align-items:center;gap:5px;padding:4px 7px;border:1px solid var(--line);border-radius:4px;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}.run i{width:12px;height:12px;border:1px solid #0003;border-radius:2px}.run.active{outline:2px solid var(--teal);outline-offset:1px;color:var(--ink);font-weight:700;background:#eaf4ef}.run.done{opacity:.55}.controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:16px 0 0}button,select{font:inherit;border:1px solid #aebfb4;background:white;color:var(--teal);border-radius:6px;padding:8px 13px;cursor:pointer;line-height:1.3}button:hover:not(:disabled){background:#e8f0eb}button.primary{background:var(--teal);color:white;border-color:var(--teal);font-weight:650}button.primary:hover:not(:disabled){background:#104c44}button:disabled{opacity:.45;cursor:not-allowed}button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--teal);outline-offset:3px}.toggle{display:inline-flex;align-items:center;gap:7px;color:var(--muted);font-size:14px;cursor:pointer}input[type=checkbox]{accent-color:var(--teal);width:17px;height:17px}.legend{display:flex;flex-wrap:wrap;gap:9px 15px;margin-top:14px;font-size:13px;color:var(--muted)}.legend span{display:inline-flex;gap:5px;align-items:center}.legend i{width:14px;height:14px;border:1px solid #0003;border-radius:2px}.caption{font-size:14px;color:var(--muted);margin:10px 0 0}.row-controls{display:flex;flex-wrap:wrap;gap:8px 13px;align-items:center;margin-top:12px}.row-controls label{font-size:14px;color:var(--muted)}.row-controls select{margin-left:5px;padding:5px 8px}.source-button{display:inline-block;background:var(--teal);color:white;text-decoration:none;padding:9px 15px;border-radius:6px;font-weight:650;font-size:14px}.source-button:hover{background:#104c44;color:white}.reflection{display:grid;grid-template-columns:1fr .8fr;gap:38px;align-items:center}.pullquote{border-left:2px solid var(--teal);padding-left:22px;font:clamp(24px,3.8vw,40px)/1.24 Georgia,serif;letter-spacing:-.025em;color:var(--teal);margin:0}.turquoise{color:var(--teal);font-weight:700}.source-list{max-width:790px;font-size:15px;margin:0;padding-left:22px}.source-list li{margin:9px 0}footer{max-width:1120px;margin:auto;padding:22px 24px 28px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:740px){main,nav{padding:16px 19px}.hero{grid-template-columns:1fr;gap:22px}.hero-art{max-width:420px;transform:none}.pipeline{grid-template-columns:1fr}.pipe{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;align-items:center}.pipe-visual{grid-column:2;grid-row:1/3;height:76px}.pipe p{grid-row:2;grid-column:1}.pipe-arrow{transform:rotate(90deg);height:23px}.section{padding:32px 0}.demo{padding:14px}.boards{gap:9px}.board figcaption{display:block;line-height:1.3;min-height:37px}.board figcaption small{display:block}.board-wrap{padding:4px}.board-cover{inset:4px}.reader{grid-template-columns:1fr}.reader button{justify-self:start}.reflection{grid-template-columns:1fr;gap:12px}.pullquote{font-size:30px}}
+@media(max-width:380px){main,nav{padding:12px}.demo{padding:10px}.controls button{padding:8px 10px}.reader-phrase strong{font-size:20px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.progress span{transition:none}}
+</style>
+</head>
+<body>
+<nav><a href="/">Aeirya Mohammadi · Home</a><a href="/nastaliq/">Related reading: Nastaʿlīq</a></nav>
+<main>
+<header class="hero">
+<div>
+<div class="eyebrow">Iranian culture · A visual and auditory language</div>
+<h1>The sound of the Persian carpet</h1>
+<p class="persian-title fa" lang="fa">صدای فرش ایرانی</p>
+<p>Before a carpet takes shape, its pattern can exist as a voice. In Iranian weaving workshops, a pattern reader could turn a drawing into rhythmic instructions that weavers translated back into an image.</p>
+<div class="jump"><a href="#how">How it works</a><a href="#try">Try the pattern reader</a><a href="#sources">Original reel</a></div>
+</div>
+<figure class="hero-art"><canvas id="heroPattern" width="570" height="390" role="img" aria-label="Original illustrative geometric carpet motif with a turquoise diamond surrounded by rust red, indigo and cream.">Illustrative carpet motif.</canvas><figcaption>Original geometric illustration, not a photograph of the reel's carpet.</figcaption></figure>
+</header>
+
+<section class="section" id="how">
+<div class="story">
+<h2>A pattern you can hear</h2>
+<p>In a short reel, designer <a href="https://www.instagram.com/reel/DhVlliMxsTw/">Milad Golabdar</a> asks us to listen to women chanting. Then he reveals what the sound represents: the design of a carpet.</p>
+<p>He describes how, in workshops in places such as Kerman and Kashan, a <strong lang="fa" dir="rtl">نقشه‌خوان</strong> (<em>naqshe-khān</em>, pattern reader) would sit beside the loom and call out the pattern drawn on paper. The weavers could follow the sequence to know how many knots to tie, in which colour, and where.</p>
+</div>
+<div class="pipeline" aria-label="A visual pattern becomes a spoken instruction and then a woven image">
+<div class="pipe"><strong>The designer sees</strong><div class="pipe-visual"><canvas id="miniMap" width="190" height="130" aria-label="A geometric design chart"></canvas></div><p>A chart encodes which colour belongs at each position.</p></div><div class="pipe-arrow" aria-hidden="true">→</div>
+<div class="pipe"><strong>The reader calls</strong><div class="pipe-visual"><div class="phrase"><span lang="fa" dir="rtl">سه گره فیروزه‌ای</span><small>Three turquoise knots</small></div></div><p>A sequence of colour and count is spoken.</p></div><div class="pipe-arrow" aria-hidden="true">→</div>
+<div class="pipe"><strong>The weaver reconstructs</strong><div class="pipe-visual"><canvas id="miniWoven" width="190" height="130" aria-label="The same motif represented as individual woven knots"></canvas></div><p>Hands turn the sequence back into a visual design.</p></div>
+</div>
+<p class="caption">The phrases and motif in this article are invented teaching examples, not a transcription of the documentary or a claim about a universal traditional notation.</p>
+</section>
+<section class="section" id="try">
+<h2>Try being the weaver</h2>
+<p class="section-intro">Each square is a knot. The pattern below is read one row at a time, from bottom to top and right to left in this simplified demonstration. Instead of naming every knot, the reader groups consecutive knots of the same colour into a single instruction.</p>
+<div class="demo">
+<div class="demo-head"><div><h3>From chart to carpet</h3><div class="caption">Follow each instruction to tie one group of knots.</div></div><div class="status" id="status" role="status" aria-live="polite">Ready to weave</div></div>
+<div class="progress" role="progressbar" id="progressBar" aria-label="Knots woven" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="meter"></span></div>
+<div class="boards">
+<figure class="board"><figcaption>Pattern chart <small>Reader's view</small></figcaption><div class="board-wrap"><canvas id="map" width="570" height="390" role="img" aria-label="Pattern chart, current instruction highlighted"></canvas><div class="board-cover" id="cover" hidden>Pattern hidden — follow the spoken-style instructions.</div></div></figure>
+<figure class="board"><figcaption>Woven carpet <small>Weaver's view</small></figcaption><div class="board-wrap"><canvas id="woven" width="570" height="390" role="img" aria-label="Woven knots so far"></canvas></div></figure>
+</div>
+<div class="reader" aria-live="polite"><div><div class="eyebrow" id="instructionLabel">Next instruction</div><div class="reader-phrase"><span id="swatch" class="swatch" aria-hidden="true"></span><div><strong id="instruction">Preparing pattern…</strong><span id="persian" class="fa" lang="fa"></span></div></div></div><div><button id="speak" type="button" disabled>Read in Persian</button><div><small id="speechHint">Uses a Persian device voice, if available.</small></div></div></div>
+<div class="read-row" id="runs" aria-label="Colour groups in the current row"></div>
+<div class="controls"><button type="button" id="next" class="primary">Tie next group</button><button type="button" id="prev">Undo group</button><button type="button" id="play" aria-pressed="false">Auto-weave</button><button type="button" id="reset">Reset</button></div>
+<div class="row-controls"><label>Jump to row <select id="rowSelect" aria-label="Jump to row"></select></label><label class="toggle"><input id="hide" type="checkbox"> Hide pattern chart</label></div>
+<div class="legend" id="legend" aria-label="Yarn colours"></div>
+<p class="caption">Try hiding the chart, then weave from the count and colour alone. Auto-weave is silent; the optional speech button reads the current example in ordinary spoken Persian, not an authentic chant.</p>
+<noscript><p>This demonstration requires JavaScript. The key idea is that a sequence such as “three turquoise, two cream, one rust” can reconstruct six consecutive coloured positions without the weaver seeing the chart.</p></noscript>
+</div>
+</section>
+
+<section class="section" id="encoding">
+<h2>A different way to represent an image</h2>
+<div class="story">
+<p>For someone interested in language and computation, there is a beautiful analogy here: instead of transmitting a picture as a collection of individual coloured squares, the speaker transmits a sequence of instructions.</p>
+<p>It resembles <strong>run-length encoding</strong>: <span class="turquoise">three turquoise</span>, two cream, one rust, and so on. With an agreed starting position, direction and colour vocabulary, the listener can reconstruct the design. This is a computational analogy, not a claim that a traditional practice follows a modern compression algorithm.</p>
+<p>Ordinary speech gives the image a temporal order. Rhythm can also be a means of coordinating a shared task; the reel's chant makes that connection especially vivid.</p>
+</div>
+</section>
+<section class="section reflection">
+<div><h2>Where did the turquoise go?</h2><p>In the caption, Golabdar recalls hearing the word <span lang="fa" dir="rtl" class="turquoise">فیروزه‌ای</span> (turquoise). He wonders where that yarn ended up: perhaps a little flower in the border, a feather on a bird's wing, or water in a garden pool.</p><p>His question makes a familiar object feel different. The next time you look at a carpet, you might wonder what it sounded like before its colours took shape.</p></div>
+<blockquote class="pullquote">A visual language became a voice, and a voice became an image again.</blockquote>
+</section>
+<section class="section" id="sources">
+<h2>Listen to the original</h2>
+<p class="section-intro">The opening chant is the part that inspired this reading. Individual words were not clearly intelligible in the supplied playback notes; the mention of turquoise comes from Golabdar's written caption.</p>
+<p><a class="source-button" href="https://www.instagram.com/reel/DhVlliMxsTw/">Watch Milad Golabdar's reel</a></p>
+<ul class="source-list">
+<li><strong>Reel:</strong> Milad Golabdar, <a href="https://www.instagram.com/milad.golabdar_/">@milad.golabdar_</a>, Persian narration and bilingual captions, approximately 65–70 seconds. <a href="https://www.instagram.com/reel/DhVlliMxsTw/">Original post</a>.</li>
+<li><strong>Audio credited by the reel:</strong> documentary <span lang="fa" dir="rtl">نواهای بافتن</span> (<em>Woven Sounds</em>) by Mehdi Aminian. The recording is not reproduced here.</li>
+<li><strong>Editorial note:</strong> based on the supplied reel notes and caption description; the illustrative chart, Persian instructions, and computational interpretation are original examples.</li>
+</ul>
+</section>
+</main>
+<footer><span>Interactive short read · 25 December 2026</span><span><a href="/vibed/">More interactive reads</a> · <a href="/">Home</a></span></footer>
+<script>
+(() => {
+  'use strict';
+  const C=19,R=13,total=C*R;
+  const colors={
+    n:{name:'indigo',fa:'سرمه‌ای',hex:'#283f49'},
+    t:{name:'turquoise',fa:'فیروزه‌ای',hex:'#287f81'},
+    r:{name:'rust',fa:'آجری',hex:'#a64932'},
+    c:{name:'cream',fa:'کرم',hex:'#e5d1a2'},
+    g:{name:'gold',fa:'طلایی',hex:'#b58a4b'}
+  };
+  const faNum=n=>n.toLocaleString('fa-IR');
+  const faNames=['','یک','دو','سه','چهار','پنج','شش','هفت','هشت','نه','ده','یازده','دوازده','سیزده','چهارده','پانزده','شانزده','هفده','هجده','نوزده'];
+  const pattern=Array.from({length:R},(_,y)=>Array.from({length:C},(_,x)=>{
+    const dx=Math.abs(x-9),dy=Math.abs(y-6);
+    if(dx===9||dy===6) return 'n';
+    if(dx===8||dy===5) return (x+y)%2 ? 'g':'c';
+    if(dx===7||dy===4) return (dx+dy)%3===0?'t':'r';
+    const d=dx+dy;
+    if(d===0) return 'g';
+    if(d===1) return 'c';
+    if(d<=3) return 't';
+    if(d===4) return 'c';
+    if(d===5) return 'n';
+    if(d===6) return 'g';
+    return 'r';
+  }));
+  const groups=[],rowStarts=[];
+  for(let row=0;row<R;row++){
+    const y=R-1-row; rowStarts.push(groups.length);
+    for(let x=C-1;x>=0;){
+      const color=pattern[y][x],hi=x; while(x>=0&&pattern[y][x]===color)x--;
+      groups.push({row,y,hi,lo:x+1,color,count:hi-x});
+    }
+  }
+  const doneCounts=[0];groups.forEach(g=>doneCounts.push(doneCounts[doneCounts.length-1]+g.count));
+  let index=0,timer=null,voice=null;
+  const $=id=>document.getElementById(id);
+  const map=$('map'),woven=$('woven'),next=$('next'),prev=$('prev'),play=$('play'),reset=$('reset'),rowSel=$('rowSelect'),hide=$('hide'),speak=$('speak');
+  // Draw each original schematic knot, with a different visual texture for chart and woven material.
+  function draw(canvas,mode,limit=groups.length,highlight=null){
+    const ctx=canvas.getContext('2d');const w=canvas.width/C,h=canvas.height/R;
+    const wovenKeys=new Set();for(let i=0;i<limit;i++){const g=groups[i];for(let x=g.lo;x<=g.hi;x++)wovenKeys.add(g.y*C+x);}
+    ctx.fillStyle='#efe8da';ctx.fillRect(0,0,canvas.width,canvas.height);
+    for(let y=0;y<R;y++)for(let x=0;x<C;x++){
+      const left=x*w,top=y*h,key=y*C+x,filled=mode==='map'||wovenKeys.has(key);
+      if(!filled){ctx.fillStyle='#ddd0b9';ctx.fillRect(left,top,w,h);ctx.strokeStyle='#b8aa9050';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(left+w/2,top);ctx.lineTo(left+w/2,top+h);ctx.stroke();continue;}
+      ctx.fillStyle=colors[pattern[y][x]].hex;ctx.fillRect(left,top,w,h);
+      if(mode==='map'){ctx.strokeStyle='#fff9';ctx.lineWidth=1.1;ctx.strokeRect(left,top,w,h);}
+      else{
+        const s=(x*17+y*41)%8;ctx.fillStyle='rgba(0,0,0,'+(.03+s/100)+')';ctx.fillRect(left,top+h*.8,w,h*.2);
+        for(let k=0;k<5;k++){ctx.strokeStyle=k%2?'#ffffff20':'#1a140f24';ctx.lineWidth=Math.max(.6,w/14);const yy=top+h*(k+.6)/5;ctx.beginPath();ctx.moveTo(left+w*.04,yy);ctx.quadraticCurveTo(left+w*.48,yy-h*.08,left+w*.96,yy);ctx.stroke();}
+        ctx.strokeStyle='#21170732';ctx.lineWidth=1;ctx.strokeRect(left+.5,top+.5,w-1,h-1);
+      }
+    }
+    if(highlight){const g=highlight;ctx.fillStyle='#faf5ec36';if(mode==='map'){ctx.fillRect(0,0,canvas.width,g.y*h);ctx.fillRect(0,(g.y+1)*h,canvas.width,canvas.height-(g.y+1)*h);}
+      ctx.lineWidth=Math.max(2,w*.11);ctx.strokeStyle='#fff';ctx.strokeRect(g.lo*w+2,g.y*h+2,g.count*w-4,h-4);ctx.lineWidth=Math.max(1,w*.045);ctx.strokeStyle='#173f3b';ctx.strokeRect(g.lo*w+2,g.y*h+2,g.count*w-4,h-4);
+    }
+  }
+  function stop(){if(timer!==null){clearInterval(timer);timer=null;}play.textContent='Auto-weave';play.setAttribute('aria-pressed','false');}
+  function render(){
+    const g=groups[index],count=doneCounts[index],pct=Math.round(count/total*100),row=g?g.row:R-1;
+    draw(map,'map',groups.length,g);draw(woven,'woven',index);
+    $('status').textContent=count===total?'Carpet complete · '+total+' knots':'Row '+(row+1)+' of '+R+' · '+count+' / '+total+' knots';
+    $('meter').style.width=pct+'%';$('progressBar').setAttribute('aria-valuenow',pct);
+    map.setAttribute('aria-label',g?'Pattern chart. Row '+(g.row+1)+', columns '+(g.lo+1)+' to '+(g.hi+1)+' highlighted.':'Completed pattern chart.');
+    woven.setAttribute('aria-label',count+' of '+total+' knots woven.');
+    $('instructionLabel').textContent=g?'Next instruction · right to left':'Pattern completed';
+    $('instruction').textContent=g?g.count+' '+colors[g.color].name+' '+(g.count===1?'knot':'knots'):'The whole pattern is woven.';
+    $('persian').textContent=g?faNum(g.count)+' گره '+colors[g.color].fa:'';
+    $('swatch').style.background=g?colors[g.color].hex:'#17665b';
+    speak.disabled=!g||!voice;
+    const runs=$('runs');runs.replaceChildren();
+    groups.forEach((v,i)=>{if(v.row!==row)return;const chip=document.createElement('span');chip.className='run'+(i===index?' active':i<index?' done':'');const dot=document.createElement('i');dot.style.background=colors[v.color].hex;chip.append(dot,document.createTextNode(v.count+' '+colors[v.color].name));if(i===index)chip.setAttribute('aria-current','step');runs.append(chip);});
+    rowSel.value=String(row);next.disabled=index===groups.length;prev.disabled=index===0;play.disabled=index===groups.length;
+    if(index===groups.length)stop();
+  }
+  function advance(){if(index<groups.length){index++;render();}}
+  next.addEventListener('click',()=>{stop();advance();});prev.addEventListener('click',()=>{stop();if(index>0)index--;render();});
+  reset.addEventListener('click',()=>{stop();index=0;render();});
+  play.addEventListener('click',()=>{if(timer!==null){stop();return;}if(index===groups.length)return;play.setAttribute('aria-pressed','true');play.textContent='Pause';advance();if(index<groups.length)timer=setInterval(advance,420);});
+  for(let row=0;row<R;row++){const option=document.createElement('option');option.value=row;option.textContent='Row '+(row+1)+(row===0?' (bottom)':row===R-1?' (top)':'');rowSel.append(option);}
+  rowSel.addEventListener('change',()=>{stop();index=rowStarts[Number(rowSel.value)];render();});
+  hide.addEventListener('change',()=>{$('cover').hidden=!hide.checked;map.setAttribute('aria-hidden',String(hide.checked));});
+  for(const color of Object.values(colors)){const item=document.createElement('span'),dot=document.createElement('i');dot.style.background=color.hex;item.append(dot,document.createTextNode(color.name));$('legend').append(item);}
+  function updateVoices(){voice=null;if('speechSynthesis' in window){voice=window.speechSynthesis.getVoices().find(v=>/^fa(?:-|_|$)/i.test(v.lang)&&v.localService)||null;}$('speechHint').textContent=voice?'Local Persian speech · illustrative':'No local Persian voice found on this device.';speak.disabled=!voice||index===groups.length;}
+  if('speechSynthesis' in window&&'SpeechSynthesisUtterance' in window){updateVoices();window.speechSynthesis.addEventListener('voiceschanged',updateVoices);speak.addEventListener('click',()=>{const g=groups[index];if(!voice||!g)return;window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(faNames[g.count]+' گره '+colors[g.color].fa);u.voice=voice;u.lang=voice.lang;u.rate=.86;window.speechSynthesis.speak(u);});}else updateVoices();
+  draw($('heroPattern'),'woven');draw($('miniMap'),'map');draw($('miniWoven'),'woven');
+  render();
+})();
+</script>
+</body>
+</html>
