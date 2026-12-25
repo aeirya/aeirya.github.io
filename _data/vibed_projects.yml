@@ -27,6 +27,16 @@
   description: Explore calligraphic writing, baselines, typefaces and digital text.
   theme: type
   motif: "نستعلیق"
+- title: The sound of the Persian carpet
+  section: "Language & research"
+  tags: ["Short read", "Iranian culture"]
+  url: /sound-of-persian-carpets/
+  homepage: true
+  caption: from a drawing to a voice to a woven image
+  category: Interactive reading
+  description: Explore the tradition of carpet pattern readers and reconstruct a geometric carpet knot by knot from spoken-style colour and count instructions.
+  theme: type
+  motif: "نقشه‌خوانی"
 - title: esponyol-inator
   section: "Language learning"
   tags: ["Language learning", "Spanish"]
