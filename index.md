@@ -21,6 +21,11 @@ classes:
   <input id="home-content-align" type="range" min="0" max="1" step="0.01" value="0.3">
   <div class="home-layout-tuning__hint">0 = adjacent to folded sidebar · 1 = right screen edge. Expanded drawer only pushes content as needed.</div>
   <label class="home-layout-tuning__pin"><input type="checkbox" id="home-drawer-preview"> Keep sidebar expanded while adjusting</label>
+{% if site.data.home_sidebar.enabled %}
+<div class="home-columns" data-sidebar-layout="{{ site.data.home_sidebar.layout | default: 'compact' | escape }}">
+<div class="home-intro" markdown="1">
+{% endif %}
+
 </div>
 
 <div class="home-audience-view" data-audience-view="researcher" hidden>
@@ -66,11 +71,6 @@ classes:
     <a href="{{ '/vibed/' | relative_url }}"><i class="fas fa-fw fa-gamepad" aria-hidden="true"></i> Interactive projects</a>
   </div>
 </div>
-
-{% if site.data.home_sidebar.enabled %}
-<div class="home-columns" data-sidebar-layout="{{ site.data.home_sidebar.layout | default: 'compact' | escape }}">
-<div class="home-intro" markdown="1">
-{% endif %}
 
 <div class="home-clean-links" markdown="1">
 
