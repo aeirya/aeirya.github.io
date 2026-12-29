@@ -1,0 +1,42 @@
+# Homepage activity column. Set enabled to false to restore the previous full-width intro and Vibed block.
+enabled: true
+
+# Each section can be hidden independently. Limits cap the rows shown on the homepage.
+sections:
+  vibed:
+    visible: true
+    limit: 4
+    view_all_url: /vibed/
+  repositories:
+    visible: true
+    limit: 3
+    view_all_url: https://github.com/aeirya?tab=repositories
+    # Keep this list to public repositories.
+    items:
+      - title: Gilaki Inflection
+        url: https://github.com/aeirya/gilaki-inflection
+      - title: C++ Compiler
+        url: https://github.com/aeirya/Compiler
+      - title: Opfel
+        url: https://github.com/aeirya/opfel
+  recent_posts:
+    visible: true
+    limit: 3
+    view_all_url: /posts/
+  announcements:
+    visible: true
+    limit: 3
+    view_all_url: null
+    # Add dated entries here when there is real announcement content to show.
+    items: []
+    # Example:
+    # items:
+    #   - title: Example announcement
+    #     date: 2026-12-29
+    #     url: /posts/example-announcement/
+  notifications:
+    visible: true
+    limit: 3
+    view_all_url: null
+    # Add dated entries here when there is real notification content to show.
+    items: []

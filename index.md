@@ -67,6 +67,11 @@ classes:
   </div>
 </div>
 
+{% if site.data.home_sidebar.enabled %}
+<div class="home-columns">
+<div class="home-intro" markdown="1">
+{% endif %}
+
 <div class="home-clean-links" markdown="1">
 
 [Master's student](https://lct-master.org) with focus on [__computational linguistics__](/research/) for __low-resource__ languages like [Gilaki](/gilaki/).
@@ -87,5 +92,10 @@ classes:
 
 
 </div>
-
+{% if site.data.home_sidebar.enabled %}
+  </div>
+{% include home-activity.html %}
+</div>
+{% else %}
 {% include vibed-projects.html compact=true %}
+{% endif %}

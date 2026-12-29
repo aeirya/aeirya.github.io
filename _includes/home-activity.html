@@ -1,0 +1,68 @@
+<aside class="home-activity" aria-label="Recent projects and activity">
+  {% assign sidebar = site.data.home_sidebar.sections %}
+  {% if sidebar.vibed.visible %}
+  <section class="home-activity__section" aria-labelledby="home-activity-vibed">
+    <div class="home-activity__heading">
+      <h2 id="home-activity-vibed"><i class="fas fa-bolt" aria-hidden="true"></i> Vibed by me</h2>
+      {% if sidebar.vibed.view_all_url %}<a href="{{ sidebar.vibed.view_all_url | relative_url }}">View all <span aria-hidden="true">→</span></a>{% endif %}
+    </div>
+    {% assign homepage_projects = site.data.vibed_projects | where: 'homepage', true | slice: 0, sidebar.vibed.limit %}
+    {% for project in homepage_projects %}
+      {% assign project_href = project.url %}
+      {% unless project.url contains '://' %}
+        {% assign project_href = project.url | relative_url %}
+      {% endunless %}
+      <div class="home-activity__row">
+        <span class="home-activity__motif home-activity__motif--{{ project.theme | escape }}"{% if project.theme == 'type' %} lang="fa" dir="rtl"{% endif %} aria-hidden="true">{{ project.motif | escape }}</span>
+        <a class="home-activity__title" href="{{ project_href | escape }}">{{ project.title | escape }}</a>
+        {% if project.source %}<a class="home-activity__source" href="{{ project.source | escape }}" aria-label="Source for {{ project.title | escape }}"><i class="fab fa-github" aria-hidden="true"></i></a>{% endif %}
+      </div>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  {% if sidebar.repositories.visible %}
+  <section class="home-activity__section" aria-labelledby="home-activity-repositories">
+    <div class="home-activity__heading">
+      <h2 id="home-activity-repositories">Repositories</h2>
+      {% if sidebar.repositories.view_all_url %}<a href="{{ sidebar.repositories.view_all_url | escape }}">View all <span aria-hidden="true">→</span></a>{% endif %}
+    </div>
+    {% for repo in sidebar.repositories.items limit:sidebar.repositories.limit %}
+      <div class="home-activity__row"><i class="fab fa-github" aria-hidden="true"></i><a class="home-activity__title" href="{{ repo.url | escape }}">{{ repo.title | escape }}</a></div>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  {% if sidebar.recent_posts.visible %}
+  <section class="home-activity__section" aria-labelledby="home-activity-posts">
+    <div class="home-activity__heading">
+      <h2 id="home-activity-posts">Recent posts</h2>
+      {% if sidebar.recent_posts.view_all_url %}<a href="{{ sidebar.recent_posts.view_all_url | relative_url }}">View all <span aria-hidden="true">→</span></a>{% endif %}
+    </div>
+    {% for post in site.posts limit:sidebar.recent_posts.limit %}
+      <div class="home-activity__row">
+        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %Y" }}</time>
+        <a class="home-activity__title" href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
+      </div>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  {% if sidebar.announcements.visible and sidebar.announcements.items.size > 0 %}
+    <section class="home-activity__section" aria-labelledby="home-activity-announcements">
+      <div class="home-activity__heading"><h2 id="home-activity-announcements">Announcements</h2>{% if sidebar.announcements.view_all_url %}<a href="{{ sidebar.announcements.view_all_url | relative_url }}">View all <span aria-hidden="true">→</span></a>{% endif %}</div>
+      {% for item in sidebar.announcements.items limit:sidebar.announcements.limit %}
+        <div class="home-activity__row">{% if item.date %}<time datetime="{{ item.date | date_to_xmlschema }}">{{ item.date | date: "%b %-d" }}</time>{% endif %}{% if item.url %}<a class="home-activity__title" href="{{ item.url | relative_url }}">{{ item.title | escape }}</a>{% else %}<span class="home-activity__title">{{ item.title | escape }}</span>{% endif %}</div>
+      {% endfor %}
+    </section>
+  {% endif %}
+
+  {% if sidebar.notifications.visible and sidebar.notifications.items.size > 0 %}
+    <section class="home-activity__section" aria-labelledby="home-activity-notifications">
+      <div class="home-activity__heading"><h2 id="home-activity-notifications">Notifications</h2>{% if sidebar.notifications.view_all_url %}<a href="{{ sidebar.notifications.view_all_url | relative_url }}">View all <span aria-hidden="true">→</span></a>{% endif %}</div>
+      {% for item in sidebar.notifications.items limit:sidebar.notifications.limit %}
+        <div class="home-activity__row">{% if item.date %}<time datetime="{{ item.date | date_to_xmlschema }}">{{ item.date | date: "%b %-d" }}</time>{% endif %}{% if item.url %}<a class="home-activity__title" href="{{ item.url | relative_url }}">{{ item.title | escape }}</a>{% else %}<span class="home-activity__title">{{ item.title | escape }}</span>{% endif %}</div>
+      {% endfor %}
+    </section>
+  {% endif %}
+</aside>
