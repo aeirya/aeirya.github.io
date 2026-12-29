@@ -843,6 +843,14 @@ body {
     transition: margin-inline-start var(--drawer-duration) var(--drawer-ease);
   }
 
+  /* In edge mode the article grows into the newly available right gutter.
+     Keep the JavaScript-computed margin so folded/open left alignment stays put. */
+  .home-page.home-compact-v2 #main:has(.home-columns[data-sidebar-layout="edge"]) > .archive {
+    width: auto;
+    max-width: none;
+    justify-self: stretch;
+  }
+
   .home-page.home-compact-v2 #main:is(.drawer-open, :has(> .home-sidebar-stack > .sidebar :focus-visible)) > .archive {
     margin-inline-start: var(--article-open-offset);
   }
