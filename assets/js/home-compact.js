@@ -6,7 +6,24 @@
 
   var buttons = control.querySelectorAll('[data-layout]');
   var mode = 'v2';
-  var toolkitEnabled = new URLSearchParams(window.location.search).get('layout-tools') === '1';
+  var params = new URLSearchParams(window.location.search);
+  var toolkitEnabled = params.get('layout-tools') === '1';
+  var audienceWidget = document.querySelector('.home-audience-widget');
+  var placement = params.get('view-as');
+  if (placement !== 'legacy' && placement !== 'footer') {
+    placement = audienceWidget && audienceWidget.dataset.placement === 'legacy' ? 'legacy' : 'footer';
+  }
+  var legacy = placement === 'legacy';
+  document.body.classList.toggle('audience-footer', !legacy);
+  var locationPicker = document.querySelector('#home-view-as');
+  if (toolkitEnabled && locationPicker) {
+    locationPicker.value = placement;
+    locationPicker.addEventListener('change', function () {
+      var url = new URL(window.location.href);
+      url.searchParams.set('view-as', locationPicker.value);
+      window.location.assign(url);
+    });
+  }
 
   var main = document.querySelector('#main');
   var sidebar = main && main.querySelector('.sidebar');
@@ -25,7 +42,7 @@
   // Enter through the stationary compact rail. Once open, its entire
   // expanded surface (plus a small exit tolerance) remains interactive.
   function audienceHit(x, y) {
-    if (!audienceWidget || audienceWidget.hidden) return false;
+    if (!legacy || !audienceWidget || audienceWidget.hidden) return false;
     var rect = audienceWidget.getBoundingClientRect();
     var rootSize = parseFloat(getComputedStyle(document.documentElement).fontSize);
     var slack = audienceHover ? 6 : 0;
@@ -197,7 +214,7 @@
       lastMouseY = event.clientY;
       var inAudience = audienceHit(lastMouseX, lastMouseY);
       setAudienceHover(inAudience && !scrolled && !audienceScrollReveal);
-      if (inAudience || (event.target.closest && event.target.closest('.home-audience-widget'))) {
+      if (inAudience || (legacy && event.target.closest && event.target.closest('.home-audience-widget'))) {
         // Do not move the panel out from under the pointer.
         clearTimeout(drawerTimer);
         drawerIntent = main.classList.contains('drawer-open');
@@ -237,7 +254,7 @@
       button.setAttribute('aria-pressed', String(button.dataset.layout === mode));
     });
     updateControls();
-    if (typeof positionAudience === 'function') positionAudience();
+    if (typeof positionSidebar === 'function') positionSidebar();
     reserveFooterSpace();
   }
 
@@ -261,15 +278,14 @@
   }
 
   // Audience preferences are independent of visual layout and stay on this device.
-  var audienceWidget = document.querySelector('.home-audience-widget');
-  var positionAudience;
+  var positionSidebar;
   var sidebarStack;
   var measureStackHeights;
   var scrollFrame;
   var scrolled = false;
   var scrollThreshold = 48;
   if (audienceWidget) {
-    // One sticky stack keeps the two panels in flow and stops at #main.
+    // The drawer always needs its sticky wrapper, even with View as in the footer.
     // The historical v1 and touch layouts retain their own placement.
     sidebarStack = document.createElement('div');
     sidebarStack.className = 'home-sidebar-stack';
@@ -326,7 +342,7 @@
           parseFloat(articleStyle.marginTop) + parseFloat(articleStyle.marginBottom);
         var remaining = range + Math.max(target || 0, articleHeight) - main.getBoundingClientRect().height;
         if (remaining >= Math.max(24, scrollThreshold * 0.4 + 8)) scrolled = true;
-        else setAudienceScrollReveal(true);
+        else if (legacy) setAudienceScrollReveal(true);
       } else if (audienceScrollReveal && y <= enter * 0.4) {
         setAudienceScrollReveal(false);
       } else if (scrolled && y <= scrollThreshold * 0.4 && y < range - 1) {
@@ -345,7 +361,7 @@
       if (scrollFrame === undefined) scrollFrame = requestAnimationFrame(updateScrollDensity);
     }
 
-    positionAudience = function () {
+    positionSidebar = function () {
       var docked = desktop.matches && mode !== 'original' && sidebar;
       var stacked = docked && mode === 'v2';
       var portrait = mode === 'v2' && !desktop.matches;
@@ -356,28 +372,31 @@
         setAudienceHover(false);
       }
       main.classList.toggle('home-portrait', portrait);
-      main.classList.toggle('has-audience-dock', Boolean(docked && !stacked));
-      if (!portrait) closePortraitMenu();
-      choices.forEach(function (choice) {
-        var secondary = !['researcher', 'developer'].includes(choice.dataset.audience);
-        var parent = portrait && secondary ? overflowMenu : options;
-        if (choice.parentElement !== parent) parent.appendChild(choice);
-      });
-      if (!portrait && options.firstElementChild !== choices[0]) choices.forEach(function (choice) { options.insertBefore(choice, more); });
       if (stacked) {
         if (sidebarStack.parentElement !== main) main.insertBefore(sidebarStack, archive);
         if (sidebar.parentElement !== sidebarStack) sidebarStack.appendChild(sidebar);
-        if (audienceWidget.parentElement !== sidebarStack) sidebarStack.appendChild(audienceWidget);
       } else {
         if (sidebar && sidebar.parentElement !== main) main.insertBefore(sidebar, archive);
-        if (docked) {
-          if (audienceWidget.parentElement !== main) main.insertBefore(audienceWidget, archive);
-        } else if (portrait && sidebar) {
-          if (audienceWidget.parentElement !== main) main.insertBefore(audienceWidget, archive);
-        } else {
-          if (audienceWidget.parentElement !== archive) archive.prepend(audienceWidget);
-        }
         sidebarStack.remove();
+      }
+      if (legacy) {
+        main.classList.toggle('has-audience-dock', Boolean(docked && !stacked));
+        if (!portrait) closePortraitMenu();
+        choices.forEach(function (choice) {
+          var secondary = !['researcher', 'developer'].includes(choice.dataset.audience);
+          var parent = portrait && secondary ? overflowMenu : options;
+          if (choice.parentElement !== parent) parent.appendChild(choice);
+        });
+        if (!portrait && options.firstElementChild !== choices[0]) {
+          choices.forEach(function (choice) { options.insertBefore(choice, more); });
+        }
+        if (stacked) {
+          if (audienceWidget.parentElement !== sidebarStack) sidebarStack.appendChild(audienceWidget);
+        } else if (docked || (portrait && sidebar)) {
+          if (audienceWidget.parentElement !== main) main.insertBefore(audienceWidget, archive);
+        } else if (audienceWidget.parentElement !== archive) {
+          archive.prepend(audienceWidget);
+        }
       }
       var scrollRange = document.documentElement.scrollHeight - window.innerHeight;
       scrollThreshold = Math.max(12, Math.min(48, scrollRange * 0.5));
@@ -395,41 +414,52 @@
         main.classList.remove('sidebar-scrolled');
       }
     }, { passive: true });
-    window.addEventListener('resize', positionAudience);
+    window.addEventListener('resize', positionSidebar);
     var options = audienceWidget.querySelector('.home-audience-options');
     var choices = options.querySelectorAll('[data-audience]');
-    var more = document.createElement('button');
-    more.type = 'button';
-    more.className = 'home-audience-more';
-    more.setAttribute('aria-label', 'More audience options');
-    more.setAttribute('aria-expanded', 'false');
-    more.innerHTML = '<i class="fas fa-fw fa-ellipsis-h" aria-hidden="true"></i>';
-    more.setAttribute('aria-controls', 'home-audience-overflow');
-    options.appendChild(more);
-    var overflowMenu = document.createElement('div');
-    overflowMenu.className = 'home-audience-overflow';
-    overflowMenu.id = 'home-audience-overflow';
-    overflowMenu.hidden = true;
-    audienceWidget.appendChild(overflowMenu);
+    var picker, more, overflowMenu;
     function closePortraitMenu() {
       audienceWidget.classList.remove('portrait-menu-open');
       more.setAttribute('aria-expanded', 'false');
       overflowMenu.hidden = true;
     }
-    more.addEventListener('click', function () {
-      var open = audienceWidget.classList.toggle('portrait-menu-open');
-      more.setAttribute('aria-expanded', String(open));
-      overflowMenu.hidden = !open;
-    });
-    document.addEventListener('pointerdown', function (event) {
-      if (!audienceWidget.contains(event.target)) closePortraitMenu();
-    });
-    audienceWidget.addEventListener('keydown', function (event) {
-      if (event.key === 'Escape' && audienceWidget.classList.contains('portrait-menu-open')) {
-        closePortraitMenu();
-        more.focus();
-      }
-    });
+    if (legacy) {
+      more = document.createElement('button');
+      more.type = 'button';
+      more.className = 'home-audience-more';
+      more.setAttribute('aria-label', 'More audience options');
+      more.setAttribute('aria-expanded', 'false');
+      more.innerHTML = '<i class="fas fa-fw fa-ellipsis-h" aria-hidden="true"></i>';
+      more.setAttribute('aria-controls', 'home-audience-overflow');
+      options.appendChild(more);
+      overflowMenu = document.createElement('div');
+      overflowMenu.className = 'home-audience-overflow';
+      overflowMenu.id = 'home-audience-overflow';
+      overflowMenu.hidden = true;
+      audienceWidget.appendChild(overflowMenu);
+      more.addEventListener('click', function () {
+        var open = audienceWidget.classList.toggle('portrait-menu-open');
+        more.setAttribute('aria-expanded', String(open));
+        overflowMenu.hidden = !open;
+      });
+      document.addEventListener('pointerdown', function (event) {
+        if (!audienceWidget.contains(event.target)) closePortraitMenu();
+      });
+      audienceWidget.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && audienceWidget.classList.contains('portrait-menu-open')) {
+          closePortraitMenu();
+          more.focus();
+        }
+      });
+    } else {
+      picker = document.createElement('select');
+      picker.setAttribute('aria-labelledby', 'home-audience-heading');
+      choices.forEach(function (choice) {
+        picker.add(new Option(choice.textContent.trim(), choice.dataset.audience));
+      });
+      audienceWidget.appendChild(picker);
+      picker.addEventListener('change', function () { chooseAudience(picker.value); });
+    }
     var views = document.querySelectorAll('[data-audience-view]');
     var audienceKey = 'homepage-audience';
     var audienceNames = { general: 'General visitor', researcher: 'Researcher', developer: 'Developer', language: 'Language enthusiast', gamer: 'Gamer' };
@@ -442,26 +472,29 @@
     function setAudience(value) {
       audience = value;
       audienceWidget.dataset.currentAudience = value;
-      more.setAttribute('aria-label', 'More audience options — current: ' + audienceNames[value]);
+      if (picker) picker.value = value;
+      if (more) more.setAttribute('aria-label', 'More audience options — current: ' + audienceNames[value]);
       views.forEach(function (view) { view.hidden = view.dataset.audienceView !== value; });
       choices.forEach(function (choice) { choice.setAttribute('aria-pressed', String(choice.dataset.audience === value)); });
       scheduleMeasure();
     }
 
+    function chooseAudience(value) {
+      setAudience(value);
+      try { localStorage.setItem(audienceKey, audience); } catch (error) {}
+    }
     choices.forEach(function (choice) {
       choice.addEventListener('click', function () {
-        setAudience(choice.dataset.audience);
+        chooseAudience(choice.dataset.audience);
         if (audienceWidget.classList.contains('portrait-menu-open')) {
           closePortraitMenu();
           if (!choice.getClientRects().length) more.focus();
         }
-        try { localStorage.setItem(audienceKey, audience); } catch (error) {}
       });
     });
     // The widget lives in the homepage layout independently of drawer hover.
     setAudience(audience);
     audienceWidget.hidden = false;
-    positionAudience();
   }
 
   control.hidden = !toolkitEnabled;

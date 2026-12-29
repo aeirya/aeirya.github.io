@@ -1,5 +1,6 @@
 ---
 layout: home
+view_as: footer # Change to legacy for the original sidebar widget.
 author_profile: true
 classes:
   - home-page
@@ -13,6 +14,7 @@ classes:
 
 <div class="home-layout-tuning" hidden>
   <div class="home-layout-tuning__heading"><strong>Layout toolkit</strong> <button type="button" data-layout-reset>Reset</button></div>
+  <label>View as location <select id="home-view-as"><option value="footer">Compact footer</option><option value="legacy">Legacy sidebar</option></select></label>
   <label for="home-sidebar-offset">Expanded sidebar left margin <output id="home-sidebar-value">0.70</output></label>
   <input id="home-sidebar-offset" type="range" min="0" max="1" step="0.01" value="0.7">
   <label for="home-content-align">Main content alignment <output id="home-content-value">0.30</output></label>
@@ -62,17 +64,6 @@ classes:
     <a href="https://github.com/aeirya/elements-2d"><i class="fas fa-fw fa-fire" aria-hidden="true"></i> Elements 2D (private repo)</a>
     <a href="{{ '/strategy-boardgame/' | relative_url }}"><i class="fas fa-fw fa-chess" aria-hidden="true"></i> Ērān</a>
     <a href="{{ '/vibed/' | relative_url }}"><i class="fas fa-fw fa-gamepad" aria-hidden="true"></i> Interactive projects</a>
-  </div>
-</div>
-
-<div class="home-audience-widget" role="group" aria-labelledby="home-audience-heading" hidden>
-  <div class="home-audience-heading" id="home-audience-heading"><i class="fas fa-fw fa-user-circle" aria-hidden="true"></i> View as</div>
-  <div class="home-audience-options">
-    <button type="button" data-audience="general" aria-pressed="true" aria-label="General visitor" title="General visitor — explore, read and discover"><i class="fas fa-fw fa-compass" aria-hidden="true"></i><span>General visitor</span></button>
-    <button type="button" data-audience="researcher" aria-pressed="false" aria-label="Researcher" title="Researcher — research, NLP and academic work"><i class="fas fa-fw fa-book-open" aria-hidden="true"></i><span>Researcher</span></button>
-    <button type="button" data-audience="developer" aria-pressed="false" aria-label="Developer" title="Developer — projects, source code and systems"><i class="fas fa-fw fa-code" aria-hidden="true"></i><span>Developer</span></button>
-    <button type="button" data-audience="language" aria-pressed="false" aria-label="Language enthusiast" title="Language enthusiast — languages, scripts and learning"><i class="fas fa-fw fa-language" aria-hidden="true"></i><span>Language enthusiast</span></button>
-    <button type="button" data-audience="gamer" aria-pressed="false" aria-label="Gamer" title="Gamer — games and interactive worlds"><i class="fas fa-fw fa-gamepad" aria-hidden="true"></i><span>Gamer</span></button>
   </div>
 </div>
 

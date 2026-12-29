@@ -27,14 +27,14 @@
 
     <div id="footer" class="page__footer">
       <footer>
-        {% include footer/custom.html %}
         {% include_cached footer.html locale=locale %}
+        {% include footer/custom.html %}
       </footer>
     </div>
 
     {% include scripts.html locale=locale %}
     {% if page.classes contains 'home-page' %}
-      <script src="{{ '/assets/js/home-compact.js' | relative_url }}" defer></script>
+      <script src="{{ '/assets/js/home-compact.js' | relative_url }}?v={{ site.github.build_revision | default: 'view-as-1' }}" defer></script>
     {% endif %}
   </body>
 </html>

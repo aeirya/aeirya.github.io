@@ -34,4 +34,15 @@ For future layout changes, record the design decision and pull request here, and
 
 The normal homepage now defaults to Compact v2 and hides the layout selector. The original and Compact v1 remain available via the layout toolkit, and their source tags are unchanged.
 The compact portrait is larger while the white icon rail retains its previous width.
-The bottom-left audience widget offers General visitor, Researcher and Developer lenses. Each specialist lens adds a curated introduction and relevant links while leaving the common homepage content and navigation available. The selection is stored locally, not used as an access restriction.
+The audience widget offers General visitor, Researcher, Developer, Language enthusiast and Gamer lenses. Each specialist lens adds a curated introduction and relevant links while leaving the common homepage content and navigation available. The selection is stored locally, not used as an access restriction.
+
+## Switching the View as component
+
+The compact footer is the default. To restore the original sidebar for everyone, change
+`view_as: footer` to `view_as: legacy` in the front matter of `index.md` and publish.
+Both placements keep the Compact v2 profile drawer and share the saved audience choice.
+
+Use [legacy sidebar](https://aeirya.github.io/?view-as=legacy) or
+[compact footer](https://aeirya.github.io/?view-as=footer) to override the placement for one URL.
+The [desktop layout toolkit](https://aeirya.github.io/?layout-tools=1) also has a View as location picker.
+Opening the plain homepage restores the published default.
