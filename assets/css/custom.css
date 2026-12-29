@@ -1647,6 +1647,12 @@ body {
   .page__footer .home-audience-heading { position: absolute; clip-path: inset(50%); }
 }
 
+/* Keep the usual page padding when extending into the outer right gutter. */
+.home-page #main:has(.home-columns[data-sidebar-layout="edge"]) {
+  width: 100%;
+  max-width: none;
+}
+
 /* Size the feed against the room left by the profile drawer. */
 .home-page #main > .archive:has(.home-columns) {
   padding-inline-end: 0;
@@ -1668,6 +1674,12 @@ body {
 }
 @container (min-width: 750px) {
   .home-columns { grid-template-columns: minmax(0, 1fr) clamp(270px, 33%, 330px); }
+  .home-columns[data-sidebar-layout="wide"] {
+    grid-template-columns: minmax(0, 1fr) clamp(315px, 40%, 420px);
+  }
+  .home-columns[data-sidebar-layout="edge"] {
+    grid-template-columns: minmax(0, 1fr) clamp(315px, 40%, 500px);
+  }
   .home-activity { border-inline-start: 1px solid var(--duck-line); padding-inline-start: 1.35em; }
 }
 .home-activity__section + .home-activity__section { margin-top: 1.6em; }

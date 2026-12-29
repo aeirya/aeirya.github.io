@@ -1,6 +1,10 @@
 # Homepage activity column. Set enabled to false to restore the previous full-width intro and Vibed block.
 enabled: true
 
+# compact keeps the original sidebar width. wide gives it more room within the
+# standard page margins. edge also extends the layout toward the viewport edge.
+layout: edge
+
 # Each section can be hidden independently. Limits cap the rows shown on the homepage.
 sections:
   vibed:

@@ -68,7 +68,7 @@ classes:
 </div>
 
 {% if site.data.home_sidebar.enabled %}
-<div class="home-columns">
+<div class="home-columns" data-sidebar-layout="{{ site.data.home_sidebar.layout | default: 'compact' | escape }}">
 <div class="home-intro" markdown="1">
 {% endif %}
 
