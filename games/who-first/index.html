@@ -682,4 +682,69 @@ document.addEventListener('keydown', e => {
     inset-inline-start:calc(50% - clamp(41px,13.5vw,56px));
   }
 }
+
+/* Mobile screens: trim vertical whitespace; retain scrolling for genuine overflow. */
+@media (max-width:640px) {
+  main { padding-block:12px 8px; }
+  body.home main { padding-block:4px 4px; }
+  .intro { margin-bottom:12px; }
+  .intro h1 { margin-bottom:9px; }
+  .footer { padding-block:5px 10px; }
+  .wizard > .nav-actions { margin-top:10px; }
+  .panel-head { margin-bottom:10px; }
+  .panel-foot { margin-top:8px; }
+  .home-top { min-height:38px; }
+  .home-center { gap:12px; }
+  body.home .home-questions { margin-top:5px; padding-block:9px 5px; }
+  .home-question-head { margin-bottom:5px; }
+  body.home .home-question-scroll { padding-block:4px 5px; }
+  body.home .home-question { min-height:76px; padding-block:9px; }
+  body.question-editor .question-row { padding-block:8px; }
+  body.friends-page .player-grid { gap:7px; }
+  body.friends-page .player-photo img { width:min(112px,86%); }
+  body.friends-page .player-add-card { min-height:145px; }
+  body.lobby .room-stage { padding-block:6px 10px; gap:clamp(10px,2dvh,18px); }
+  body.lobby .room-stage header { gap:8px; }
+  body.lobby .gathering { padding-block:12px; }
+  body.lobby .seats { padding-block:clamp(12px,2.4dvh,22px); row-gap:12px; }
+  body.lobby .seat small { margin-top:7px; }
+  body.lobby .party-actions { gap:8px; }
+  body.review-page .room-stage { padding-block:12px; gap:12px; }
+  body.review-page .launch { margin-block:8px; }
+  body.review-page .launch h2 { margin-bottom:8px; }
+  body.review-page .recap { padding-block:9px; }
+  body.review-page .panel > details { margin-top:6px; padding-block:10px; }
+  .game:not(.overview-open) .game-card { padding-block:10px 14px; justify-content:flex-start; }
+  .game:not(.overview-open) .game-card > * { flex-shrink:0; }
+  .game:not(.overview-open) .game-top { margin-bottom:6px; }
+  .game:not(.overview-open) .game-status-row { margin-bottom:6px; }
+  .game:not(.overview-open) .game-question { padding-block:14px; margin-block:4px 16px; }
+  .game:not(.overview-open) #choices { row-gap:5px; margin-bottom:6px; }
+  .game:not(.overview-open) #choices .choice { margin-top:calc(var(--choice-arc,0)*5px); padding-block:5px 7px; gap:8px; }
+  .game:not(.overview-open) .game-card > .game-actions { margin-top:14px; }
+  .game:not(.overview-open) .game-card > .game-actions.second-choice-stage { gap:7px; }
+  .game:not(.overview-open) .second-choice-stage #voteBtn { order:-1; }
+  .game:not(.overview-open) .vote-stage-prompt { padding-block:8px; }
+  .game:not(.overview-open) .game-card:has(.results.visible) .game-question { margin-block:4px 10px; padding-block:12px; }
+  .game:not(.overview-open) .results.visible { margin-top:4px; padding:12px; }
+  .game:not(.overview-open) .results h3 { margin-bottom:5px; }
+  .game:not(.overview-open) .results-toolbar { margin-bottom:0; }
+  .game:not(.overview-open) .results .pie-report { gap:10px; padding:4px 0; }
+  .game:not(.overview-open) .results .pie-viz { width:min(62vw,32dvh,250px); }
+  .game:not(.overview-open) .results .pie-legend { grid-template-columns:repeat(2,minmax(0,1fr)); max-width:none; gap:5px; }
+  .game:not(.overview-open) .results .pie-legend-item { min-height:34px; padding:5px 7px; }
+  .game:not(.overview-open) .results .pie-legend-item strong { font-size:11px; }
+  .game:not(.overview-open) .results .game-actions { margin-top:10px; flex-wrap:wrap; gap:8px; }
+  .game:not(.overview-open) .weighted-vote-footer { margin-top:8px; padding-top:6px; }
+}
+@media (max-width:640px) and (max-height:740px) {
+  .game:not(.overview-open) .game-question { font-size:clamp(23px,6.6vw,30px); padding-block:10px; margin-bottom:12px; }
+  .game:not(.overview-open) #choices .choice .avatar { width:clamp(76px,25vw,100px); height:clamp(76px,25vw,100px); }
+  .game:not(.overview-open) #choices .choice-key { inset-inline-start:calc(50% - clamp(38px,12.5vw,50px)); }
+  .game:not(.overview-open) #choices:has(.choice:nth-of-type(5)) { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .game:not(.overview-open) #choices:has(.choice:nth-of-type(5)) .choice .avatar { width:clamp(64px,21vw,90px); height:clamp(64px,21vw,90px); }
+  .game:not(.overview-open) #choices:has(.choice:nth-of-type(5)) .choice-key { inset-inline-start:calc(50% - clamp(32px,10.5vw,45px)); }
+  .game:not(.overview-open) .game-card > .game-actions { margin-top:10px; }
+  body.lobby .seats .seat { width:min(28%,106px); }
+}
 </style></body></html>
