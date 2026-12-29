@@ -50,6 +50,7 @@
 .memory-art .motif{grid-template-columns:repeat(7,12px);grid-auto-rows:12px;padding:4px}
 .memory-art .motif:first-child{outline:1px dashed #7b6654}
 .relative-loom{margin:18px 0;padding:16px;background:#fff;border:1px solid var(--line);border-radius:8px;max-width:530px}
+.relative-audio{display:block;width:min(100%,320px);margin:8px 0 4px}
 .relative-rows{display:grid;grid-template-columns:repeat(6,minmax(0,42px));gap:4px;margin:6px 0 12px}
 .relative-rows > *{display:grid;place-items:center;min-height:40px;padding:0;border:1px solid #aa9780;border-radius:4px;background:#f4e4bc}
 .relative-rows .brown,.relative-rows .brown:hover{background:#79513e;color:#fff;opacity:1}
@@ -168,7 +169,12 @@
 <h3>Put brown above the first brown</h3>
 <p>In one documented Kerman example, a sung instruction uses the previous row as a reference. The weaver finds the first brown knot in that row and ties another directly above it. <a href="https://iranestekhdam.ir/storage/medias/2025-05-24/1748087922_%D9%86%D8%B5%D8%A8-%D8%AF%D8%A7%D8%B1%D8%8C-%DA%86%D9%84%D9%87-%D8%B1%DB%8C%D8%B2%DB%8C-%D8%A8%D8%A7%D9%81%D8%AA-%D9%82%D8%A7%D9%84%DB%8C-212569.pdf#page=92">Carpet-weaving textbook, p. 84</a></p>
 <div class="relative-loom" id="relativeLoom" hidden>
-  <p><strong>The reader calls</strong> “Put brown above the first brown.”</p>
+  <p><strong>The reader calls</strong> “Put brown above the first brown.” <span lang="fa" dir="rtl">قهوه‌ای رو بالای اولین گرهِ قهوه‌ای بزن.</span></p>
+  <audio class="relative-audio" controls preload="none" aria-label="Play the Persian sung call">
+    <source src="brown-knot-call.mp3" type="audio/mpeg">
+    <a href="brown-knot-call.mp3">Listen to the Persian sung call</a>
+  </audio>
+  <p class="caption">Synthetic Persian chant for this exercise.</p>
   <div class="caption" id="newRowLabel">New row · Choose where to tie the knot</div>
   <div class="relative-rows" id="newRow" role="group" aria-labelledby="newRowLabel"></div>
   <div class="caption" id="previousRowLabel">Previous row · Read from left to right →</div>
