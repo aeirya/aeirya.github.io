@@ -59,7 +59,7 @@ classes:
   <h2>Games &amp; interactive worlds</h2>
   <p>Explore my game-development experiments, from elemental combat to tabletop-inspired strategy. Both games are in early development.</p>
   <div class="home-audience-links">
-    <a href="http://154.211.2.250:47362/"><i class="fas fa-fw fa-fire" aria-hidden="true"></i> Elements</a>
+    <a href="https://github.com/aeirya/elements-2d"><i class="fas fa-fw fa-fire" aria-hidden="true"></i> Elements 2D (private repo)</a>
     <a href="{{ '/strategy-boardgame/' | relative_url }}"><i class="fas fa-fw fa-chess" aria-hidden="true"></i> Ērān</a>
     <a href="{{ '/vibed/' | relative_url }}"><i class="fas fa-fw fa-gamepad" aria-hidden="true"></i> Interactive projects</a>
   </div>

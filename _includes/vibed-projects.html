@@ -7,7 +7,7 @@
   </div>
   <div class="vibed-compact__items">
     {% assign homepage_projects = site.data.vibed_projects | where: 'homepage', true %}
-    {% for project in homepage_projects limit:4 %}
+    {% for project in homepage_projects %}
       {% assign project_href = project.url %}
       {% unless project.url contains '://' %}
         {% assign project_href = project.url | relative_url %}
@@ -16,7 +16,7 @@
       <a class="vibed-compact__item vibed-card--{{ project.theme | escape }}" href="{{ project_href | escape }}">
         <span class="vibed-compact__motif"{% if project.theme == 'type' %} lang="fa" dir="rtl"{% endif %} aria-hidden="true">{{ project.motif | escape }}</span>
         <span class="vibed-compact__content">
-          <span class="vibed-compact__title">{{ project.title | escape }} <span class="vibed-link-icon" aria-hidden="true">↗</span></span>
+          <span class="vibed-compact__title">{{ project.title | escape }}{% if project.starred %} <span role="img" aria-label="Highlighted project" title="Highlighted project">⭐</span>{% endif %} <span class="vibed-link-icon" aria-hidden="true">↗</span></span>
           {% if project.caption and project.caption != '' %}
             <span class="vibed-compact__caption">{{ project.caption | escape }}</span>
           {% endif %}
@@ -60,7 +60,7 @@
           <div class="vibed-card__heading">
             <div class="vibed-card__heading-text">
               <span class="vibed-category">{% if project.featured %}Featured · {% endif %}{{ project.category | escape }}</span>
-              <h3><a class="vibed-project-link" href="{{ project_href | escape }}">{{ project.title | escape }} <span class="vibed-link-icon" aria-hidden="true">↗</span></a></h3>
+              <h3><a class="vibed-project-link" href="{{ project_href | escape }}">{{ project.title | escape }}{% if project.starred %} <span role="img" aria-label="Highlighted project" title="Highlighted project">⭐</span>{% endif %} <span class="vibed-link-icon" aria-hidden="true">↗</span></a></h3>
             </div>
           </div>
           <p>{{ project.description | escape }}</p>

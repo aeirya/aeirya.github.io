@@ -65,6 +65,8 @@
   theme: czech
   motif: "dělám · udělám"
 - title: Language Learner
+  homepage: true
+  starred: true
   status: Experimental
   section: "Language learning"
   tags: ["Language learning", "Czech", "Experimental"]
@@ -93,15 +95,28 @@
   description: An original magical-antiquity strategy board game built on a configurable tabletop rules engine. The browser demo runs locally in one tab.
   theme: boardgame
   motif: "⬡ · ⬢ · ⬡"
-- title: Elements
+- title: Elements 2D
   status: Early development
   section: "Games"
-  tags: ["Game", "3D"]
-  url: http://154.211.2.250:47362/
+  tags: ["Game", "Elemental combat"]
+  url: https://github.com/aeirya/elements-2d
+  homepage: true
+  starred: true
+  caption: Elemental duels · private repository
   category: Browser game
-  description: An evolving 3D elemental combat and movement sandbox with four playable elements.
+  description: An evolving elemental dueling game with four playable elements, expressive martial arts and a painted mountain arena. The repository is private; a public playtest is not yet linked.
   theme: elements
   motif: "火 · 水 · 土 · 風"
+- title: Who First?
+  section: "Games"
+  tags: ["Party game", "Friends"]
+  url: /games/who-first/
+  homepage: true
+  caption: a friendship question game
+  category: Party game
+  description: A playful question game where friends vote on who is most likely to do something, with customizable players and questions.
+  theme: boardgame
+  motif: "Who?"
 - title: Gilaki Corpus Annotator
   status: Early development
   section: "Language & research"
