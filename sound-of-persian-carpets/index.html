@@ -17,13 +17,14 @@
 .mirror-directions,.mirror-row{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .mirror-directions{margin-bottom:5px;color:var(--muted);font-size:13px}
 .mirror-directions span:last-child{text-align:right}
-.mirror-half{display:flex;height:24px;border:1px solid var(--line)}
+.mirror-row{gap:0}
+.mirror-half{display:flex;height:32px}
 .mirror-half:last-child{flex-direction:row-reverse}
-.mirror-turquoise{flex:3;background:#287f81}
-.mirror-cream{flex:2;background:#e5d1a2}
-.mirror-half span{background-image:linear-gradient(to right,#242b2840 1px,transparent 1px)}
-.mirror-half .mirror-turquoise{background-size:calc(100% / 3) 100%}
-.mirror-half .mirror-cream{background-size:50% 100%}
+.mirror-half span{flex:1;border:1px solid #242b2830}
+.mirror-turquoise{background:#287f81}
+.mirror-cream{background:#e5d1a2}
+.mirror-half span.pending{background:#f0ebe1}
+.mirror-call{margin:12px 0 0;font-weight:650}
 .method-list{margin:23px 0 0}
 .method-list dt{font-weight:700;color:var(--teal)}
 .method-list dd{margin:3px 0 17px}
@@ -55,10 +56,17 @@
 <figure class="mirror">
   <div class="mirror-directions" aria-hidden="true"><span>Left edge →</span><span>← Right edge</span></div>
   <div class="mirror-row" aria-hidden="true">
-    <div class="mirror-half"><span class="mirror-turquoise"></span><span class="mirror-cream"></span></div>
-    <div class="mirror-half"><span class="mirror-turquoise"></span><span class="mirror-cream"></span></div>
+    <div class="mirror-half"><span class="mirror-turquoise"></span><span class="mirror-turquoise"></span><span class="mirror-turquoise"></span><span class="mirror-cream"></span><span class="mirror-cream"></span></div>
+    <div class="mirror-half"><span class="mirror-turquoise"></span><span class="mirror-turquoise"></span><span class="mirror-turquoise"></span><span class="mirror-cream"></span><span class="mirror-cream"></span></div>
   </div>
-  <figcaption class="caption">Two weavers tie three turquoise knots and then two cream knots each, working inward from opposite edges.</figcaption>
+  <div id="mirrorControls" hidden>
+    <p class="mirror-call" id="mirrorCall" role="status">Both weavers are at the edges.</p>
+    <div class="controls">
+      <button class="primary" type="button" id="mirrorNext">Make the next call</button>
+      <button type="button" id="mirrorReset">Reset</button>
+    </div>
+  </div>
+  <figcaption class="caption">Both weavers follow the same call and tie one knot each at a time, moving inward from opposite edges.</figcaption>
 </figure>
 </div>
 <div class="pipeline" aria-label="A visual pattern becomes a spoken instruction and then a woven image">
@@ -165,6 +173,53 @@
   const doneCounts=[0];groups.forEach(g=>doneCounts.push(doneCounts[doneCounts.length-1]+g.count));
   let index=0,timer=null,voice=null;
   const $=id=>document.getElementById(id);
+  const mirrorHalves = [...document.querySelectorAll('.mirror-half')];
+  const mirrorKnots = mirrorHalves.map(half => [...half.children]);
+  const mirrorCalls = [
+    { count: 3, text: 'Three turquoise knots each' },
+    { count: 2, text: 'Two cream knots each' }
+  ];
+  const mirrorNext = $('mirrorNext');
+  const mirrorCall = $('mirrorCall');
+  let mirrorIndex = 0;
+  let knotsPerSide = 0;
+  let mirrorTimer;
+
+  function resetMirror() {
+    clearInterval(mirrorTimer);
+    mirrorIndex = 0;
+    knotsPerSide = 0;
+    mirrorKnots.flat().forEach(knot => knot.classList.add('pending'));
+    mirrorNext.disabled = false;
+    mirrorCall.textContent = 'Both weavers are at the edges.';
+  }
+
+  mirrorNext.addEventListener('click', () => {
+    const call = mirrorCalls[mirrorIndex];
+    const end = knotsPerSide + call.count;
+    mirrorNext.disabled = true;
+    mirrorCall.textContent = call.text;
+    function weavePair() {
+      mirrorKnots.forEach(side => side[knotsPerSide].classList.remove('pending'));
+      knotsPerSide++;
+      if (knotsPerSide < end) return;
+      clearInterval(mirrorTimer);
+      mirrorIndex++;
+      mirrorNext.disabled = mirrorIndex === mirrorCalls.length;
+      mirrorCall.textContent = mirrorNext.disabled
+        ? call.text + '. The two sides have met in the middle.'
+        : call.text + ' tied. Both weavers pause for the next call.';
+    }
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      while (knotsPerSide < end) weavePair();
+    } else {
+      mirrorTimer = setInterval(weavePair, 310);
+    }
+  });
+  $('mirrorReset').addEventListener('click', resetMirror);
+  resetMirror();
+  $('mirrorControls').hidden = false;
+
   const map=$('map'),woven=$('woven'),next=$('next'),prev=$('prev'),play=$('play'),reset=$('reset'),rowSel=$('rowSelect'),hide=$('hide'),speak=$('speak');
   // Draw each original schematic knot, with a different visual texture for chart and woven material.
   function draw(canvas,mode,limit=groups.length,highlight=null){
