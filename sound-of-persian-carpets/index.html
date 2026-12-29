@@ -49,6 +49,14 @@
 .memory-art{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:9px}
 .memory-art .motif{grid-template-columns:repeat(7,12px);grid-auto-rows:12px;padding:4px}
 .memory-art .motif:first-child{outline:1px dashed #7b6654}
+.relative-loom{margin:18px 0;padding:16px;background:#fff;border:1px solid var(--line);border-radius:8px;max-width:530px}
+.relative-rows{display:grid;grid-template-columns:repeat(6,minmax(0,42px));gap:4px;margin:6px 0 12px}
+.relative-rows > *{display:grid;place-items:center;min-height:40px;padding:0;border:1px solid #aa9780;border-radius:4px;background:#f4e4bc}
+.relative-rows .brown,.relative-rows .brown:hover{background:#79513e;color:#fff;opacity:1}
+.relative-rows .indigo{background:#283f49}
+.relative-rows button{background:#fffaf0;color:var(--teal)}
+.relative-rows button[aria-invalid="true"]{outline:2px solid var(--rust);outline-offset:-3px}
+.relative-rows button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
 @media(max-width:740px){main,nav{padding:16px 19px}.hero{grid-template-columns:1fr;gap:22px}.hero-art{max-width:420px;transform:none}.section{padding:32px 0}.demo{padding:14px}.boards{gap:9px}.board figcaption{display:block;line-height:1.3;min-height:37px}.board figcaption small{display:block}.board-wrap{padding:4px}.board-cover{inset:4px}.reader{grid-template-columns:1fr}.reader button{justify-self:start}.reflection{grid-template-columns:1fr;gap:12px}.pullquote{font-size:30px}}
 @media(max-width:380px){main,nav{padding:12px}.demo{padding:10px}.controls button{padding:8px 10px}.reader-phrase strong{font-size:20px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.progress span{transition:none}}
@@ -155,6 +163,20 @@
     </div>
   </div>
 </figure>
+</div>
+<div class="story" id="sung-call">
+<h3>Put brown above the first brown</h3>
+<p>In one documented Kerman example, a sung instruction uses the previous row as a reference. The weaver finds the first brown knot in that row and ties another directly above it. <a href="https://iranestekhdam.ir/storage/medias/2025-05-24/1748087922_%D9%86%D8%B5%D8%A8-%D8%AF%D8%A7%D8%B1%D8%8C-%DA%86%D9%84%D9%87-%D8%B1%DB%8C%D8%B2%DB%8C-%D8%A8%D8%A7%D9%81%D8%AA-%D9%82%D8%A7%D9%84%DB%8C-212569.pdf#page=92">Carpet-weaving textbook, p. 84</a></p>
+<div class="relative-loom" id="relativeLoom" hidden>
+  <p><strong>The reader calls</strong> “Put brown above the first brown.”</p>
+  <div class="caption" id="newRowLabel">New row · Choose where to tie the knot</div>
+  <div class="relative-rows" id="newRow" role="group" aria-labelledby="newRowLabel"></div>
+  <div class="caption" id="previousRowLabel">Previous row · Read from left to right →</div>
+  <div class="relative-rows" id="previousRow" role="group" aria-labelledby="previousRowLabel"></div>
+  <p class="caption" id="relativeStatus" role="status">Find the first brown knot in the previous row.</p>
+  <button type="button" id="relativeReset">Try again</button>
+</div>
+<p>In <em>Woven Sounds</em>, listen for references to the border and to a colour that goes between existing marks. The performance uses call and response. <a href="https://www.youtube.com/watch?v=raDwa-KQiUk&amp;t=3188s">Listen at 53:08</a></p>
 </div>
 </section>
 <section class="section" id="try">
@@ -280,6 +302,51 @@
   $('mirrorReset').addEventListener('click', resetMirror);
   resetMirror();
   $('mirrorControls').hidden = false;
+
+  const previousColors = ['indigo', 'cream', 'brown', 'cream', 'brown', 'indigo'];
+  const firstBrown = previousColors.indexOf('brown');
+  const relativeStatus = $('relativeStatus');
+  const placementButtons = previousColors.map((color, column) => {
+    const knot = document.createElement('span');
+    knot.className = color;
+    knot.setAttribute('role', 'img');
+    knot.setAttribute('aria-label', 'Position ' + (column + 1) + ', ' + color);
+    $('previousRow').append(knot);
+
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.setAttribute('aria-label', 'Tie brown above position ' + (column + 1) + ', ' + color);
+    $('newRow').append(button);
+    button.addEventListener('click', () => {
+      if (button.getAttribute('aria-disabled') === 'true') return;
+      placementButtons.forEach(choice => choice.removeAttribute('aria-invalid'));
+      if (column !== firstBrown) {
+        button.setAttribute('aria-invalid', 'true');
+        relativeStatus.textContent = color === 'brown'
+          ? 'That is the second brown knot. Look farther left.'
+          : 'Look for a brown knot in the previous row, starting from the left.';
+        return;
+      }
+      button.classList.add('brown');
+      button.textContent = '✓';
+      button.setAttribute('aria-label', 'Brown knot tied above the first brown');
+      placementButtons.forEach(choice => choice.setAttribute('aria-disabled', 'true'));
+      relativeStatus.textContent = 'You tied brown directly above the first brown knot.';
+    });
+    return button;
+  });
+  $('relativeReset').addEventListener('click', () => {
+    placementButtons.forEach((choice, column) => {
+      choice.removeAttribute('aria-disabled');
+      choice.removeAttribute('aria-invalid');
+      choice.classList.remove('brown');
+      choice.textContent = '';
+      choice.setAttribute('aria-label', 'Tie brown above position ' + (column + 1) + ', ' + previousColors[column]);
+    });
+    relativeStatus.textContent = 'Find the first brown knot in the previous row.';
+    placementButtons[0].focus();
+  });
+  $('relativeLoom').hidden = false;
 
   const map=$('map'),woven=$('woven'),next=$('next'),prev=$('prev'),play=$('play'),reset=$('reset'),rowSel=$('rowSelect'),hide=$('hide'),speak=$('speak');
   // Draw each original schematic knot, with a different visual texture for chart and woven material.
